@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "services": {
+      "title": "Services",
+      "description": "Sites web, e-commerce, applications mobiles, logiciels de gestion, logos et identités visuelles : découvrez les services d’IBISTUDIO."
+    },
+    "projects": {
+      "title": "Réalisations",
+      "description": "Une sélection de projets web, mobiles, logiciels et branding réalisés par IBISTUDIO."
+    },
+    "branding": {
+      "title": "Logos & Branding",
+      "description": "Logos, identités visuelles, chartes graphiques et supports imprimés conçus par IBISTUDIO."
+    },
+    "studio": {
+      "title": "Le studio",
+      "description": "IBISTUDIO est un studio digital indépendant qui conçoit des expériences web, mobiles et des identités visuelles sur mesure."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Articles, conseils et retours d’expérience sur le web, le design et le développement."
+    },
+    "quote": {
+      "title": "Demander un devis",
+      "description": "Décrivez votre projet et recevez une proposition adaptée à vos besoins."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Une question ? Écrivez à IBISTUDIO, nous vous répondons rapidement."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Comment IBISTUDIO collecte, utilise et protège vos données personnelles."
+    },
+    "legal": {
+      "title": "Mentions légales",
+      "description": "Mentions légales du site IBISTUDIO."
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "projects": "Réalisations",
+    "studio": "Studio",
+    "blog": "Blog",
+    "branding": "Logos & Branding",
+    "contact": "Contact",
+    "quote": "Demander un devis",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skip": "Aller au contenu",
+    "mainNav": "Navigation principale",
+    "language": "Langue",
+    "switchTo": "Passer en {language}"
+  },
+  "common": {
+    "readMore": "En savoir plus",
+    "viewProject": "Voir le projet",
+    "viewAll": "Tout voir",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "page": "Page {page} sur {total}",
+    "pagination": "Pagination",
+    "breadcrumb": "Fil d’Ariane",
+    "home": "Accueil",
+    "requestQuote": "Demander un devis",
+    "startProject": "Démarrer un projet",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "scroll": "Défiler",
+    "noCover": "Visuel à venir",
+    "openImage": "Agrandir l’image {index}",
+    "imageOf": "Image {index} sur {total}",
+    "errorTitle": "Une erreur est survenue",
+    "errorText": "Nous n’avons pas pu afficher cette page. Merci de réessayer dans un instant.",
+    "retry": "Réessayer"
+  },
+  "hero": {
+    "label": "Studio digital indépendant",
+    "titleStart": "Nous transformons vos",
+    "titleHighlight": "idées",
+    "titleMiddle": "en expériences",
+    "titleEnd": "digitales.",
+    "description": "IBISTUDIO accompagne les entreprises dans la création de sites web, d’applications, de solutions de gestion et d’identités visuelles modernes.",
+    "primary": "Démarrer un projet",
+    "secondary": "Découvrir nos réalisations",
+    "slogan": "Créativité. Technologie. Impact.",
+    "previews": "Aperçu de réalisations"
+  },
+  "tech": {
+    "label": "Technologies & expertise",
+    "srTitle": "Technologies que nous maîtrisons"
+  },
+  "projectsSection": {
+    "label": "Réalisations",
+    "title": "Des idées aux réalisations.",
+    "intro": "Une sélection de projets conçus et développés avec exigence, du premier croquis à la mise en ligne.",
+    "cta": "Voir toutes les réalisations",
+    "empty": "Nos premières études de cas arrivent très bientôt."
+  },
+  "servicesSection": {
+    "label": "Services",
+    "title": "Des solutions pensées pour votre entreprise.",
+    "intro": "Du site vitrine au logiciel métier, nous concevons des outils utiles, élégants et durables.",
+    "details": "Détails du service",
+    "quote": "Demander un devis",
+    "all": "Tous les services"
+  },
+  "brandingSection": {
+    "label": "Logos & Branding",
+    "title": "Des identités qui marquent les esprits.",
+    "intro": "Logos, identités visuelles, chartes graphiques, cartes de visite, packaging et supports imprimés.",
+    "cta": "Explorer la galerie",
+    "kinds": [
+      "Création de logos",
+      "Identités visuelles",
+      "Chartes graphiques",
+      "Cartes de visite",
+      "Packaging",
+      "Design graphique",
+      "Supports imprimés"
+    ],
+    "empty": "La galerie sera enrichie avec nos projets de branding autorisés."
+  },
+  "why": {
+    "label": "Pourquoi IBISTUDIO",
+    "title": "Bien plus qu’un simple prestataire.",
+    "intro": "Un interlocuteur unique, impliqué de la stratégie à la mise en ligne, qui s’engage sur la qualité de chaque détail.",
+    "items": {
+      "custom": {
+        "title": "Solutions sur mesure",
+        "text": "Chaque projet part de vos objectifs, pas d’un modèle générique."
+      },
+      "detail": {
+        "title": "Souci du détail",
+        "text": "Typographie, interactions, performance : rien n’est laissé au hasard."
+      },
+      "performance": {
+        "title": "Performance & sécurité",
+        "text": "Des solutions rapides, sécurisées et conformes aux bonnes pratiques."
+      },
+      "communication": {
+        "title": "Communication claire",
+        "text": "Des échanges simples, des étapes définies et des délais transparents."
+      },
+      "modern": {
+        "title": "Technologies modernes",
+        "text": "Des outils éprouvés et actuels, choisis pour durer."
+      },
+      "support": {
+        "title": "Accompagnement durable",
+        "text": "Maintenance, évolutions et conseils après la mise en ligne."
+      }
+    }
+  },
+  "process": {
+    "label": "Méthode",
+    "title": "Un processus clair, en quatre étapes.",
+    "steps": {
+      "discovery": {
+        "title": "Découverte",
+        "text": "Comprendre vos besoins, votre activité et vos objectifs."
+      },
+      "design": {
+        "title": "Conception",
+        "text": "Définir la stratégie, le design et l’architecture du projet."
+      },
+      "development": {
+        "title": "Développement",
+        "text": "Construire, tester et optimiser la solution."
+      },
+      "delivery": {
+        "title": "Livraison",
+        "text": "Déployer le projet et assurer l’accompagnement."
+      }
+    }
+  },
+  "testimonials": {
+    "label": "Témoignages",
+    "title": "Ils nous ont fait confiance."
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Questions fréquentes.",
+    "intro": "Vous ne trouvez pas votre réponse ?",
+    "contact": "Contactez-nous"
+  },
+  "cta": {
+    "label": "Parlons de votre projet",
+    "line1": "Vous avez une idée ?",
+    "line2": "Construisons-la ensemble.",
+    "quote": "Demander un devis",
+    "whatsapp": "Écrire sur WhatsApp",
+    "email": "Envoyer un e-mail",
+    "whatsappText": "Bonjour IBISTUDIO, j’aimerais parler d’un projet."
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "services": "Services",
+    "contact": "Contact",
+    "follow": "Suivre le studio",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "rights": "Tous droits réservés.",
+    "backToTop": "Haut de page"
+  },
+  "servicesPage": {
+    "label": "Services",
+    "title": "Ce que nous faisons, et comment nous le faisons bien.",
+    "intro": "IBISTUDIO réunit design, développement et stratégie pour livrer des solutions digitales complètes.",
+    "included": "Ce que comprend ce service",
+    "related": "Réalisations associées",
+    "otherServices": "Autres services",
+    "ctaTitle": "Un projet de {service} ?",
+    "ctaText": "Décrivez votre besoin, nous revenons vers vous avec une proposition claire."
+  },
+  "projectsPage": {
+    "label": "Réalisations",
+    "title": "Des projets concrets, conçus pour durer.",
+    "intro": "Sites web, plateformes e-commerce, applications, logiciels et identités visuelles.",
+    "all": "Tous",
+    "filter": "Filtrer par catégorie",
+    "empty": "Aucune réalisation publiée dans cette catégorie pour le moment.",
+    "client": "Client",
+    "category": "Catégorie",
+    "date": "Livraison",
+    "technologies": "Technologies",
+    "visit": "Voir le site",
+    "code": "Voir le code",
+    "gallery": "Galerie",
+    "video": "Vidéo du projet",
+    "service": "Service associé",
+    "prev": "Projet précédent",
+    "next": "Projet suivant",
+    "related": "Projets similaires",
+    "about": "À propos du projet",
+    "fullPage": "Page complète",
+    "scrollHint": "Faites défiler pour parcourir la page",
+    "visuals": "Visuels"
+  },
+  "brandingPage": {
+    "label": "Logos & Branding",
+    "title": "L’identité visuelle, au cœur de votre marque.",
+    "intro": "Chaque marque mérite un langage visuel propre. Voici une sélection de logos et d’identités réalisés pour nos clients.",
+    "caseStudy": "Voir l’étude de cas",
+    "enlarge": "Agrandir"
+  },
+  "studioPage": {
+    "label": "Le studio",
+    "title": "Un studio indépendant, une exigence de grande agence.",
+    "intro": "IBISTUDIO est un studio digital indépendant. Nous concevons et développons des sites web, des applications, des logiciels de gestion et des identités visuelles pour des entreprises au Maroc, en France, au Canada et à l’international.",
+    "missionTitle": "Notre mission",
+    "missionText": "Aider chaque entreprise à exister en ligne avec des outils beaux, utiles et performants, sans complexité inutile.",
+    "approachTitle": "Notre approche",
+    "approachText": "Un interlocuteur direct, des choix techniques expliqués, un design pensé pour vos clients et un suivi après la livraison.",
+    "valuesTitle": "Ce qui nous guide",
+    "remote": "Basé au Maroc, nous travaillons à distance avec des clients du monde entier, en français et en anglais."
+  },
+  "blogPage": {
+    "label": "Blog",
+    "title": "Idées, conseils et coulisses.",
+    "intro": "Des articles pour mieux comprendre le web, le design et le développement.",
+    "empty": "Les premiers articles arrivent bientôt.",
+    "published": "Publié le {date}",
+    "backToBlog": "Retour au blog"
+  },
+  "quotePage": {
+    "label": "Devis",
+    "title": "Parlons de votre projet.",
+    "intro": "Quelques questions pour comprendre votre besoin. Comptez environ trois minutes. Aucune inscription n’est nécessaire."
+  },
+  "contactPage": {
+    "label": "Contact",
+    "title": "Écrivez-nous.",
+    "intro": "Une question, une collaboration ou simplement un bonjour ? Nous répondons à chaque message.",
+    "direct": "Contact direct",
+    "quoteHint": "Vous avez un projet précis ?",
+    "quoteLink": "Demandez plutôt un devis"
+  },
+  "quoteForm": {
+    "steps": {
+      "services": "Services",
+      "project": "Projet",
+      "budget": "Budget & délai",
+      "contact": "Coordonnées",
+      "confirmation": "Confirmation"
+    },
+    "stepOf": "Étape {current} sur {total}",
+    "servicesTitle": "Quels services vous intéressent ?",
+    "servicesHint": "Sélectionnez un ou plusieurs services.",
+    "projectTitle": "Parlez-nous de votre projet",
+    "budgetTitle": "Budget et délai",
+    "contactTitle": "Vos coordonnées",
+    "projectName": "Nom du projet",
+    "description": "Description du projet",
+    "descriptionHint": "Objectifs, public visé, contexte… (20 caractères minimum)",
+    "existingUrl": "Site web existant (optionnel)",
+    "desiredFeatures": "Fonctionnalités souhaitées (optionnel)",
+    "budget": "Budget estimé",
+    "currency": "Devise",
+    "currencyHint": "Les fourchettes de budget s’adaptent à la devise choisie (montants indicatifs).",
+    "timeline": "Délai souhaité",
+    "fullName": "Nom complet",
+    "company": "Entreprise (optionnel)",
+    "email": "E-mail",
+    "phone": "Téléphone ou WhatsApp (optionnel)",
+    "country": "Pays",
+    "preferredContact": "Moyen de contact préféré",
+    "consent": "J’accepte que mes données soient utilisées pour traiter ma demande, conformément à la politique de confidentialité.",
+    "privacyLink": "Lire la politique de confidentialité",
+    "back": "Retour",
+    "next": "Continuer",
+    "submit": "Envoyer la demande",
+    "submitting": "Envoi en cours…",
+    "summary": "Récapitulatif",
+    "successTitle": "Merci, votre demande est bien reçue.",
+    "successText": "Votre référence : {reference}. Nous étudions votre projet et revenons vers vous rapidement.",
+    "successEmail": "Un e-mail de confirmation vous a été envoyé.",
+    "newRequest": "Faire une nouvelle demande",
+    "noServices": "Les services seront bientôt disponibles. Vous pouvez nous écrire via la page contact."
+  },
+  "budgets": {
+    "lt_2000": "Moins de 2 000",
+    "2000_5000": "2 000 – 5 000",
+    "5000_10000": "5 000 – 10 000",
+    "10000_25000": "10 000 – 25 000",
+    "gt_25000": "Plus de 25 000",
+    "tbd": "À discuter"
+  },
+  "timelines": {
+    "asap": "Dès que possible",
+    "one_month": "Sous un mois",
+    "three_months": "Sous trois mois",
+    "flexible": "Flexible"
+  },
+  "contactMethods": {
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp"
+  },
+  "contactForm": {
+    "fullName": "Nom complet",
+    "email": "E-mail",
+    "subject": "Sujet",
+    "message": "Message",
+    "consent": "J’accepte que mes données soient utilisées pour répondre à mon message.",
+    "submit": "Envoyer le message",
+    "submitting": "Envoi en cours…",
+    "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement."
+  },
+  "formErrors": {
+    "validation": "Merci de vérifier les champs indiqués.",
+    "rateLimited": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
+    "server": "Une erreur est survenue. Votre demande n’a pas pu être envoyée, merci de réessayer.",
+    "spam": "Votre envoi n’a pas pu être traité."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Adresse e-mail invalide.",
+    "url": "URL invalide (elle doit commencer par https://).",
+    "tooShort": "Ce champ est trop court.",
+    "tooLong": "Ce champ est trop long.",
+    "consent": "Votre consentement est nécessaire pour continuer.",
+    "services": "Sélectionnez au moins un service.",
+    "invalid": "Valeur invalide.",
+    "mismatch": "Les mots de passe ne correspondent pas."
+  },
+  "notFound": {
+    "label": "Erreur 404",
+    "title": "Cette page s’est égarée.",
+    "text": "La page que vous cherchez n’existe pas ou a été déplacée.",
+    "home": "Retour à l’accueil",
+    "projects": "Voir nos réalisations"
+  },
+  "legal": {
+    "updated": "Dernière mise à jour : {date}",
+    "privacy": {
+      "intro": "La présente politique explique comment {studio} collecte et utilise les données personnelles transmises via ce site.",
+      "sections": [
+        {
+          "title": "Données collectées",
+          "text": "Nous collectons uniquement les informations que vous nous transmettez volontairement via les formulaires de contact et de demande de devis : nom, e-mail, téléphone, entreprise, pays et description de votre projet."
+        },
+        {
+          "title": "Finalités",
+          "text": "Ces données servent exclusivement à répondre à vos demandes, à établir des propositions commerciales et à assurer le suivi de nos échanges. Elles ne sont ni vendues ni cédées."
+        },
+        {
+          "title": "Base légale",
+          "text": "Le traitement repose sur votre consentement, exprimé lors de l’envoi d’un formulaire, et sur l’exécution de mesures précontractuelles prises à votre demande."
+        },
+        {
+          "title": "Durée de conservation",
+          "text": "Les demandes sont conservées le temps nécessaire au traitement de votre projet, puis archivées ou supprimées dans un délai raisonnable."
+        },
+        {
+          "title": "Sous-traitants",
+          "text": "Le site s’appuie sur des prestataires techniques pour l’hébergement (Vercel), la base de données (Neon), l’envoi d’e-mails (Resend), le stockage de médias (Cloudinary) et la protection anti-abus (Upstash)."
+        },
+        {
+          "title": "Cookies",
+          "text": "Le site public n’utilise pas de cookies publicitaires. Un cookie technique est utilisé uniquement pour l’espace d’administration sécurisé."
+        },
+        {
+          "title": "Vos droits",
+          "text": "Vous pouvez demander l’accès, la rectification ou la suppression de vos données à tout moment en nous écrivant. Au Maroc, ces droits s’exercent conformément à la loi 09-08 ; dans l’Union européenne, conformément au RGPD."
+        }
+      ],
+      "contact": "Pour exercer vos droits, écrivez-nous à <link>{email}</link>.",
+      "contactFallback": "Pour exercer vos droits, utilisez le formulaire de la page contact."
+    },
+    "notice": {
+      "sections": [
+        {
+          "title": "Éditeur du site",
+          "text": "Ce site est édité par {studio}, studio digital indépendant."
+        },
+        {
+          "title": "Hébergement",
+          "text": "Le site est hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis."
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "text": "L’ensemble des contenus (textes, visuels, logos, mise en page) est protégé. Les projets présentés le sont avec l’accord de leurs propriétaires. Toute reproduction sans autorisation est interdite."
+        },
+        {
+          "title": "Responsabilité",
+          "text": "Les informations publiées sont fournies à titre indicatif et peuvent être modifiées à tout moment."
+        }
+      ],
+      "contact": "Contact : <link>{email}</link>"
+    }
+  }
+}
