@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import Image, { type ImageProps } from "next/image";
 import { LogoMark } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
@@ -13,7 +14,12 @@ function isOptimizable(src: string) {
 }
 
 /** next/image for Cloudinary; external URLs are rendered unoptimized but still lazy. */
-export function SmartImage({ src, alt, quality = 90, ...props }: Omit<ImageProps, "src"> & { src: string }) {
+export function SmartImage({
+  src,
+  alt,
+  quality = 90,
+  ...props
+}: Omit<ImageProps, "src"> & { src: string; ref?: Ref<HTMLImageElement> }) {
   return <Image src={src} alt={alt} quality={quality} unoptimized={!isOptimizable(src)} {...props} />;
 }
 

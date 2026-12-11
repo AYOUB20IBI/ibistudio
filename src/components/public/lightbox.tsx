@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { SmartImage } from "@/components/ui/media";
-import { ImageReveal } from "@/components/animation/effects";
 import { gsap } from "@/components/animation/gsap";
 import { cn } from "@/lib/utils";
 
@@ -121,9 +120,10 @@ export function Gallery({
                 className="group relative block w-full bg-mist p-4 text-left transition-colors hover:bg-[#EDEDED] md:p-6"
                 aria-label={t("openImage", { index: i + 1 })}
               >
-                <ImageReveal zoom={false} className="transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
+                <div className="relative transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
                   {img.width && img.height ? (
-                    <SmartImage
+                    <FadeImage
+                      eager={i < 6}
                       src={img.url}
                       alt={img.alt}
                       width={img.width}
@@ -133,10 +133,10 @@ export function Gallery({
                     />
                   ) : (
                     <div className="relative aspect-[4/5]">
-                      <SmartImage src={img.url} alt={img.alt} fill sizes="(min-width:1280px) 440px, (min-width:1024px) 34vw, (min-width:640px) 50vw, 100vw" className="object-contain" />
+                      <FadeImage eager={i < 6} src={img.url} alt={img.alt} fill sizes="(min-width:1280px) 440px, (min-width:1024px) 34vw, (min-width:640px) 50vw, 100vw" className="object-contain" />
                     </div>
                   )}
-                </ImageReveal>
+                </div>
                 <span className="absolute right-6 top-6 inline-flex size-10 items-center justify-center bg-paper text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:right-8 md:top-8">
                   <Expand className="size-4" aria-hidden />
                 </span>
@@ -169,8 +169,9 @@ export function Gallery({
               className="group relative block w-full text-left"
               aria-label={t("openImage", { index: i + 1 })}
             >
-              <ImageReveal zoom={variant !== "logos"} className={variant === "logos" ? "aspect-square" : i % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}>
-                <SmartImage
+              <div className={cn("relative overflow-hidden", variant === "logos" ? "aspect-square" : i % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/3]")}>
+                <FadeImage
+                  eager={i < 4}
                   src={img.url}
                   alt={img.alt}
                   fill
@@ -180,7 +181,7 @@ export function Gallery({
                     variant === "logos" ? "object-contain p-12 md:p-20" : "object-cover",
                   )}
                 />
-              </ImageReveal>
+              </div>
               <span className="absolute bottom-4 right-4 inline-flex size-11 items-center justify-center bg-paper text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 <Expand className="size-4" aria-hidden />
               </span>
@@ -192,5 +193,26 @@ export function Gallery({
 
       {viewer}
     </>
+  );
+}
+
+/**
+ * Image that starts loading right away when `eager` (no lazy wait for scroll)
+ * and fades in as soon as it has decoded, instead of a scroll-triggered reveal.
+ */
+function FadeImage({ eager, className, ...props }: ComponentProps<typeof SmartImage> & { eager?: boolean }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth > 0) setLoaded(true);
+  }, []);
+  return (
+    <SmartImage
+      ref={ref}
+      loading={eager ? "eager" : "lazy"}
+      onLoad={() => setLoaded(true)}
+      className={cn("transition-opacity duration-500 ease-out", loaded ? "opacity-100" : "opacity-0", className)}
+      {...props}
+    />
   );
 }
