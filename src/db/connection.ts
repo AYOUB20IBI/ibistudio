@@ -12,7 +12,7 @@ import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
 import { drizzle as drizzleWs } from "drizzle-orm/neon-serverless";
 import * as schema from "./schema";
 
-const RETRIES = 3;
+const RETRIES = 4;
 const RETRY_STATUS = new Set([502, 503, 504]);
 const CONNECTION_CODES = /ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|EPIPE|UND_ERR_CONNECT_TIMEOUT|UND_ERR_SOCKET|UND_ERR_HEADERS_TIMEOUT/;
 
@@ -37,14 +37,30 @@ export function isConnectionError(error: unknown): boolean {
 }
 
 /**
- * fetch that retries only when the request never reached Postgres
- * (thrown connection error, or 502/503/504 from the Neon proxy).
+ * An HTTP error response from Neon that did not come from running the SQL:
+ * proxy / compute unavailable (e.g. waking up), or a connection-class SQLSTATE.
+ * Ordinary SQL errors (syntax, constraint, missing table…) are never retried.
  */
+async function isTransientResponse(res: Response): Promise<boolean> {
+  if (res.ok) return false;
+  if (RETRY_STATUS.has(res.status)) return true;
+  try {
+    const body = (await res.clone().json()) as { code?: unknown; message?: unknown };
+    const code = typeof body.code === "string" ? body.code : "";
+    if (/^[0-9A-Z]{5}$/.test(code)) return code.startsWith("08") || code === "57P01" || code === "57P03" || code === "53300";
+    const msg = typeof body.message === "string" ? body.message : "";
+    return /compute|connect|timeout|timed out|terminat|unavailable|overload|too many/i.test(msg);
+  } catch {
+    return res.status >= 500;
+  }
+}
+
+/** fetch that retries only when the request never ran on Postgres. */
 const retryingFetch: typeof fetch = async (input, init) => {
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(input, init);
-      if (RETRY_STATUS.has(res.status) && attempt < RETRIES) {
+      if (attempt < RETRIES && (await isTransientResponse(res))) {
         await sleep(backoff(attempt));
         continue;
       }

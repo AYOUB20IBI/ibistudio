@@ -11,12 +11,15 @@ export function ImageReveal({
   direction = "up",
   immediate = false,
   delay = 0,
+  zoom = true,
 }: {
   children: ReactNode;
   className?: string;
   direction?: "up" | "left";
   immediate?: boolean;
   delay?: number;
+  /** Zoom the media in while revealing. Off for artwork that must never be cropped. */
+  zoom?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useMotion(({ isDesktop }) => {
@@ -29,7 +32,7 @@ export function ImageReveal({
       scrollTrigger: immediate ? undefined : { trigger: el, start: "top 85%", once: true },
     });
     tl.fromTo(el, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" });
-    if (media && isDesktop) tl.from(media, { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.1);
+    if (zoom && media && isDesktop) tl.from(media, { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.1);
   }, ref);
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>

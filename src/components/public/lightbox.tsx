@@ -121,19 +121,19 @@ export function Gallery({
                 className="group relative block w-full bg-mist p-4 text-left transition-colors hover:bg-[#EDEDED] md:p-6"
                 aria-label={t("openImage", { index: i + 1 })}
               >
-                <ImageReveal>
+                <ImageReveal zoom={false} className="transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
                   {img.width && img.height ? (
                     <SmartImage
                       src={img.url}
                       alt={img.alt}
                       width={img.width}
                       height={img.height}
-                      sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
-                      className="h-auto w-full shadow-[0_18px_36px_-18px_rgb(8_8_8/0.35)] transition-transform duration-700 ease-out-expo group-hover:-translate-y-1"
+                      sizes="(min-width:1280px) 440px, (min-width:1024px) 34vw, (min-width:640px) 50vw, 100vw"
+                      className="h-auto w-full shadow-[0_18px_36px_-18px_rgb(8_8_8/0.35)]"
                     />
                   ) : (
                     <div className="relative aspect-[4/5]">
-                      <SmartImage src={img.url} alt={img.alt} fill sizes="(min-width:1024px) 30vw, 100vw" className="object-contain" />
+                      <SmartImage src={img.url} alt={img.alt} fill sizes="(min-width:1280px) 440px, (min-width:1024px) 34vw, (min-width:640px) 50vw, 100vw" className="object-contain" />
                     </div>
                   )}
                 </ImageReveal>
@@ -169,7 +169,7 @@ export function Gallery({
               className="group relative block w-full text-left"
               aria-label={t("openImage", { index: i + 1 })}
             >
-              <ImageReveal className={variant === "logos" ? "aspect-square" : i % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}>
+              <ImageReveal zoom={variant !== "logos"} className={variant === "logos" ? "aspect-square" : i % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}>
                 <SmartImage
                   src={img.url}
                   alt={img.alt}
