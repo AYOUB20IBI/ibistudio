@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { SplitHeading, Reveal } from "@/components/animation/reveal";
 import { Label } from "@/components/brand/graphics";
 import { ServiceVisual, VisualTag, type ServiceShots } from "@/components/mock/service-visual";
 import { ServiceIcon } from "@/components/public/service-icon";
+import { CardFoot } from "@/components/ui/card-foot";
 import { cn } from "@/lib/utils";
 import type { ServiceItem } from "@/server/data/public/services";
 import { InteractiveList } from "./interactive-list";
@@ -23,21 +23,6 @@ const PLACES: Record<string, string> = {
   "applications-mobiles": "inset-x-[22%] top-[11%]",
   "api-automatisation": "inset-x-[7%] top-[22%]",
 };
-
-/** Slanted brand bands in the bottom-left corner; on hover they run across the card. */
-function Stripes() {
-  return (
-    <span
-      aria-hidden
-      className="absolute inset-y-0 left-0 w-full -translate-x-[58%] -skew-x-[24deg] transition-transform duration-700 ease-out-expo group-has-[a:focus-visible]:translate-x-[16%] group-hover:translate-x-[16%]"
-    >
-      <span className="absolute inset-y-0 -left-full right-[3.4rem] bg-red-fill" />
-      <span className="absolute inset-y-0 right-[2.3rem] w-[1.1rem] bg-red-dark" />
-      <span className="absolute inset-y-0 right-[1.1rem] w-[0.6rem] bg-red-fill" />
-      <span className="absolute inset-y-0 right-[0.35rem] w-[0.2rem] bg-red-fill" />
-    </span>
-  );
-}
 
 /** Cards: visual on top, title and one sentence, red bands at the foot. The whole card is the link. */
 export function ServiceCards({ locale, services, shots, headingLevel = 3 }: { locale: Locale; services: ServiceItem[]; shots: ServiceShots; headingLevel?: 2 | 3 }) {
@@ -73,11 +58,7 @@ export function ServiceCards({ locale, services, shots, headingLevel = 3 }: { lo
             </H>
             <p className="mt-2.5 text-base leading-relaxed text-muted">{s.shortDescription}</p>
           </div>
-          <div className="relative h-14 overflow-hidden">
-            <Stripes />
-            <span aria-hidden className="absolute left-6 top-1/2 -translate-y-1/2 font-mono text-sm font-medium text-paper xl:left-7">{String(i + 1).padStart(2, "0")}</span>
-            <ArrowRight aria-hidden className="absolute right-6 top-1/2 size-5 -translate-y-1/2 transition-[color,translate] duration-500 group-has-[a:focus-visible]:text-paper group-hover:translate-x-1 group-hover:text-paper" />
-          </div>
+          <CardFoot index={i} />
         </li>
       ))}
     </Reveal>
