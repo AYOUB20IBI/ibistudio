@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Mail, Phone } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { resolveLocale } from "@/i18n/server";
-import { Link } from "@/i18n/navigation";
-import { Breadcrumbs, PageIntro } from "@/components/ui/page-parts";
+import { ButtonLink } from "@/components/ui/button";
+import { Breadcrumbs, PageIntro, PAGE_TOP } from "@/components/ui/page-parts";
 import { ContactForm } from "@/components/forms/contact-form";
 import { SocialIcons } from "@/components/layout/social-icons";
 import { getSiteSettings } from "@/server/data/public/settings";
@@ -32,19 +32,19 @@ export default async function ContactPage({ params }: Props) {
   const row = "group flex items-center gap-4 border-b border-paper/15 py-5 transition-colors hover:text-red";
 
   return (
-    <div className="container-site pb-24 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-      <PageIntro number="01" label={t("label")} title={t("title")} intro={t("intro")} highlight={["écrivez-nous.", "Write"]}>
+    <div className={`container-site pb-24 ${PAGE_TOP}`}>
+      <PageIntro label={t("label")} title={t("title")} intro={t("intro")}>
         <Breadcrumbs locale={locale} items={[{ label: nav("contact") }]} />
       </PageIntro>
-      <div className="grid gap-16 py-16 md:py-20 lg:grid-cols-12">
+      <div className="grid gap-12 py-12 md:py-16 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <ContactForm />
         </div>
         <aside className="lg:col-span-5">
-          <div className="bg-ink p-8 text-paper md:p-10">
+          <div className="rounded-xl bg-ink p-7 text-paper md:p-10 lg:sticky lg:top-24">
             {hasDirect && (
               <>
-                <h2 className="eyebrow mb-4 !text-paper/50">{t("direct")}</h2>
+                <h2 className="mb-3 text-xl">{t("direct")}</h2>
                 <ul className="mb-8">
                   {settings.email && (
                     <li>
@@ -73,10 +73,9 @@ export default async function ContactPage({ params }: Props) {
                 </ul>
               </>
             )}
-            <p className="font-display text-xl font-semibold">{t("quoteHint")}</p>
-            <Link href="/devis" className="mt-2 inline-flex items-center gap-2 font-display text-lg text-red underline-offset-4 hover:underline">
-              {t("quoteLink")} →
-            </Link>
+            <h2 className="text-h3 font-bold">{t("quoteHint")}</h2>
+            <p className="mt-3 text-paper/75">{t("quoteText")}</p>
+            <ButtonLink href="/devis" className="mt-6">{nav("quote")}</ButtonLink>
             <div className="mt-10">
               <SocialIcons settings={settings} />
             </div>

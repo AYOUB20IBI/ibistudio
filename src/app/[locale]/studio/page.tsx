@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { resolveLocale } from "@/i18n/server";
-import { Breadcrumbs, PageIntro } from "@/components/ui/page-parts";
-import { ContactCta, WhySection } from "@/components/sections/home-sections";
+import { Breadcrumbs, PageIntro, PAGE_TOP } from "@/components/ui/page-parts";
+import { AboutPoints } from "@/components/sections/solutions";
+import { ProjectWall } from "@/components/sections/project-wall";
 import { ProcessSection } from "@/components/sections/process";
-import { TechMarquee } from "@/components/sections/tech-marquee";
-import { Reveal } from "@/components/animation/reveal";
-import { LogoMark } from "@/components/brand/logo";
+import { ContactSection } from "@/components/sections/contact";
+import { TechSection } from "@/components/sections/tech";
+import { SplitHeading } from "@/components/animation/reveal";
 import { getSiteSettings } from "@/server/data/public/settings";
+import { listPublishedProjects } from "@/server/data/public/projects";
 import { buildMetadata } from "@/lib/seo";
+import { PAGE_SIZE } from "@/config/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,50 +23,44 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StudioPage({ params }: Props) {
   const locale = await resolveLocale(params);
-  const [t, nav, settings] = await Promise.all([
+  const [t, ta, nav, settings, { items: projects }] = await Promise.all([
     getTranslations({ locale, namespace: "studioPage" }),
+    getTranslations({ locale, namespace: "about" }),
     getTranslations({ locale, namespace: "nav" }),
     getSiteSettings(),
+    listPublishedProjects(locale, { page: 1, pageSize: PAGE_SIZE.projects }),
   ]);
 
   return (
     <>
-      <div className="container-site pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-        <PageIntro number="01" label={t("label")} title={t("title")} highlight={["indépendant,", "independent"]}>
+      <div className={`container-site ${PAGE_TOP}`}>
+        <PageIntro label={ta("label")} title={t("title")} intro={t("remote")}>
           <Breadcrumbs locale={locale} items={[{ label: nav("studio") }]} />
         </PageIntro>
-
-        <div className="grid gap-16 py-16 md:py-24 lg:grid-cols-12">
-          <div className="relative lg:col-span-5">
-            <div className="relative aspect-square max-w-md bg-red">
-              <LogoMark className="size-full" />
-              <span className="absolute -bottom-4 -right-4 bg-ink px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] text-paper">
-                {settings.slogan[locale]}
-              </span>
+        <div className="grid gap-x-16 gap-y-12 py-14 md:py-24 lg:grid-cols-2">
+          <div className="order-last lg:order-first"><ProjectWall locale={locale} projects={projects} /></div>
+          <div>
+            <p className="font-display text-h3 font-medium">{t("intro")}</p>
+            <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
+              {(["mission", "approach"] as const).map((k) => (
+                <div key={k}>
+                  <h2 className="text-xl tracking-[-0.02em]">{t(`${k}Title`)}</h2>
+                  <p className="mt-3 text-muted">{t(`${k}Text`)}</p>
+                </div>
+              ))}
             </div>
           </div>
-          <Reveal className="space-y-12 lg:col-span-7" stagger={0.1}>
-            <p data-reveal className="font-display text-[clamp(1.35rem,1.1rem+1vw,2rem)] leading-snug tracking-[-0.02em]">
-              {t("intro")}
-            </p>
-            <div data-reveal className="grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
-              <div>
-                <h2 className="eyebrow mb-4 !text-red">{t("missionTitle")}</h2>
-                <p className="text-graphite">{t("missionText")}</p>
-              </div>
-              <div>
-                <h2 className="eyebrow mb-4 !text-red">{t("approachTitle")}</h2>
-                <p className="text-graphite">{t("approachText")}</p>
-              </div>
-            </div>
-            <p data-reveal className="border-l-2 border-red pl-5 text-muted">{t("remote")}</p>
-          </Reveal>
         </div>
       </div>
-      <TechMarquee locale={locale} />
-      <WhySection locale={locale} />
-      <ProcessSection />
-      <ContactCta locale={locale} settings={settings} />
+      <section aria-labelledby="commitments-title" className="section-pad border-t border-line">
+        <div className="container-site grid gap-x-16 gap-y-10 lg:grid-cols-2">
+          <SplitHeading id="commitments-title" className="max-w-[14ch] text-h2 font-bold lg:sticky lg:top-28 lg:self-start">{ta("title")}</SplitHeading>
+          <AboutPoints locale={locale} />
+        </div>
+      </section>
+      <TechSection locale={locale} />
+      <ProcessSection locale={locale} />
+      <ContactSection locale={locale} settings={settings} />
     </>
   );
 }

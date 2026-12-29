@@ -9,7 +9,7 @@ import { Check, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ServiceIcon } from "@/components/public/service-icon";
-import { gsap, useGSAP } from "@/components/animation/gsap";
+import { gsap, prefersReducedMotion, useGSAP } from "@/components/animation/gsap";
 import {
   BUDGETS,
   CONTACT_METHODS,
@@ -79,7 +79,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
     { dependencies: [step, result] },
   );
 
-  const scrollTop = () => top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollTop = () => top.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
 
   async function next() {
     const valid = await trigger(STEP_FIELDS[STEPS[step]], { shouldFocus: true });
@@ -116,14 +116,14 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
   }
 
   if (!services.length) {
-    return <p className="ib-hatch px-8 py-16 text-center text-muted">{t("noServices")}</p>;
+    return <p className="rounded-xl bg-mist px-8 py-16 text-center text-muted">{t("noServices")}</p>;
   }
 
   if (result) {
     const selected = services.filter((s) => values.serviceIds?.includes(s.id));
     return (
-      <div ref={panel} className="border border-ink p-8 md:p-14" aria-live="polite">
-        <span className="inline-flex size-14 items-center justify-center bg-red text-paper">
+      <div ref={panel} className="rounded-xl border border-ink p-6 md:p-14" aria-live="polite">
+        <span className="inline-flex size-14 items-center justify-center rounded-full bg-red-fill text-paper">
           <Check className="size-7" aria-hidden />
         </span>
         <h2 className="mt-8 text-h3">{t("successTitle")}</h2>
@@ -161,7 +161,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
     <div ref={top} className="scroll-mt-28">
       {/* Stepper */}
       <div className="mb-12">
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted" aria-live="polite">
+        <p className="mb-4 font-mono text-sm text-muted" aria-live="polite">
           {t("stepOf", { current: step + 1, total: STEPS.length + 1 })} — {t(`steps.${current}`)}
         </p>
         <div className="h-[3px] w-full bg-line" aria-hidden>
@@ -169,7 +169,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
         </div>
         <ol className="mt-4 hidden grid-cols-5 gap-2 md:grid">
           {[...STEPS, "confirmation" as const].map((s, i) => (
-            <li key={s} className={cn("font-mono text-[0.7rem] uppercase tracking-[0.1em]", i <= step ? "text-ink" : "text-muted/60")}>
+            <li key={s} className={cn("font-mono text-xs", i <= step ? "text-ink" : "text-muted")}>
               {String(i + 1).padStart(2, "0")} {t(`steps.${s}`)}
             </li>
           ))}
@@ -214,7 +214,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
                 })}
               </div>
               {errors.serviceIds && (
-                <p id="services-error" role="alert" className="mt-4 text-sm font-medium text-red">
+                <p id="services-error" role="alert" className="mt-4 text-sm font-medium text-red-text">
                   {fe(errors.serviceIds.message)}
                 </p>
               )}
@@ -255,7 +255,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
               </fieldset>
               <fieldset aria-describedby={errors.budget ? "budget-error" : undefined}>
                 <legend className="mb-4 font-display font-medium">
-                  {t("budget")} <span className="text-red" aria-hidden>*</span>
+                  {t("budget")} <span className="text-red-text" aria-hidden>*</span>
                 </legend>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {BUDGETS.map((b) => (
@@ -266,11 +266,11 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
                     </ChoiceCard>
                   ))}
                 </div>
-                {errors.budget && <p id="budget-error" role="alert" className="mt-3 text-sm font-medium text-red">{fe(errors.budget.message)}</p>}
+                {errors.budget && <p id="budget-error" role="alert" className="mt-3 text-sm font-medium text-red-text">{fe(errors.budget.message)}</p>}
               </fieldset>
               <fieldset aria-describedby={errors.timeline ? "timeline-error" : undefined}>
                 <legend className="mb-4 font-display font-medium">
-                  {t("timeline")} <span className="text-red" aria-hidden>*</span>
+                  {t("timeline")} <span className="text-red-text" aria-hidden>*</span>
                 </legend>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {TIMELINES.map((tl) => (
@@ -279,7 +279,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
                     </ChoiceCard>
                   ))}
                 </div>
-                {errors.timeline && <p id="timeline-error" role="alert" className="mt-3 text-sm font-medium text-red">{fe(errors.timeline.message)}</p>}
+                {errors.timeline && <p id="timeline-error" role="alert" className="mt-3 text-sm font-medium text-red-text">{fe(errors.timeline.message)}</p>}
               </fieldset>
             </div>
           )}
@@ -328,7 +328,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
                     </Link>
                   </span>
                 </label>
-                {errors.consent && <p id="consent-error" role="alert" className="mt-2 text-sm font-medium text-red">{fe(errors.consent.message)}</p>}
+                {errors.consent && <p id="consent-error" role="alert" className="mt-2 text-sm font-medium text-red-text">{fe(errors.consent.message)}</p>}
               </div>
             </fieldset>
           )}
@@ -367,7 +367,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
   if (!value) return null;
   return (
     <div className="grid gap-1 py-4 sm:grid-cols-3">
-      <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{label}</dt>
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="sm:col-span-2">{value}</dd>
     </div>
   );

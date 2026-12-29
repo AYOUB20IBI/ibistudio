@@ -5,8 +5,8 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localizedUrl, type Href } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { RevealText } from "@/components/animation/reveal";
-import { SectionNumber } from "@/components/animation/effects";
+import { SplitHeading } from "@/components/animation/reveal";
+import { Label } from "@/components/brand/graphics";
 import { JsonLd } from "./json-ld";
 
 
@@ -17,11 +17,11 @@ export async function Breadcrumbs({ locale, items, dark = false }: { locale: Loc
   const all: Crumb[] = [{ label: t("home"), href: "/" }, ...items];
   return (
     <>
-      <nav aria-label={t("breadcrumb")} className="mb-10">
-        <ol className={cn("flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.1em]", dark ? "text-paper/60" : "text-muted")}>
+      <nav aria-label={t("breadcrumb")} className="mb-8 md:mb-12">
+        <ol className={cn("flex flex-wrap items-center gap-2 text-sm", dark ? "text-paper/60" : "text-muted")}>
           {all.map((c, i) => (
             <li key={i} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden className="text-red">/</span>}
+              {i > 0 && <span aria-hidden className="text-red-text">/</span>}
               {c.href && i < all.length - 1 ? (
                 <Link href={c.href} className={cn("link-underline", dark ? "hover:text-paper" : "hover:text-ink")}>
                   {c.label}
@@ -51,29 +51,29 @@ export async function Breadcrumbs({ locale, items, dark = false }: { locale: Loc
   );
 }
 
+/** Top padding that clears the fixed header. */
+export const PAGE_TOP = "pt-[calc(var(--header-h)+2rem)] md:pt-[calc(var(--header-h)+3.5rem)]";
+
 export function PageIntro({
-  number,
   label,
   title,
-  highlight,
   intro,
   children,
   aside,
 }: {
-  number: string;
   label: string;
-  title: string;
-  highlight?: string[];
+  title: ReactNode;
   intro?: string;
+  /** Breadcrumbs. */
   children?: ReactNode;
   aside?: ReactNode;
 }) {
   return (
-    <header className="border-b border-line pb-16 md:pb-24">
+    <header className="border-b border-line pb-12 md:pb-20">
       {children}
-      <SectionNumber value={number} label={label} className="mb-8" />
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <RevealText as="h1" text={title} highlight={highlight} immediate className="text-h1 lg:col-span-8" />
+      <Label className="mb-6">{label}</Label>
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end">
+        <SplitHeading as="h1" immediate className="text-h1 lg:col-span-8">{title}</SplitHeading>
         <div className="lg:col-span-4">
           {intro && <p className="text-lead text-muted">{intro}</p>}
           {aside}
@@ -97,7 +97,7 @@ export async function Pagination({
   if (totalPages <= 1) return null;
   const t = await getTranslations({ locale, namespace: "common" });
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
-  const item = "inline-flex size-12 items-center justify-center border border-line font-mono text-sm transition-colors hover:border-ink";
+  const item = "inline-flex size-12 items-center justify-center rounded-[10px] border border-line font-mono text-sm transition-colors hover:border-ink";
   return (
     <nav aria-label={t("pagination")} className="mt-16 flex flex-wrap items-center gap-2">
       {page > 1 && (
@@ -113,7 +113,7 @@ export async function Pagination({
           aria-label={t("page", { page: p, total: totalPages })}
           className={cn(item, p === page && "border-ink bg-ink text-paper")}
         >
-          {String(p).padStart(2, "0")}
+          {p}
         </Link>
       ))}
       {page < totalPages && (

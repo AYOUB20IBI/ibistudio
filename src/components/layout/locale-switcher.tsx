@@ -30,20 +30,20 @@ export function LocaleSwitcher({ className, dark = false }: { className?: string
     <div
       role="group"
       aria-label={t("language")}
-      className={cn("flex items-center font-mono text-xs uppercase tracking-[0.12em]", pending && "opacity-60", className)}
+      className={cn("flex items-center text-[0.95rem]", pending && "opacity-60", className)}
     >
       {locales.map((l, i) => (
         <span key={l} className="flex items-center">
-          {i > 0 && <span aria-hidden className={cn("px-1.5", dark ? "text-paper/30" : "text-ink/25")}>/</span>}
+          {i > 0 && <span aria-hidden className={cn("px-0.5", dark ? "text-paper/30" : "text-ink/25")}>/</span>}
           <button
             type="button"
             lang={l}
             onClick={() => switchTo(l)}
             aria-pressed={l === current}
-            aria-label={t("switchTo", { language: NAMES[l] })}
+            aria-label={`${l.toUpperCase()}, ${t("switchTo", { language: NAMES[l] })}`}
             className={cn(
-              "min-h-11 min-w-8 px-1 transition-colors",
-              l === current ? "text-red" : dark ? "text-paper/70 hover:text-paper" : "text-ink/60 hover:text-ink",
+              "min-h-11 min-w-9 px-1.5 uppercase transition-colors",
+              l === current ? "font-semibold" : dark ? "text-paper/70 hover:text-paper" : "text-muted hover:text-ink",
             )}
           >
             {l}

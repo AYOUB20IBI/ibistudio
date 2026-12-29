@@ -17,21 +17,21 @@ export function BrowserChrome({ url, dark = false, className }: { url?: string |
   return (
     <div
       className={cn(
-        "flex h-7 shrink-0 items-center gap-3 border-b px-3 md:h-9 md:px-4",
+        "flex h-6 shrink-0 items-center gap-3 border-b px-3 md:h-7",
         dark ? "border-paper/10 bg-graphite" : "border-line bg-[#F0F0F0]",
         className,
       )}
       aria-hidden
     >
       <span className="flex gap-1.5">
-        <span className="size-2 rounded-full bg-red md:size-2.5" />
-        <span className={cn("size-2 rounded-full md:size-2.5", dark ? "bg-paper/25" : "bg-ink/15")} />
-        <span className={cn("size-2 rounded-full md:size-2.5", dark ? "bg-paper/25" : "bg-ink/15")} />
+        <span className="size-2 rounded-full bg-red" />
+        <span className={cn("size-2 rounded-full", dark ? "bg-paper/25" : "bg-ink/15")} />
+        <span className={cn("size-2 rounded-full", dark ? "bg-paper/25" : "bg-ink/15")} />
       </span>
       {host && (
         <span
           className={cn(
-            "mx-auto flex h-4 max-w-[60%] items-center gap-1.5 truncate rounded-full px-3 font-mono text-[0.6rem] md:h-5 md:text-[0.68rem]",
+            "mx-auto flex h-4 max-w-[60%] items-center gap-1.5 truncate rounded-full px-3 font-mono text-[0.625rem]",
             dark ? "bg-paper/10 text-paper/70" : "bg-paper text-muted",
           )}
         >
@@ -66,7 +66,7 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-[6px] border shadow-[0_40px_80px_-40px_rgb(8_8_8/0.55),0_12px_24px_-12px_rgb(8_8_8/0.18)]",
+        "flex w-full flex-col overflow-hidden rounded-[10px] border shadow-[0_32px_60px_-32px_rgb(8_8_8/0.45),0_10px_20px_-12px_rgb(8_8_8/0.16)]",
         dark ? "border-paper/10 bg-graphite" : "border-ink/10 bg-paper",
         className,
       )}
@@ -81,7 +81,7 @@ export function BrowserFrame({
 
 /**
  * Presentation of a project visual inside a fixed-ratio stage:
- * - "web": screenshot in a browser frame on a hatched / dark backdrop
+ * - "web": screenshot in a browser frame on a light gray / dark backdrop
  * - "print": artwork shown whole (object-contain) on a light backdrop, never cropped
  */
 export function ProjectVisual({
@@ -120,12 +120,12 @@ export function ProjectVisual({
       data-media
       className={cn(
         "relative flex items-center justify-center overflow-hidden",
-        dark ? "bg-ink" : presentation === "web" ? "ib-hatch" : "bg-mist",
+        dark ? "bg-ink" : "bg-mist",
         className,
       )}
     >
       {presentation === "web" ? (
-        <div className={cn("w-[86%] max-w-[1400px] transition-transform duration-[1.2s] ease-out-expo", innerClassName)}>
+        <div className={cn("w-[84%] max-w-[1400px] transition-transform duration-700 ease-out-expo", innerClassName)}>
           <BrowserFrame src={src} alt={alt} url={url} sizes={sizes} priority={priority} dark={dark} />
         </div>
       ) : (

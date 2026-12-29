@@ -1,61 +1,60 @@
 import type { MetadataRoute } from "next";
-import { getPathname } from "@/i18n/navigation";
 import { locales, type AppPathname, type Locale } from "@/i18n/routing";
-import { absoluteUrl } from "@/lib/seo";
+import { localizedUrl, type Href } from "@/lib/seo";
 import { getPublishedProjectSlugs } from "@/server/data/public/projects";
 import { getPublishedServiceSlugs } from "@/server/data/public/services";
-import { getPublishedPostSlugs } from "@/server/data/public/content";
+import { getPublishedPostSlugs, listPosts } from "@/server/data/public/content";
 
-const STATIC: AppPathname[] = [
-  "/",
-  "/services",
-  "/projets",
-  "/branding",
-  "/studio",
-  "/blog",
-  "/devis",
-  "/contact",
-  "/confidentialite",
-  "/mentions-legales",
+type StaticPath = Exclude<AppPathname, `${string}[slug]`>;
+type Dynamic = "/projets/[slug]" | "/services/[slug]" | "/blog/[slug]";
+type SlugRow = { id: string; locale: Locale; slug: string; updatedAt: Date };
+
+const STATIC: { path: StaticPath; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/services", priority: 0.9 },
+  { path: "/projets", priority: 0.8 },
+  { path: "/studio", priority: 0.6 },
+  { path: "/devis", priority: 0.7 },
+  { path: "/contact", priority: 0.6 },
+  { path: "/confidentialite", priority: 0.2 },
+  { path: "/mentions-legales", priority: 0.2 },
 ];
 
-type Dynamic = "/projets/[slug]" | "/services/[slug]" | "/blog/[slug]";
+/** One entry per localized URL, each listing every language version (hreflang). */
+function entries(hrefs: Partial<Record<Locale, Href>>, extra: Omit<MetadataRoute.Sitemap[number], "url" | "alternates">) {
+  const urls = Object.fromEntries(locales.flatMap((l) => (hrefs[l] ? [[l, localizedUrl(l, hrefs[l])]] : [])));
+  const languages = urls.fr ? { ...urls, "x-default": urls.fr } : urls;
+  return Object.values(urls).map((url) => ({ url, ...extra, alternates: { languages } }));
+}
 
-function grouped(rows: { locale: Locale; slug: string; updatedAt: Date }[]) {
-  // Each localized slug is its own URL; alternates are resolved per row.
-  return rows;
+function dynamicEntries(pathname: Dynamic, rows: SlugRow[], priority: number) {
+  const byId = new Map<string, SlugRow[]>();
+  for (const r of rows) byId.set(r.id, [...(byId.get(r.id) ?? []), r]);
+  return [...byId.values()].flatMap((group) =>
+    entries(Object.fromEntries(group.map((r) => [r.locale, { pathname, params: { slug: r.slug } }])), {
+      lastModified: group[0].updatedAt,
+      changeFrequency: "monthly",
+      priority,
+    }),
+  );
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, services, posts] = await Promise.all([
+  const [projects, services, posts, firstPosts] = await Promise.all([
     getPublishedProjectSlugs(),
     getPublishedServiceSlugs(),
     getPublishedPostSlugs(),
+    listPosts("fr", { page: 1, pageSize: 1 }),
   ]);
-
-  const staticEntries: MetadataRoute.Sitemap = STATIC.map((pathname) => ({
-    url: absoluteUrl(getPathname({ locale: "fr", href: pathname as "/" })),
-    changeFrequency: pathname === "/" ? "weekly" : "monthly",
-    priority: pathname === "/" ? 1 : 0.7,
-    alternates: {
-      languages: Object.fromEntries(
-        locales.map((l) => [l, absoluteUrl(getPathname({ locale: l, href: pathname as "/" }))]),
-      ),
-    },
-  }));
-
-  const dyn = (pathname: Dynamic, rows: { locale: Locale; slug: string; updatedAt: Date }[]) =>
-    grouped(rows).map((r) => ({
-      url: absoluteUrl(getPathname({ locale: r.locale, href: { pathname, params: { slug: r.slug } } })),
-      lastModified: r.updatedAt,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }));
+  // The blog index is listed once it has something to read.
+  const pages = firstPosts.total > 0 ? [...STATIC, { path: "/blog" as const, priority: 0.6 }] : STATIC;
 
   return [
-    ...staticEntries,
-    ...dyn("/services/[slug]", services),
-    ...dyn("/projets/[slug]", projects),
-    ...dyn("/blog/[slug]", posts),
+    ...pages.flatMap(({ path, priority }) =>
+      entries({ fr: path, en: path }, { changeFrequency: path === "/" ? "weekly" : "monthly", priority }),
+    ),
+    ...dynamicEntries("/services/[slug]", services, 0.9),
+    ...dynamicEntries("/projets/[slug]", projects, 0.6),
+    ...dynamicEntries("/blog/[slug]", posts, 0.6),
   ];
 }

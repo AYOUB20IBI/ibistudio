@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { Breadcrumbs, PageIntro } from "@/components/ui/page-parts";
+import { Breadcrumbs, PageIntro, PAGE_TOP } from "@/components/ui/page-parts";
 import { getSiteSettings } from "@/server/data/public/settings";
 
 export async function LegalPage({ locale, kind }: { locale: Locale; kind: "privacy" | "notice" }) {
-  const [t, meta, settings] = await Promise.all([
+  const [t, meta, tf, settings] = await Promise.all([
     getTranslations({ locale, namespace: "legal" }),
     getTranslations({ locale, namespace: "meta" }),
+    getTranslations({ locale, namespace: "footer" }),
     getSiteSettings(),
   ]);
   const studio = settings.studioName;
@@ -14,11 +15,11 @@ export async function LegalPage({ locale, kind }: { locale: Locale; kind: "priva
   const title = kind === "privacy" ? meta("privacy.title") : meta("legal.title");
 
   return (
-    <div className="container-site pb-24 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-      <PageIntro number="—" label={title} title={title}>
+    <div className={`container-site pb-24 ${PAGE_TOP}`}>
+      <PageIntro label={tf("legal")} title={title}>
         <Breadcrumbs locale={locale} items={[{ label: title }]} />
       </PageIntro>
-      <div className="mx-auto max-w-3xl py-16 prose-ib">
+      <div className="prose-ib max-w-3xl py-12 md:py-16 lg:ml-[33.333%]">
         {kind === "privacy" && <p>{t("privacy.intro", { studio })}</p>}
         {sections.map((s) => (
           <section key={s.title}>

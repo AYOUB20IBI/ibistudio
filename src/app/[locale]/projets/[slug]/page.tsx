@@ -6,22 +6,24 @@ import { SiGithub } from "react-icons/si";
 import { resolveLocale } from "@/i18n/server";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { Breadcrumbs } from "@/components/ui/page-parts";
+import { Breadcrumbs, PAGE_TOP } from "@/components/ui/page-parts";
 import { ButtonAnchor } from "@/components/ui/button";
 import { ProjectVisual } from "@/components/ui/showcase";
 import { ScrollPreview } from "@/components/public/scroll-preview";
 import { Markdown } from "@/components/ui/markdown";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ImageReveal } from "@/components/animation/effects";
-import { RevealText, Reveal } from "@/components/animation/reveal";
+import { Label } from "@/components/brand/graphics";
+import { SplitHeading, Reveal } from "@/components/animation/reveal";
 import { Gallery } from "@/components/public/lightbox";
 import { ProjectFeature } from "@/components/public/project-feature";
-import { ContactCta } from "@/components/sections/home-sections";
+import { ContactSection } from "@/components/sections/contact";
 import { getSiteSettings } from "@/server/data/public/settings";
 import {
   getProjectBySlug,
   getProjectNeighbours,
   getPublishedProjectSlugs,
+  getRetiredProjectSlugs,
   type ProjectCard,
 } from "@/server/data/public/projects";
 import { buildMetadata, localizedUrl, truncate } from "@/lib/seo";
@@ -32,8 +34,9 @@ type ProjectHref = { pathname: "/projets/[slug]"; params: { slug: string } };
 const href = (slug: string): ProjectHref => ({ pathname: "/projets/[slug]", params: { slug } });
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
-  const slugs = (await getPublishedProjectSlugs()).filter((s) => s.locale === params.locale);
-  return slugs.length ? slugs.map((s) => ({ slug: s.slug })) : [{ slug: "__none__" }];
+  const [current, retired] = await Promise.all([getPublishedProjectSlugs(), getRetiredProjectSlugs()]);
+  const slugs = new Set([...current, ...retired].filter((s) => s.locale === params.locale).map((s) => s.slug));
+  return slugs.size ? [...slugs].map((slug) => ({ slug })) : [{ slug: "__none__" }];
 }
 
 async function load(params: Props["params"]) {
@@ -83,28 +86,28 @@ export default async function ProjectDetailPage({ params }: Props) {
   ].filter(Boolean) as { label: string; value: string }[];
 
   return (
-    <article className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+    <article className={PAGE_TOP}>
       <div className="container-site">
         <Breadcrumbs locale={locale} items={[{ label: nav("projects"), href: "/projets" }, { label: project.title }]} />
-        <header className="grid gap-10 pb-14 lg:grid-cols-12 lg:items-end">
+        <header className="grid gap-10 pb-10 md:pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             {project.category && (
-              <p className="mb-6 font-mono text-xs uppercase tracking-[0.14em] text-red">{project.category.name}</p>
+              <Label className="mb-6">{project.category.name}</Label>
             )}
-            <RevealText as="h1" text={project.title} immediate className="text-h1" />
+            <SplitHeading as="h1" immediate className="text-h1">{project.title}</SplitHeading>
           </div>
           {project.excerpt && <p className="text-lead text-muted lg:col-span-4">{project.excerpt}</p>}
         </header>
       </div>
 
       <div className="container-site">
-        <ImageReveal immediate className="aspect-[4/3] md:aspect-[16/9]">
+        <ImageReveal immediate className="aspect-[4/3] rounded-xl md:aspect-[16/9]">
           <ProjectVisual
             src={project.cover}
             alt={project.coverAlt}
             presentation={project.presentation}
             url={project.websiteUrl}
-            tone={project.presentation === "web" ? "dark" : "light"}
+            tone="light"
             sizes="(min-width:1440px) 1300px, 100vw"
             priority
             placeholderLabel={tc("noCover")}
@@ -118,16 +121,16 @@ export default async function ProjectDetailPage({ params }: Props) {
           <dl className="divide-y divide-line border-y border-line">
             {facts.map((f) => (
               <div key={f.label} className="grid grid-cols-2 gap-4 py-4">
-                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{f.label}</dt>
+                <dt className="text-sm text-muted">{f.label}</dt>
                 <dd className="font-medium">{f.value}</dd>
               </div>
             ))}
             {project.technologies.length > 0 && (
               <div className="py-4">
-                <dt className="mb-3 font-mono text-xs uppercase tracking-[0.12em] text-muted">{t("technologies")}</dt>
+                <dt className="mb-3 text-sm text-muted">{t("technologies")}</dt>
                 <dd className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
-                    <span key={tech} className="border border-line px-2.5 py-1 font-mono text-[0.72rem] uppercase tracking-[0.08em]">
+                    <span key={tech} className="rounded-md border border-line px-2.5 py-1 font-mono text-xs">
                       {tech}
                     </span>
                   ))}
@@ -136,11 +139,11 @@ export default async function ProjectDetailPage({ params }: Props) {
             )}
             {project.service && (
               <div className="grid grid-cols-2 gap-4 py-4">
-                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{t("service")}</dt>
+                <dt className="text-sm text-muted">{t("service")}</dt>
                 <dd>
                   <Link
                     href={{ pathname: "/services/[slug]", params: { slug: project.service.slug } }}
-                    className="font-medium underline decoration-red underline-offset-4 hover:text-red"
+                    className="font-medium underline decoration-red underline-offset-4 hover:text-red-text"
                   >
                     {project.service.title}
                   </Link>
@@ -164,7 +167,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </aside>
         <Reveal className="lg:col-span-7 lg:col-start-6">
-          <h2 data-reveal className="eyebrow mb-6">{t("about")}</h2>
+          <h2 data-reveal className="mb-6 text-h3 font-bold">{t("about")}</h2>
           <div data-reveal>
             <Markdown source={project.description} className="prose-ib" />
           </div>
@@ -173,7 +176,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {video && (
         <section aria-labelledby="video-title" className="container-site pb-16 md:pb-24">
-          <h2 id="video-title" className="eyebrow mb-6">{t("video")}</h2>
+          <h2 id="video-title" className="mb-6 text-h3 font-bold">{t("video")}</h2>
           <video src={video} controls preload="metadata" playsInline className="aspect-video w-full bg-ink" />
         </section>
       )}
@@ -182,8 +185,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         <section aria-labelledby="gallery-title" className="bg-ink py-16 text-paper md:py-24">
           <div className="container-site">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <h2 id="gallery-title" className="eyebrow text-paper/70">{t("fullPage")}</h2>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-paper/50">{t("scrollHint")}</p>
+              <h2 id="gallery-title" className="text-h2 font-bold">{t("fullPage")}</h2>
+              <p className="text-sm text-paper/70">{t("scrollHint")}</p>
             </div>
             <div className="grid gap-10">
               {project.images.map((img) => (
@@ -196,7 +199,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {project.images.length > 0 && project.presentation === "print" && (
         <section aria-labelledby="gallery-title" className="container-site pb-16 md:pb-24">
-          <h2 id="gallery-title" className="eyebrow mb-8">{t("visuals")}</h2>
+          <h2 id="gallery-title" className="mb-8 text-h3 font-bold">{t("visuals")}</h2>
           <Gallery images={project.images} variant="masonry" />
         </section>
       )}
@@ -210,16 +213,16 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {neighbours.related.length > 0 && (
         <section aria-labelledby="related-title" className="container-site py-16 md:py-24">
-          <h2 id="related-title" className="text-h2 mb-14">{t("related")}</h2>
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+          <h2 id="related-title" className="mb-10 text-h2 font-bold">{t("related")}</h2>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
             {neighbours.related.map((p, i) => (
-              <ProjectFeature key={p.id} project={p} index={i} placeholder={tc("noCover")} viewLabel={tc("viewProject")} />
+              <ProjectFeature key={p.id} locale={locale} project={p} index={i} />
             ))}
           </div>
         </section>
       )}
 
-      <ContactCta locale={locale} settings={settings} />
+      <ContactSection locale={locale} settings={settings} />
 
       <JsonLd
         data={{
@@ -247,14 +250,14 @@ function NeighbourLink({ project, label, dir }: { project: ProjectCard | null; l
   return (
     <Link
       href={href(project.slug)}
-      className={`group flex flex-col gap-3 py-10 transition-colors hover:text-red md:py-14 ${dir === "next" ? "items-end text-right md:border-l md:border-line md:pl-10" : "md:pr-10"}`}
+      className={`group flex flex-col gap-3 py-10 transition-colors hover:text-red-text md:py-14 ${dir === "next" ? "items-end text-right md:border-l md:border-line md:pl-10" : "md:pr-10"}`}
     >
-      <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+      <span className="inline-flex items-center gap-2 text-sm text-muted">
         {dir === "prev" && <Icon className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden />}
         {label}
         {dir === "next" && <Icon className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />}
       </span>
-      <span className="font-display text-[clamp(1.5rem,1.1rem+1.5vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em]">
+      <span className="font-display text-[clamp(1.5rem,1.1rem+1.5vw,2.5rem)] font-bold leading-tight tracking-[-0.03em]">
         {project.title} <ArrowUpRight className="inline size-6 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
       </span>
     </Link>

@@ -1,80 +1,70 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { gsap, useMotion } from "./gsap";
-import { cn } from "@/lib/utils";
+import { gsap, hasNavigated, riseLines, useMotion } from "./gsap";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   as?: ElementType;
-  /** Animate direct children marked with [data-reveal] in sequence. */
+  /** Animate descendants marked with [data-reveal] in sequence. */
   stagger?: number;
   y?: number;
   delay?: number;
+  id?: string;
 };
 
-/** Fade + rise on scroll. Content is fully visible without JavaScript. */
-export function Reveal({ children, className, as: Tag = "div", stagger = 0.08, y = 40, delay = 0 }: RevealProps) {
+/** Fade + rise on scroll. Content already on screen stays put, and nothing is hidden without JavaScript. */
+export function Reveal({ children, className, as: Tag = "div", stagger = 0.07, y = 32, delay = 0, id }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   useMotion(({ isDesktop }) => {
     const root = ref.current;
-    if (!root) return;
+    if (!root || root.getBoundingClientRect().top < window.innerHeight * 0.9) return;
     const items = root.querySelectorAll<HTMLElement>("[data-reveal]");
-    const targets = items.length ? Array.from(items) : [root];
-    gsap.from(targets, {
+    gsap.from(items.length ? Array.from(items) : [root], {
       y: isDesktop ? y : y / 2,
       autoAlpha: 0,
-      duration: 1,
+      duration: 0.9,
       delay,
       stagger,
-      scrollTrigger: { trigger: root, start: "top 85%", once: true },
+      clearProps: "transform,opacity,visibility",
+      scrollTrigger: { trigger: root, start: "top 88%", once: true },
     });
-  }, ref);
+  }, ref, [], { near: true });
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} id={id} className={className}>
       {children}
     </Tag>
   );
 }
 
-type RevealTextProps = {
-  text: string;
+type SplitHeadingProps = {
+  children: ReactNode;
   className?: string;
   as?: ElementType;
-  /** Words (exact match, punctuation stripped) rendered in brand red. */
-  highlight?: string[];
+  id?: string;
+  /** Page titles: animate only after an in-app navigation, so the first paint is never delayed. */
   immediate?: boolean;
 };
 
-/** Word-by-word masked rise. Splitting is done at render time (no layout shift). */
-export function RevealText({ text, className, as: Tag = "h2", highlight = [], immediate = false }: RevealTextProps) {
+/** Heading whose lines rise from a mask (GSAP SplitText). */
+export function SplitHeading({ children, className, as: Tag = "h2", id, immediate = false }: SplitHeadingProps) {
   const ref = useRef<HTMLElement>(null);
-  const words = text.split(/\s+/).filter(Boolean);
-  const hl = new Set(highlight.map((w) => w.toLowerCase()));
   useMotion(() => {
-    const inner = ref.current?.querySelectorAll<HTMLElement>("[data-word]");
-    if (!inner?.length) return;
-    gsap.from(inner, {
-      yPercent: 110,
-      duration: 1.1,
-      stagger: 0.045,
-      scrollTrigger: immediate ? undefined : { trigger: ref.current, start: "top 88%", once: true },
-    });
-  }, ref);
+    const el = ref.current;
+    if (!el) return;
+    if (immediate) {
+      if (!hasNavigated()) return;
+      const split = riseLines(el);
+      return () => split.revert();
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    const split = riseLines(el, { scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    return () => split.revert();
+  }, ref, [], { near: !immediate });
   return (
-    <Tag ref={ref} className={className}>
-      {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.08em] align-top">
-          <span
-            data-word
-            className={cn("inline-block", hl.has(word.replace(/[.,!?;:’']/g, "").toLowerCase()) && "text-red")}
-          >
-            {word}
-          </span>
-          {i < words.length - 1 && " "}
-        </span>
-      ))}
+    <Tag ref={ref} id={id} className={className}>
+      {children}
     </Tag>
   );
 }

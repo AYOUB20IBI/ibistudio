@@ -16,6 +16,7 @@ export function ContactForm() {
   const t = useTranslations("contactForm");
   const tq = useTranslations("quoteForm");
   const te = useTranslations("formErrors");
+  const tcm = useTranslations("common");
   const fe = useFieldError();
   const locale = useLocale() as "fr" | "en";
   const [sent, setSent] = useState(false);
@@ -44,20 +45,20 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="border border-ink p-8 md:p-12" role="status">
-        <span className="inline-flex size-12 items-center justify-center bg-red text-paper">
+      <div className="rounded-xl border border-ink p-8 md:p-12" role="status">
+        <span className="inline-flex size-12 items-center justify-center rounded-full bg-red-fill text-paper">
           <Check className="size-6" aria-hidden />
         </span>
         <p className="mt-6 text-lead">{t("success")}</p>
         <Button variant="outline" className="mt-8" onClick={() => setSent(false)}>
-          ←
+          {tcm("backToForm")}
         </Button>
       </div>
     );
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative grid gap-8 md:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="relative grid gap-6 md:grid-cols-2">
       <Honeypot {...register("website")} />
       <Field id="c-fullName" label={t("fullName")} required error={fe(errors.fullName?.message)}>
         <Input id="c-fullName" autoComplete="name" invalid={!!errors.fullName} {...register("fullName")} />
@@ -88,7 +89,7 @@ export function ContactForm() {
           </span>
         </label>
         {errors.consent && (
-          <p id="c-consent-error" role="alert" className="mt-2 text-sm font-medium text-red">
+          <p id="c-consent-error" role="alert" className="mt-2 text-sm font-medium text-red-text">
             {fe(errors.consent.message)}
           </p>
         )}

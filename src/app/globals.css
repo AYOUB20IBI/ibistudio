@@ -3,6 +3,9 @@
 @theme {
   --color-red: #f50008;
   --color-red-dark: #c40006;
+  /* Brand red darkened just enough for WCAG AA: fills under white text, small text on light grounds. */
+  --color-red-fill: #e60008;
+  --color-red-text: #d90007;
   --color-ink: #080808;
   --color-paper: #ffffff;
   --color-mist: #f5f5f5;
@@ -14,15 +17,15 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 7.5rem);
-  --text-display--line-height: 0.95;
+  --text-display: clamp(2.1rem, min(10.8vw, 1.5rem + 3.4vw), 6rem);
+  --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.045em;
-  --text-h1: clamp(2.5rem, 1.7rem + 3.6vw, 5.25rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.04em;
-  --text-h2: clamp(2rem, 1.4rem + 2.6vw, 4rem);
-  --text-h2--line-height: 1.02;
-  --text-h2--letter-spacing: -0.035em;
+  --text-h1: clamp(2.35rem, 1.45rem + 3.5vw, 5.25rem);
+  --text-h1--line-height: 1.03;
+  --text-h1--letter-spacing: -0.042em;
+  --text-h2: clamp(2.1rem, 1.35rem + 2.9vw, 4.5rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.04em;
   --text-h3: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
   --text-h3--line-height: 1.15;
   --text-h3--letter-spacing: -0.02em;
@@ -30,12 +33,12 @@
   --text-lead--line-height: 1.55;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --container-site: 88rem;
+  --container-site: 112rem;
 }
 
 :root {
   color-scheme: light;
-  --header-h: 4.5rem;
+  --header-h: 5rem;
 }
 
 html {
@@ -79,19 +82,45 @@ p {
     width: 100%;
     max-width: var(--container-site);
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    padding-inline: clamp(1.25rem, 5vw, 7rem);
   }
 
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    letter-spacing: 0.12em;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-muted);
   }
 
+  /* Hairline drafting grid behind selected sections. */
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line, rgb(8 8 8 / 0.06)) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line, rgb(8 8 8 / 0.06)) 1px, transparent 1px);
+    background-size: 12.5vw 12.5vw;
+    background-position: 5vw 0;
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgb(8 8 8 / 0.16) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+  }
+
+  /* Interface mockups: everything inside is sized in em, 1em = container / --mw,
+     so a mockup scales like an image and never reflows. */
+  .mock { container-type: inline-size; }
+  .mock > * { font-size: calc(100cqw / var(--mw, 60)); line-height: 1.35; }
+
+  /* Diagonal cuts through the giant wordmark. */
+  .sliced {
+    mask-image: linear-gradient(114deg,
+      #000 0 7.5%, transparent 7.5% 7.9%, #000 7.9% 12.2%, transparent 12.2% 13%, #000 13% 17.6%,
+      transparent 17.6% 17.9%, #000 17.9% 24%, transparent 24% 24.9%, #000 24.9% 30.5%, transparent 30.5% 30.8%, #000 30.8%);
+  }
+
   .section-pad {
-    padding-block: clamp(5rem, 3.5rem + 6vw, 10rem);
+    padding-block: clamp(4.5rem, 3rem + 5vw, 8.5rem);
   }
 
   /* Diagonal hatch inspired by the IB mark, used for placeholders */
@@ -132,16 +161,25 @@ p {
   .prose-ib strong { color: var(--color-ink); }
 }
 
-/* Above-the-fold elements are pre-hidden only when JS runs, so content stays visible without JS.
-   A fallback class reveals everything if animations never start. */
-.js:not(.reveal-fallback) [data-hero-hidden] {
-  visibility: hidden;
-}
+/* First-visit intro. Hidden by default: only the boot script in the root layout
+   shows it, and the same script removes it if anything fails to start. */
+.ib-intro { display: none; }
+html.intro .ib-intro { display: block; }
+/* Until the animation runs, the letters and bands it brings in stay hidden. */
+html.intro:not([data-intro-started]) .ib-intro :is([data-letter], [data-band]) { opacity: 0; }
+
+/* Panels whose size never depends on their content: skipped until near the screen. */
+.lazy-panel { content-visibility: auto; }
+
+/* Closed panels are not laid out; the content stays until the closing transition ends. */
+.panel-content { transition: content-visibility 0.5s allow-discrete; }
+.panel-content.is-closed { content-visibility: hidden; }
+
+/* SplitText line masks: room for descenders without moving the lines. */
+.ib-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-hero-hidden] {
-    visibility: visible !important;
-  }
+  html.intro .ib-intro { display: none; }
   *,
   *::before,
   *::after {

@@ -10,13 +10,15 @@ export const routing = defineRouting({
   localePrefix: "as-needed",
   // French stays the default: never override it from the browser language.
   localeDetection: false,
+  // hreflang comes from page metadata, which knows the localized slugs; the
+  // middleware Link header would only guess (/en/services/<french-slug>).
+  alternateLinks: false,
   pathnames: {
     "/": "/",
     "/services": "/services",
     "/services/[slug]": "/services/[slug]",
     "/projets": { fr: "/realisations", en: "/projects" },
     "/projets/[slug]": { fr: "/realisations/[slug]", en: "/projects/[slug]" },
-    "/branding": { fr: "/logos-branding", en: "/branding" },
     "/studio": "/studio",
     "/blog": "/blog",
     "/blog/[slug]": "/blog/[slug]",

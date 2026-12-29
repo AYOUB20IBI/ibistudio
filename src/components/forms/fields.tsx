@@ -25,7 +25,7 @@ type FieldShellProps = {
 export function Field({ id, label, error, hint, required, children, className }: FieldShellProps) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className="font-display text-[0.98rem] font-medium">
+      <label htmlFor={id} className="text-[0.98rem] font-medium">
         {label}
         {required && <span className="ml-1 text-red" aria-hidden>*</span>}
       </label>
@@ -36,7 +36,7 @@ export function Field({ id, label, error, hint, required, children, className }:
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm font-medium text-red">
+        <p id={`${id}-error`} role="alert" className="text-sm font-medium text-red-text">
           {error}
         </p>
       )}
@@ -45,7 +45,7 @@ export function Field({ id, label, error, hint, required, children, className }:
 }
 
 const inputBase =
-  "w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[1.0625rem] text-ink placeholder:text-muted/70 transition-colors focus:border-red focus:outline-none focus:ring-0 aria-[invalid=true]:border-red";
+  "w-full rounded-lg border border-ink/45 bg-paper px-4 py-3 text-[1.0625rem] text-ink placeholder:text-muted transition-colors focus:border-red focus:outline-none focus-visible:ring-2 focus-visible:ring-red/35 aria-[invalid=true]:border-red";
 
 export const Input = forwardRef<HTMLInputElement, ComponentProps<"input"> & { invalid?: boolean; describedBy?: string }>(
   function Input({ className, invalid, describedBy, ...props }, ref) {
@@ -96,8 +96,8 @@ export function ChoiceCard({
   return (
     <label
       className={cn(
-        "relative flex min-h-14 cursor-pointer items-center gap-4 border px-5 py-4 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-red",
-        checked ? "border-ink bg-ink text-paper" : "border-line hover:border-ink",
+        "relative flex min-h-14 cursor-pointer items-center gap-4 rounded-lg border px-5 py-4 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-red",
+        checked ? "border-ink bg-ink text-paper" : "border-ink/25 hover:border-ink",
         className,
       )}
     >

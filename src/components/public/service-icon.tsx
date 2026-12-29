@@ -1,14 +1,18 @@
 import {
   Code2,
+  Gauge,
   Globe,
+  Layers,
   LayoutDashboard,
   Palette,
   PenTool,
   Printer,
   Rocket,
+  ShieldCheck,
   ShoppingBag,
   Smartphone,
   Sparkles,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,6 +27,10 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   printer: Printer,
   rocket: Rocket,
   sparkles: Sparkles,
+  workflow: Workflow,
+  layers: Layers,
+  gauge: Gauge,
+  "shield-check": ShieldCheck,
 };
 
 export const SERVICE_ICON_NAMES = Object.keys(SERVICE_ICONS);

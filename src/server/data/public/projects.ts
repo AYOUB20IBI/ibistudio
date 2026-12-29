@@ -1,10 +1,10 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { and, asc, count, desc, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNull, ne, notInArray, or } from "drizzle-orm";
 import { getDb } from "@/db";
-import { categories, media, projectImages, projectTranslations, projects } from "@/db/schema";
+import { categories, projectTranslations, projects } from "@/db/schema";
 import type { Locale } from "@/i18n/routing";
-import { BRANDING_CATEGORY_KEYS } from "@/config/site";
+import { HIDDEN_CATEGORY_KEYS, HIDDEN_SERVICE_KEYS } from "@/config/site";
 import { hasDatabase, otherLocale, pickTranslation, TAGS } from "./shared";
 
 export type ProjectCard = {
@@ -73,7 +73,20 @@ function toCard(row: CardRow, locale: Locale): ProjectCard | null {
   };
 }
 
-const published = eq(projects.status, "published");
+/** Published and inside the public IT scope (see HIDDEN_CATEGORY_KEYS). */
+const isPublic = () => {
+  const db = getDb();
+  return and(
+    eq(projects.status, "published"),
+    or(
+      isNull(projects.categoryId),
+      notInArray(
+        projects.categoryId,
+        db.select({ id: categories.id }).from(categories).where(inArray(categories.key, [...HIDDEN_CATEGORY_KEYS])),
+      ),
+    ),
+  );
+};
 const order = [asc(projects.sortOrder), desc(projects.publishedAt), desc(projects.createdAt)];
 
 export async function getFeaturedProjects(locale: Locale, limit = 5): Promise<ProjectCard[]> {
@@ -82,7 +95,7 @@ export async function getFeaturedProjects(locale: Locale, limit = 5): Promise<Pr
   cacheLife("hours");
   if (!hasDatabase()) return [];
   const rows = await loadCards({
-    where: and(published, eq(projects.featured, true)),
+    where: and(isPublic(), eq(projects.featured, true)),
     orderBy: order,
     limit,
   });
@@ -100,13 +113,13 @@ export async function listPublishedProjects(
   const db = getDb();
   const filter = opts.categoryKey
     ? and(
-        published,
+        isPublic(),
         inArray(
           projects.categoryId,
           db.select({ id: categories.id }).from(categories).where(eq(categories.key, opts.categoryKey)),
         ),
       )
-    : published;
+    : isPublic();
   const [rows, [{ value: total }]] = await Promise.all([
     loadCards({
       where: filter,
@@ -122,29 +135,6 @@ export async function listPublishedProjects(
   };
 }
 
-export async function getBrandingProjects(locale: Locale, limit = 24): Promise<ProjectCard[]> {
-  "use cache";
-  cacheTag(TAGS.projects, TAGS.categories);
-  cacheLife("hours");
-  if (!hasDatabase()) return [];
-  const db = getDb();
-  const rows = await loadCards({
-    where: and(
-      published,
-      inArray(
-        projects.categoryId,
-        db
-          .select({ id: categories.id })
-          .from(categories)
-          .where(inArray(categories.key, [...BRANDING_CATEGORY_KEYS])),
-      ),
-    ),
-    orderBy: order,
-    limit,
-  });
-  return rows.map((r) => toCard(r, locale)).filter((c): c is ProjectCard => c !== null);
-}
-
 /** Categories that currently have at least one published project. */
 export async function getProjectFilters(locale: Locale): Promise<{ key: string; name: string }[]> {
   "use cache";
@@ -155,7 +145,7 @@ export async function getProjectFilters(locale: Locale): Promise<{ key: string; 
   const rows = await db.query.categories.findMany({
     where: inArray(
       categories.id,
-      db.selectDistinct({ id: projects.categoryId }).from(projects).where(published),
+      db.selectDistinct({ id: projects.categoryId }).from(projects).where(isPublic()),
     ),
     with: { translations: true },
     orderBy: [asc(categories.sortOrder)],
@@ -178,7 +168,7 @@ export async function getProjectBySlug(locale: Locale, slug: string): Promise<Sl
     .select({ projectId: projectTranslations.projectId, locale: projectTranslations.locale })
     .from(projectTranslations)
     .innerJoin(projects, eq(projects.id, projectTranslations.projectId))
-    .where(and(eq(projectTranslations.slug, slug), published, inArray(projectTranslations.locale, [locale, otherLocale(locale)])))
+    .where(and(eq(projectTranslations.slug, slug), isPublic(), inArray(projectTranslations.locale, [locale, otherLocale(locale)])))
     .orderBy(desc(eq(projectTranslations.locale, locale)))
     .limit(1);
   if (!match) return { kind: "missing" };
@@ -197,7 +187,7 @@ export async function getProjectBySlug(locale: Locale, slug: string): Promise<Sl
   if (tr.slug !== slug) return { kind: "redirect", slug: tr.slug };
 
   const card = toCard(row, locale)!;
-  const svcTr = row.service && row.service.status === "published" ? pickTranslation(row.service.translations, locale) : undefined;
+  const svcTr = row.service && row.service.status === "published" && !HIDDEN_SERVICE_KEYS.includes(row.service.key) ? pickTranslation(row.service.translations, locale) : undefined;
   return {
     kind: "found",
     project: {
@@ -234,10 +224,10 @@ export async function getProjectNeighbours(
   if (!hasDatabase()) return { prev: null, next: null, related: [] };
   const db = getDb();
   const [ordered, relatedRows] = await Promise.all([
-    db.select({ id: projects.id }).from(projects).where(published).orderBy(...order),
+    db.select({ id: projects.id }).from(projects).where(isPublic()).orderBy(...order),
     categoryId
       ? loadCards({
-          where: and(published, eq(projects.categoryId, categoryId), ne(projects.id, projectId)),
+          where: and(isPublic(), eq(projects.categoryId, categoryId), ne(projects.id, projectId)),
           orderBy: order,
           limit: 3,
         })
@@ -259,16 +249,30 @@ export async function getProjectNeighbours(
   };
 }
 
-export async function getPublishedProjectSlugs(): Promise<{ locale: Locale; slug: string; updatedAt: Date }[]> {
+export async function getPublishedProjectSlugs(): Promise<{ id: string; locale: Locale; slug: string; updatedAt: Date }[]> {
   "use cache";
   cacheTag(TAGS.projects);
   cacheLife("hours");
   if (!hasDatabase()) return [];
   return getDb()
-    .select({ locale: projectTranslations.locale, slug: projectTranslations.slug, updatedAt: projects.updatedAt })
+    .select({ id: projects.id, locale: projectTranslations.locale, slug: projectTranslations.slug, updatedAt: projects.updatedAt })
     .from(projectTranslations)
     .innerJoin(projects, eq(projects.id, projectTranslations.projectId))
-    .where(published);
+    .where(isPublic());
+}
+
+/** Published projects outside the public IT scope: prerendered so their old addresses answer 404 from the first request. */
+export async function getRetiredProjectSlugs(): Promise<{ locale: Locale; slug: string }[]> {
+  "use cache";
+  cacheTag(TAGS.projects);
+  cacheLife("hours");
+  if (!hasDatabase()) return [];
+  return getDb()
+    .select({ locale: projectTranslations.locale, slug: projectTranslations.slug })
+    .from(projectTranslations)
+    .innerJoin(projects, eq(projects.id, projectTranslations.projectId))
+    .innerJoin(categories, eq(categories.id, projects.categoryId))
+    .where(and(eq(projects.status, "published"), inArray(categories.key, [...HIDDEN_CATEGORY_KEYS])));
 }
 
 export async function getProjectsForService(locale: Locale, serviceId: string, limit = 3): Promise<ProjectCard[]> {
@@ -277,50 +281,9 @@ export async function getProjectsForService(locale: Locale, serviceId: string, l
   cacheLife("hours");
   if (!hasDatabase()) return [];
   const rows = await loadCards({
-    where: and(published, eq(projects.serviceId, serviceId)),
+    where: and(isPublic(), eq(projects.serviceId, serviceId)),
     orderBy: order,
     limit,
   });
   return rows.map((r) => toCard(r, locale)).filter((c): c is ProjectCard => c !== null);
-}
-
-export type HeroPost = { url: string; alt: string; slug: string; title: string };
-
-/**
- * Square-ish artwork (social media posts) from published design projects,
- * used in the homepage hero. Ordered by project then gallery position.
- */
-export async function getHeroPosts(locale: Locale, limit = 4): Promise<HeroPost[]> {
-  "use cache";
-  cacheTag(TAGS.projects);
-  cacheLife("hours");
-  if (!hasDatabase()) return [];
-  const rows = await getDb()
-    .select({
-      url: projectImages.url,
-      altFr: projectImages.altFr,
-      altEn: projectImages.altEn,
-      slug: projectTranslations.slug,
-      title: projectTranslations.title,
-      projectId: projects.id,
-    })
-    .from(projectImages)
-    .innerJoin(projects, and(eq(projects.id, projectImages.projectId), published))
-    .innerJoin(categories, and(eq(categories.id, projects.categoryId), eq(categories.key, "design-graphique")))
-    .innerJoin(projectTranslations, and(eq(projectTranslations.projectId, projects.id), eq(projectTranslations.locale, locale)))
-    .innerJoin(media, eq(media.id, projectImages.mediaId))
-    .where(sql`${media.width}::float / nullif(${media.height}, 0) between 0.78 and 1.25`)
-    .orderBy(asc(projects.sortOrder), asc(projectImages.sortOrder))
-    .limit(40);
-
-  // Spread picks across projects (round-robin) for variety.
-  const byProject = new Map<string, typeof rows>();
-  for (const r of rows) byProject.set(r.projectId, [...(byProject.get(r.projectId) ?? []), r]);
-  const queues = [...byProject.values()];
-  const picked: HeroPost[] = [];
-  for (let i = 0; picked.length < limit && queues.some((q) => q.length); i++) {
-    const r = queues[i % queues.length].shift();
-    if (r) picked.push({ url: r.url, alt: (locale === "en" ? r.altEn : r.altFr) || r.title, slug: r.slug, title: r.title });
-  }
-  return picked;
 }

@@ -1,14 +1,21 @@
+import type { ReactNode } from "react";
+import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowUp } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { Logo, LogoMark } from "@/components/brand/logo";
-import { Reveal } from "@/components/animation/reveal";
+import { Logo } from "@/components/brand/logo";
+import { DraftArrow, RedBands } from "@/components/brand/graphics";
+import { ButtonLink } from "@/components/ui/button";
 import { getCurrentYear, getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
 import { whatsappLink } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
-import { SocialIcons } from "./social-icons";
+import { SocialIcons, socialLinks } from "./social-icons";
+import { NoBreak } from "@/components/ui/no-break";
+import { FooterWord } from "./footer-word";
+
+const link = "inline-flex min-h-9 items-center text-paper/75 transition-colors hover:text-paper";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const [t, nav, settings, services, year] = await Promise.all([
@@ -19,93 +26,92 @@ export async function Footer({ locale }: { locale: Locale }) {
     getCurrentYear(),
   ]);
   const wa = whatsappLink(settings.whatsapp);
-  const linkCls = "link-underline text-paper/75 transition-colors hover:text-paper";
+  const tel = settings.phone.replace(/\s+/g, "");
+  const direct = [settings.email, settings.phone].filter(Boolean).join("  •  ");
 
   return (
     <footer className="relative overflow-hidden bg-ink text-paper">
-      <Reveal className="container-site pb-10 pt-20 md:pt-28" stagger={0.06}>
-        <div className="grid gap-14 border-b border-paper/15 pb-16 lg:grid-cols-12">
-          <div data-reveal className="lg:col-span-4">
-            <Logo variant="dark" />
-            <p className="mt-6 max-w-sm text-paper/70">{settings.description[locale]}</p>
-            <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-red">{settings.slogan[locale]}</p>
+      <div className="tech-grid absolute inset-0 [--grid-line:rgb(255_255_255/0.045)]" aria-hidden />
+      <div className="container-site relative">
+        <div className="grid items-center gap-10 border-x border-paper/10 px-0 py-14 md:px-6 md:py-20 lg:grid-cols-2">
+          <div>
+            <Logo variant="dark" markClassName="size-11" className="[&>span]:text-[1.8rem]" />
+            <p className="mt-6 max-w-md text-paper/70"><NoBreak>{settings.description[locale]}</NoBreak></p>
           </div>
-
-          <div data-reveal className="lg:col-span-2">
-            <h2 className="eyebrow mb-5 !text-paper/50">{t("navigation")}</h2>
-            <ul className="space-y-3">
-              <li><Link className={linkCls} href="/">{nav("home")}</Link></li>
-              <li><Link className={linkCls} href="/services">{nav("services")}</Link></li>
-              <li><Link className={linkCls} href="/projets">{nav("projects")}</Link></li>
-              <li><Link className={linkCls} href="/branding">{nav("branding")}</Link></li>
-              <li><Link className={linkCls} href="/studio">{nav("studio")}</Link></li>
-              <li><Link className={linkCls} href="/blog">{nav("blog")}</Link></li>
-              <li><Link className={linkCls} href="/contact">{nav("contact")}</Link></li>
-            </ul>
+          <div className="w-full rounded-xl border border-paper/15 bg-[#121212] p-5 lg:max-w-xl lg:justify-self-end">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="font-display text-xl font-semibold tracking-[-0.02em]">{t("ctaTitle")}</p>
+              <ButtonLink href="/devis" className="min-h-11 py-2">{nav("quote")}</ButtonLink>
+            </div>
+            <p className="mt-4 border-t border-paper/15 pt-4 text-sm text-paper/70">{direct || settings.address[locale] || t("location")}</p>
           </div>
+        </div>
+      </div>
 
-          <div data-reveal className="lg:col-span-3">
-            <h2 className="eyebrow mb-5 !text-paper/50">{t("services")}</h2>
-            <ul className="space-y-3">
+      <div className="relative border-y border-paper/10">
+        <div className="container-site">
+          <div className="grid border-x border-paper/10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.15fr_1fr]">
+            <Column title={t("services")}>
               {services.map((s) => (
                 <li key={s.id}>
-                  <Link className={linkCls} href={{ pathname: "/services/[slug]", params: { slug: s.slug } }}>
-                    {s.title}
-                  </Link>
+                  <Link className={link} href={{ pathname: "/services/[slug]", params: { slug: s.slug } }}>{s.title}</Link>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div data-reveal className="lg:col-span-3">
-            <h2 className="eyebrow mb-5 !text-paper/50">{t("contact")}</h2>
-            <ul className="space-y-3">
-              {settings.email && (
-                <li><a className={linkCls} href={`mailto:${settings.email}`}>{settings.email}</a></li>
+            </Column>
+            <Column title={t("navigation")}>
+              <li><Link className={link} href="/">{nav("home")}</Link></li>
+              <li><Link className={link} href="/services">{nav("services")}</Link></li>
+              <li><Link className={link} href="/projets">{nav("projects")}</Link></li>
+              <li><Link className={link} href="/blog">{nav("blog")}</Link></li>
+              <li><Link className={link} href="/devis">{nav("quote")}</Link></li>
+            </Column>
+            <Column title={t("contact")}>
+              {settings.email && <li><a className={link} href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+              {tel && <li><a className={link} href={`tel:${tel}`}>{settings.phone}</a></li>}
+              {wa && <li><a className={link} href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
+              <li><Link className={link} href="/contact">{t("form")}</Link></li>
+              <li className="py-1.5 text-paper/75">{settings.address[locale] || t("location")}</li>
+              {socialLinks(settings).length > 0 && (
+                <li className="pt-3">
+                  <h3 className="sr-only">{t("follow")}</h3>
+                  <SocialIcons settings={settings} />
+                </li>
               )}
-              {settings.phone && (
-                <li><a className={linkCls} href={`tel:${settings.phone.replace(/\s+/g, "")}`}>{settings.phone}</a></li>
-              )}
-              {wa && (
-                <li><a className={linkCls} href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-              )}
-              {settings.address[locale] && <li className="text-paper/60">{settings.address[locale]}</li>}
-              <li>
-                <Link href="/devis" className="mt-2 inline-flex items-center gap-2 font-display font-semibold text-red hover:text-paper">
-                  {nav("quote")} →
-                </Link>
-              </li>
-            </ul>
-            <div className="mt-8">
-              <h2 className="sr-only">{t("follow")}</h2>
-              <SocialIcons settings={settings} />
-            </div>
+            </Column>
+            <Column title={t("studio")}>
+              <li><Link className={link} href="/studio">{t("about")}</Link></li>
+              <li><NextLink className={link} href={`${getPathname({ locale, href: "/studio" })}#methode`}>{t("method")}</NextLink></li>
+              <li className="-ml-1.5"><LocaleSwitcher dark /></li>
+            </Column>
           </div>
         </div>
+      </div>
 
-        <div aria-hidden className="pointer-events-none select-none overflow-hidden py-6">
-          <p className="whitespace-nowrap font-display text-[clamp(4rem,17vw,16rem)] font-bold leading-[0.85] tracking-[-0.06em] text-paper/[0.06]">
-            ibistudio<span className="text-red/60">.</span>
-          </p>
+      <div className="container-site relative flex flex-col gap-3 py-6 text-sm text-paper/70 md:flex-row md:items-center md:justify-between">
+        <p>© {year} {settings.studioName}. {t("rights")}</p>
+        <div className="flex flex-wrap items-center gap-x-6">
+          <Link className={link} href="/mentions-legales">{t("legal")}</Link>
+          <Link className={link} href="/confidentialite">{t("privacy")}</Link>
+          <a href="#top" className={`${link} gap-2`}><ArrowUp className="size-4" aria-hidden /> {t("backToTop")}</a>
         </div>
+      </div>
 
-        <div className="flex flex-col gap-6 border-t border-paper/15 pt-8 text-sm text-paper/60 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <LogoMark className="size-6" />
-            <p>
-              © {year} {settings.studioName}. {t("rights")}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link className={linkCls} href="/mentions-legales">{t("legal")}</Link>
-            <Link className={linkCls} href="/confidentialite">{t("privacy")}</Link>
-            <LocaleSwitcher dark />
-            <a href="#top" className="inline-flex items-center gap-2 hover:text-paper">
-              <ArrowUp className="size-4" aria-hidden /> {t("backToTop")}
-            </a>
-          </div>
-        </div>
-      </Reveal>
+      <div className="relative h-[27vw] md:h-[22vw] border-t border-paper/10">
+        <DraftArrow className="absolute left-[6vw] top-1/2 hidden text-paper/50 md:block" />
+        <RedBands className="opacity-95" />
+        <FooterWord />
+      </div>
     </footer>
+  );
+}
+
+function Column({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="border-paper/10 py-8 max-sm:border-b max-sm:last:border-b-0 sm:border-l sm:px-6 sm:py-10 sm:first:border-l-0">
+      <h2 className="mb-4 flex items-center gap-2 font-mono text-[0.8125rem] font-medium uppercase tracking-[0.06em]">
+        {title} <span aria-hidden className="size-1.5 bg-red" />
+      </h2>
+      <ul>{children}</ul>
+    </div>
   );
 }

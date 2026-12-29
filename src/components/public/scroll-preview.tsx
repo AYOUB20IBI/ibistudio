@@ -15,7 +15,7 @@ export function ScrollPreview({
   const width = image.width ?? 1440;
   const height = image.height ?? 3200;
   return (
-    <figure className="mx-auto w-full max-w-[1200px] overflow-hidden rounded-[6px] border border-paper/10 bg-graphite shadow-[0_50px_100px_-40px_rgb(0_0_0/0.8)]">
+    <figure className="mx-auto w-full max-w-[1200px] overflow-hidden rounded-[10px] border border-paper/10 bg-graphite shadow-[0_50px_100px_-40px_rgb(0_0_0/0.8)]">
       <BrowserChrome url={url} dark />
       <div
         className="ib-scroll-preview max-h-[78vh] overflow-y-auto overscroll-contain bg-paper"

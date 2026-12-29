@@ -158,13 +158,13 @@ export async function getPostBySlug(locale: Locale, slug: string): Promise<PostL
   };
 }
 
-export async function getPublishedPostSlugs(): Promise<{ locale: Locale; slug: string; updatedAt: Date }[]> {
+export async function getPublishedPostSlugs(): Promise<{ id: string; locale: Locale; slug: string; updatedAt: Date }[]> {
   "use cache";
   cacheTag(TAGS.posts);
   cacheLife("hours");
   if (!hasDatabase()) return [];
   return getDb()
-    .select({ locale: postTranslations.locale, slug: postTranslations.slug, updatedAt: posts.updatedAt })
+    .select({ id: posts.id, locale: postTranslations.locale, slug: postTranslations.slug, updatedAt: posts.updatedAt })
     .from(postTranslations)
     .innerJoin(posts, eq(posts.id, postTranslations.postId))
     .where(postPublished);

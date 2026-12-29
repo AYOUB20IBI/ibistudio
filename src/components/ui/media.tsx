@@ -17,10 +17,12 @@ function isOptimizable(src: string) {
 export function SmartImage({
   src,
   alt,
-  quality = 90,
+  quality = 75,
+  priority,
   ...props
-}: Omit<ImageProps, "src"> & { src: string; ref?: Ref<HTMLImageElement> }) {
-  return <Image src={src} alt={alt} quality={quality} unoptimized={!isOptimizable(src)} {...props} />;
+}: Omit<ImageProps, "src" | "priority"> & { src: string; ref?: Ref<HTMLImageElement>; /** Above the fold: load at once, ahead of other images. */ priority?: boolean }) {
+  const loading = priority ? ({ loading: "eager", fetchPriority: "high" } as const) : {};
+  return <Image src={src} alt={alt} quality={quality} unoptimized={!isOptimizable(src)} {...loading} {...props} />;
 }
 
 /** Branded placeholder when a project has no cover yet. */
@@ -30,12 +32,12 @@ export function CoverPlaceholder({ label, className, dark = false }: { label: st
       data-media
       className={cn(
         "flex size-full flex-col items-center justify-center gap-4",
-        dark ? "bg-graphite" : "ib-hatch",
+        dark ? "bg-graphite" : "bg-mist",
         className,
       )}
     >
       <LogoMark className="size-14 opacity-90" />
-      <span className={cn("font-mono text-xs uppercase tracking-[0.14em]", dark ? "text-paper/60" : "text-muted")}>
+      <span className={cn("font-mono text-xs uppercase tracking-[0.06em]", dark ? "text-paper/60" : "text-muted")}>
         {label}
       </span>
     </div>

@@ -8,8 +8,9 @@ import { fontVariables } from "@/lib/fonts";
 import { siteUrl } from "@/config/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { ScrollProgress, ScrollTriggerRefresher } from "@/components/animation/effects";
+import { ScrollTriggerRefresher } from "@/components/animation/effects";
 import { getSiteSettings } from "@/server/data/public/settings";
+import { listServices } from "@/server/data/public/services";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -38,17 +39,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Marks JS as available before paint (lets the hero pre-hide), and reveals
-// everything anyway if animations have not started after 2.5s.
-const BOOT_SCRIPT =
-  "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('reveal-fallback')},2500);";
+/**
+ * Runs before first paint. Shows the intro on the homepage once per browser
+ * session, and never when motion is reduced. Watchdog: the overlay is removed
+ * at once if a script fails to load, after 2.5 s if the animation has not
+ * started, and after 6 s whatever happens.
+ */
+const BOOT_SCRIPT = `(function(){var d=document.documentElement,off=function(){d.classList.remove('intro','intro-open')};try{
+if(!/^\\/(fr|en)?\\/?$/.test(location.pathname)||location.hash||sessionStorage.getItem('ib-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+sessionStorage.setItem('ib-intro','1');d.classList.add('intro');
+addEventListener('error',function(e){if((e.target&&e.target.tagName==='SCRIPT')||!('introStarted' in d.dataset))off()},true);
+setTimeout(function(){if(!('introStarted' in d.dataset))off()},2500);setTimeout(off,6000);
+}catch(e){off()}})();`;
+
+/** Only what client components read: the long page copy stays on the server. */
+const CLIENT_NAMESPACES = [
+  "nav",
+  "common",
+  "cta",
+  "quoteForm",
+  "timelines",
+  "contactMethods",
+  "contactForm",
+  "formErrors",
+  "validation",
+  "notFound",
+] as const;
 
 export default async function LocaleLayout({ children, params }: Props & { children: React.ReactNode }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const messages = await getMessages({ locale });
-  const settings = await getSiteSettings();
+  const [messages, settings, services] = await Promise.all([getMessages({ locale }), getSiteSettings(), listServices(locale)]);
+  const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
   const plausible = settings.analytics.plausibleDomain;
 
   return (
@@ -60,15 +83,14 @@ export default async function LocaleLayout({ children, params }: Props & { child
         )}
       </head>
       <body className="min-h-dvh">
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <ScrollProgress />
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ScrollTriggerRefresher />
-          <Header />
+          <Header services={services.map(({ id, slug, title, icon, shortDescription }) => ({ id, slug, title, icon, shortDescription }))} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           <Footer locale={locale} />
-          <Toaster position="bottom-right" toastOptions={{ className: "!rounded-none !font-sans" }} />
+          <Toaster position="bottom-right" toastOptions={{ className: "!rounded-[10px] !font-sans" }} />
         </NextIntlClientProvider>
       </body>
     </html>

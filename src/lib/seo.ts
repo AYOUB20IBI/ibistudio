@@ -39,7 +39,7 @@ export function buildMetadata(opts: {
   }
   if (hrefs.fr) languages["x-default"] = localizedUrl("fr", hrefs.fr);
   const canonical = localizedUrl(locale, opts.href);
-  const image = opts.image || settings.seo.ogImage || undefined;
+  const image = opts.image || settings.seo.ogImage || absoluteUrl("/brand/og.png");
   const title = opts.absoluteTitle ? { absolute: opts.title } : opts.title;
 
   return {
@@ -54,13 +54,13 @@ export function buildMetadata(opts: {
       description: opts.description,
       locale: locale === "fr" ? "fr_FR" : "en_US",
       alternateLocale: locale === "fr" ? ["en_US"] : ["fr_FR"],
-      images: image ? [{ url: image, width: 1200, height: 630, alt: opts.title }] : undefined,
+      images: [{ url: image, width: 1200, height: 630, alt: opts.title }],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: opts.title,
       description: opts.description,
-      images: image ? [image] : undefined,
+      images: [image],
     },
     robots: opts.noindex ? { index: false, follow: false } : undefined,
   };

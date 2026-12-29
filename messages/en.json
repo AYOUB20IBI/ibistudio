@@ -1,32 +1,28 @@
 {
   "meta": {
     "services": {
-      "title": "Services",
-      "description": "Websites, e-commerce, mobile apps, management software, logos and visual identities: discover IBISTUDIO’s services."
+      "title": "Web, mobile and software services in Casablanca",
+      "description": "Websites, e-commerce, mobile apps, management software, APIs, UI/UX, SEO and maintenance: IT services by IBISTUDIO."
     },
     "projects": {
-      "title": "Projects",
-      "description": "A selection of web, mobile, software and branding projects by IBISTUDIO."
-    },
-    "branding": {
-      "title": "Logos & Branding",
-      "description": "Logos, visual identities, brand guidelines and print materials designed by IBISTUDIO."
+      "title": "Projects: websites and online stores",
+      "description": "Websites and e-commerce stores designed and built by IBISTUDIO for businesses in Morocco and abroad."
     },
     "studio": {
-      "title": "The studio",
-      "description": "IBISTUDIO is an independent digital studio crafting custom web and mobile experiences and visual identities."
+      "title": "The studio: web and software development",
+      "description": "IBISTUDIO is an independent development studio in Casablanca. See how we design websites, applications and custom software."
     },
     "blog": {
-      "title": "Blog",
-      "description": "Articles, advice and insights on web, design and development."
+      "title": "Blog: web, e-commerce and software advice",
+      "description": "Practical advice on websites, e-commerce, applications, SEO and maintenance, by IBISTUDIO."
     },
     "quote": {
-      "title": "Request a quote",
-      "description": "Describe your project and receive a proposal tailored to your needs."
+      "title": "Request a web, mobile or software quote",
+      "description": "Describe your website, store, app or software and receive a proposal suited to your needs and budget."
     },
     "contact": {
-      "title": "Contact",
-      "description": "Got a question? Write to IBISTUDIO, we reply quickly."
+      "title": "Contact the digital agency",
+      "description": "A question about your website, app or software? Write to IBISTUDIO, a digital agency in Casablanca."
     },
     "privacy": {
       "title": "Privacy policy",
@@ -43,7 +39,6 @@
     "projects": "Projects",
     "studio": "Studio",
     "blog": "Blog",
-    "branding": "Logos & Branding",
     "contact": "Contact",
     "quote": "Request a quote",
     "menu": "Menu",
@@ -52,7 +47,11 @@
     "skip": "Skip to content",
     "mainNav": "Main navigation",
     "language": "Language",
-    "switchTo": "Switch to {language}"
+    "switchTo": "Switch to {language}",
+    "servicesMenu": "Open the services menu",
+    "allServices": "View all services",
+    "menuTitle": "What do you need?",
+    "menuText": "Describe your project, even if it is not fully defined. We help you choose the right solution."
   },
   "common": {
     "readMore": "Learn more",
@@ -78,105 +77,74 @@
     "imageOf": "Image {index} of {total}",
     "errorTitle": "Something went wrong",
     "errorText": "We couldn’t display this page. Please try again in a moment.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "viewService": "Learn more",
+    "demo": "Demo",
+    "demoNote": "Demonstration interfaces, sample data.",
+    "realProject": "Real project",
+    "errorLabel": "Error",
+    "backToForm": "Write another message"
   },
   "hero": {
-    "label": "Independent digital studio",
-    "titleStart": "We turn your",
-    "titleHighlight": "ideas",
-    "titleMiddle": "into digital",
-    "titleEnd": "experiences.",
-    "description": "IBISTUDIO helps businesses build modern websites, applications, management solutions and visual identities.",
+    "label": "Digital agency in Casablanca",
+    "line1": "Your ideas.",
+    "line2": "Our expertise.",
+    "line3": "Your impact.",
+    "description": "We build websites, e-commerce stores, mobile applications and custom software to accelerate your company’s digital transformation.",
     "primary": "Start a project",
-    "secondary": "Explore our work",
-    "slogan": "Creativity. Technology. Impact.",
-    "previews": "Project previews"
+    "secondary": "See our projects",
+    "tagWeb": "E-commerce",
+    "tagMobile": "Mobile app",
+    "tagSoftware": "Custom software"
   },
   "tech": {
-    "label": "Technology & expertise",
-    "srTitle": "Technologies we work with"
-  },
-  "projectsSection": {
-    "label": "Selected work",
-    "title": "From ideas to results.",
-    "intro": "A selection of projects designed and built with care, from the first sketch to launch.",
-    "cta": "View all projects",
-    "empty": "Our first case studies are coming very soon."
-  },
-  "servicesSection": {
-    "label": "Services",
-    "title": "Solutions designed for your business.",
-    "intro": "From showcase websites to business software, we build useful, elegant and lasting tools.",
-    "details": "Service details",
-    "quote": "Request a quote",
-    "all": "All services"
-  },
-  "brandingSection": {
-    "label": "Logos & Branding",
-    "title": "Identities that leave a mark.",
-    "intro": "Logos, visual identities, brand guidelines, business cards, packaging and print materials.",
-    "cta": "Explore the gallery",
-    "kinds": [
-      "Logo design",
-      "Visual identities",
-      "Brand guidelines",
-      "Business cards",
-      "Packaging",
-      "Graphic design",
-      "Print materials"
-    ],
-    "empty": "The gallery will grow with our authorised branding projects."
-  },
-  "why": {
-    "label": "Why IBISTUDIO",
-    "title": "Much more than a service provider.",
-    "intro": "A single, committed partner from strategy to launch, accountable for the quality of every detail.",
-    "items": {
-      "custom": {
-        "title": "Custom solutions",
-        "text": "Every project starts from your goals, never from a generic template."
-      },
-      "detail": {
-        "title": "Attention to detail",
-        "text": "Typography, interactions, performance: nothing is left to chance."
-      },
-      "performance": {
-        "title": "Performance & security",
-        "text": "Fast, secure solutions that follow best practices."
-      },
-      "communication": {
-        "title": "Clear communication",
-        "text": "Simple exchanges, defined steps and transparent timelines."
-      },
-      "modern": {
-        "title": "Modern technologies",
-        "text": "Proven, up-to-date tools chosen to last."
-      },
-      "support": {
-        "title": "Long-term support",
-        "text": "Maintenance, improvements and advice after launch."
-      }
+    "label": "Technical expertise",
+    "title1": "Modern technologies.",
+    "title2": "Solutions that last.",
+    "intro": "We choose each tool for your project, your budget and ease of maintenance, never because it is fashionable.",
+    "srTitle": "Technologies we use",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "commerce": "E-commerce and CMS",
+      "data": "Databases"
     }
   },
+  "projectsSection": {
+    "label": "Our projects",
+    "title1": "Real projects.",
+    "title2": "Results that last",
+    "intro": "Websites and online stores delivered to real clients.",
+    "cta": "See all our projects"
+  },
+  "servicesSection": {
+    "label": "Our expertise",
+    "title": "Digital solutions for every ambition",
+    "intro": "From showcase websites to business software, we build tools that are useful, fast and easy to grow.",
+    "all": "All our services"
+  },
   "process": {
-    "label": "Process",
-    "title": "A clear, four-step process.",
+    "label": "Our method",
+    "title1": "From your idea",
+    "title2": "to launch",
+    "live": "Live",
     "steps": {
       "discovery": {
-        "title": "Discovery",
+        "title": "Analysis",
         "text": "Understand your needs, your business and your goals."
       },
       "design": {
         "title": "Design",
-        "text": "Define the strategy, design and project architecture."
+        "text": "Define the architecture and create the interfaces."
       },
       "development": {
         "title": "Development",
-        "text": "Build, test and optimise the solution."
+        "text": "Build, integrate, secure and test."
       },
       "delivery": {
         "title": "Delivery",
-        "text": "Deploy the project and provide ongoing support."
+        "text": "Deploy, train and keep improving."
       }
     }
   },
@@ -185,44 +153,67 @@
     "title": "They trusted us."
   },
   "faq": {
-    "label": "FAQ",
-    "title": "Frequently asked questions.",
-    "intro": "Can’t find your answer?",
-    "contact": "Contact us"
+    "label": "Frequently asked questions",
+    "title": "Do you have questions?",
+    "intro": "Answers to the questions we hear most often before starting a project.",
+    "helpTitle": "Another question in mind?",
+    "helpText": "Write to us and we will answer you personally.",
+    "contact": "Contact us",
+    "start": "Start a project"
   },
   "cta": {
-    "label": "Let’s talk about your project",
-    "line1": "Got an idea?",
-    "line2": "Let’s build it together.",
+    "label": "Contact and quote",
+    "line1": "Your next project starts",
+    "line2": "here.",
+    "text": "Let’s talk about your goals and build the right digital solution for your company.",
     "quote": "Request a quote",
-    "whatsapp": "Message on WhatsApp",
-    "email": "Send an email",
-    "whatsappText": "Hello IBISTUDIO, I’d like to talk about a project."
+    "contact": "Contact us",
+    "whatsapp": "Chat on WhatsApp",
+    "whatsappText": "Hello IBISTUDIO, I would like to talk about a project.",
+    "formTitle": "Tell us about your project",
+    "formHint": "Fields marked * are required.",
+    "service": "Service needed",
+    "budget": "Estimated budget",
+    "choose": "Select an option",
+    "unsure": "I am not sure yet",
+    "message": "Project description",
+    "messageHint": "20 characters minimum",
+    "submit": "Send my request",
+    "subject": "Project"
   },
   "footer": {
     "navigation": "Navigation",
     "services": "Services",
     "contact": "Contact",
+    "studio": "Studio",
+    "about": "About",
+    "method": "Method",
+    "form": "Contact form",
+    "location": "Casablanca, Morocco",
     "follow": "Follow the studio",
     "legal": "Legal notice",
-    "privacy": "Privacy",
+    "privacy": "Privacy policy",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "ctaTitle": "Let’s talk about your project"
   },
   "servicesPage": {
     "label": "Services",
-    "title": "What we do, and how we do it well.",
-    "intro": "IBISTUDIO brings together design, development and strategy to deliver complete digital solutions.",
+    "title": "IT services and custom development",
+    "intro": "One team to design, build, improve and maintain your digital tools.",
     "included": "What this service includes",
+    "capabilities": "What we build",
+    "uses": "Who is it for?",
+    "questions": "Questions about this service",
     "related": "Related projects",
     "otherServices": "Other services",
-    "ctaTitle": "Planning a {service} project?",
-    "ctaText": "Describe your needs and we’ll get back to you with a clear proposal."
+    "ctaTitle": "Got a project in mind? Let’s talk.",
+    "ctaText": "Describe your need and we will come back with a clear proposal."
   },
   "projectsPage": {
     "label": "Projects",
-    "title": "Real projects, built to last.",
-    "intro": "Websites, e-commerce platforms, applications, software and visual identities.",
+    "title": "Real web projects, built to last.",
+    "intro": "Showcase sites, corporate websites and online stores delivered to our clients.",
     "all": "All",
     "filter": "Filter by category",
     "empty": "No published projects in this category yet.",
@@ -241,46 +232,41 @@
     "about": "About the project",
     "fullPage": "Full page",
     "scrollHint": "Scroll to browse the page",
-    "visuals": "Visuals"
-  },
-  "brandingPage": {
-    "label": "Logos & Branding",
-    "title": "Visual identity at the heart of your brand.",
-    "intro": "Every brand deserves its own visual language. Here is a selection of logos and identities created for our clients.",
-    "caseStudy": "View case study",
-    "enlarge": "Enlarge"
+    "visuals": "Visuals",
+    "count": "{count, plural, one {# project} other {# projects}}"
   },
   "studioPage": {
     "label": "The studio",
-    "title": "An independent studio with big-agency standards.",
-    "intro": "IBISTUDIO is an independent digital studio. We design and build websites, applications, management software and visual identities for businesses in Morocco, France, Canada and worldwide.",
+    "title": "An independent development studio.",
+    "intro": "We design and build websites, online stores, applications and management software for companies in Morocco and abroad.",
     "missionTitle": "Our mission",
-    "missionText": "Help every business thrive online with beautiful, useful and high-performing tools, without needless complexity.",
+    "missionText": "Help every company work and sell with digital tools that are useful, fast and simple to use.",
     "approachTitle": "Our approach",
-    "approachText": "A direct point of contact, clearly explained technical choices, design built around your customers and support after delivery.",
-    "valuesTitle": "What guides us",
-    "remote": "Based in Morocco, we work remotely with clients worldwide, in French and English."
+    "approachText": "A direct contact, technical choices explained, interfaces designed for your users and follow-up after delivery.",
+    "remote": "Based in Casablanca, we work on site and remotely, in French and English."
   },
   "blogPage": {
     "label": "Blog",
-    "title": "Ideas, advice and behind the scenes.",
-    "intro": "Articles to better understand the web, design and development.",
-    "empty": "The first articles are coming soon.",
+    "title": "Advice, technology and digital expertise.",
+    "intro": "Articles to better understand the web, e-commerce, software and search.",
+    "empty": "The first articles are being prepared.",
     "published": "Published on {date}",
-    "backToBlog": "Back to the blog"
+    "backToBlog": "Back to the blog",
+    "emptyText": "In the meantime, explore our services or ask us your question directly."
   },
   "quotePage": {
     "label": "Quote",
-    "title": "Let’s talk about your project.",
+    "title": "Request your quote.",
     "intro": "A few questions to understand your needs. It takes about three minutes. No sign-up required."
   },
   "contactPage": {
     "label": "Contact",
-    "title": "Write to us.",
-    "intro": "A question, a collaboration or just a hello? We answer every message.",
+    "title": "Let’s talk about your digital project.",
+    "intro": "A question, a project, a website to improve? We answer every message.",
     "direct": "Direct contact",
     "quoteHint": "Have a specific project?",
-    "quoteLink": "Request a quote instead"
+    "quoteLink": "Request a quote instead",
+    "quoteText": "The quote form gives us what we need to price your project. It takes about three minutes."
   },
   "quoteForm": {
     "steps": {
@@ -418,7 +404,7 @@
       "sections": [
         {
           "title": "Publisher",
-          "text": "This website is published by {studio}, an independent digital studio."
+          "text": "This website is published by {studio}, an independent digital agency and development studio in Casablanca."
         },
         {
           "title": "Hosting",
@@ -434,6 +420,564 @@
         }
       ],
       "contact": "Contact: <link>{email}</link>"
+    }
+  },
+  "site": {
+    "title": "Digital agency in Casablanca: websites and software | IBISTUDIO",
+    "description": "Websites, e-commerce stores, mobile apps and custom software, built in Casablanca. Tell IBISTUDIO about your project.",
+    "about": "Digital agency in Casablanca. We build websites, e-commerce stores, mobile apps and custom software.",
+    "slogan": "Development. Technology. Innovation."
+  },
+  "intro": {
+    "status": "Initialization",
+    "loading": "Loading",
+    "location": "Casablanca, Morocco"
+  },
+  "interactive": {
+    "label": "Explore our services",
+    "title": "Pick your need, we build the solution.",
+    "discover": "Explore this service"
+  },
+  "software": {
+    "label": "Custom software for businesses",
+    "title1": "Simplify your operations.",
+    "title2": "Speed up your business.",
+    "intro": "Software designed around your processes to centralise your data, cut double entry and follow your business in one place.",
+    "primary": "Discuss my software",
+    "secondary": "See the features",
+    "cases": {
+      "sales": {
+        "title": "Sales management",
+        "text": "Quotes, invoices and sales tracking"
+      },
+      "crm": {
+        "title": "CRM and customer relations",
+        "text": "Contacts, pipeline and history"
+      },
+      "stock": {
+        "title": "ERP and stock management",
+        "text": "Inventory, purchasing and supply"
+      },
+      "auto": {
+        "title": "Automation",
+        "text": "Repetitive tasks, reports and syncing"
+      }
+    }
+  },
+  "seo": {
+    "label": "Technology and performance",
+    "line1": "A fast website.",
+    "line2": "Visible.",
+    "line3": "Secure.",
+    "intro": "We improve the technical foundations of your website: speed, structure, accessibility and protection. Google rankings depend on many factors, and we work on the ones you control.",
+    "cta": "Improve my website",
+    "items": {
+      "seo": {
+        "title": "Organic search",
+        "text": "Technical audit, page structure, markup and structured data."
+      },
+      "vitals": {
+        "title": "Core Web Vitals",
+        "text": "Loading speed, responsiveness and visual stability, measured before and after."
+      },
+      "security": {
+        "title": "Application security",
+        "text": "HTTPS, security headers, access control and up-to-date dependencies."
+      },
+      "care": {
+        "title": "Maintenance and improvements",
+        "text": "Updates, backups, fixes and small improvements."
+      }
+    }
+  },
+  "about": {
+    "label": "Independent studio in Casablanca",
+    "title": "A technical partner committed to your success.",
+    "text": "IBISTUDIO designs and builds custom digital solutions for Moroccan and international companies. You talk directly to the people building your project, in French or English.",
+    "cta": "Discover the studio",
+    "items": {
+      "custom": {
+        "title": "Tailored development",
+        "text": "Every project starts from your goals, not a generic template."
+      },
+      "quality": {
+        "title": "Code quality",
+        "text": "Readable, versioned code that is built to evolve."
+      },
+      "communication": {
+        "title": "Clear communication",
+        "text": "Defined steps and regular check-ins, without jargon."
+      },
+      "performance": {
+        "title": "Performance and security",
+        "text": "Speed and data protection considered from the design stage."
+      },
+      "support": {
+        "title": "Long-term support",
+        "text": "Maintenance, improvements and advice after launch."
+      }
+    }
+  },
+  "blogSection": {
+    "label": "The blog",
+    "title": "Advice, technology and digital expertise",
+    "cta": "See all articles",
+    "read": "Read the article"
+  },
+  "mock": {
+    "dashboard": "Dashboard",
+    "clients": "Clients",
+    "sales": "Sales",
+    "stock": "Stock",
+    "reports": "Reports",
+    "settings": "Settings",
+    "search": "Search",
+    "revenue": "Sales this month",
+    "orders": "Orders",
+    "alerts": "Low stock",
+    "activity": "Activity",
+    "recent": "Recent orders",
+    "order": "Order",
+    "status": "Status",
+    "amount": "Amount",
+    "paid": "Paid",
+    "pending": "Pending",
+    "shipped": "Shipped",
+    "clientA": "Client A",
+    "clientB": "Client B",
+    "clientC": "Client C",
+    "create": "New",
+    "hello": "Hello",
+    "delivery": "Your delivery",
+    "onway": "On its way",
+    "prepared": "Prepared",
+    "delivered": "Delivered",
+    "track": "Track the order",
+    "home": "Home",
+    "profile": "Profile",
+    "booking": "Book",
+    "slots": "Available slots",
+    "confirm": "Confirm",
+    "appointment": "Appointment",
+    "shop": "Store",
+    "invoice": "Invoice",
+    "email": "Email",
+    "payment": "Payment",
+    "synced": "Synced",
+    "automation": "Automation",
+    "audit": "Technical audit",
+    "titles": "Titles and descriptions",
+    "sitemap": "Sitemap",
+    "structured": "Structured data",
+    "mobile": "Mobile display",
+    "images": "Image weight",
+    "ok": "OK",
+    "todo": "To fix",
+    "loading": "Loading",
+    "response": "Responsiveness",
+    "stability": "Stability",
+    "maintenance": "Website care",
+    "updates": "Updates",
+    "backup": "Backup",
+    "certificate": "HTTPS certificate",
+    "monitoring": "Monitoring",
+    "access": "Access control",
+    "done": "Done",
+    "scheduled": "Scheduled",
+    "active": "Active",
+    "wireframe": "Wireframe",
+    "components": "Components",
+    "button": "Button",
+    "prototype": "Prototype",
+    "pages": "Pages",
+    "needs": "Needs",
+    "goals": "Goals",
+    "users": "Users",
+    "scope": "Scope",
+    "deploy": "Deployment",
+    "tests": "Tests",
+    "live": "Live"
+  },
+  "serviceDetails": {
+    "sites-web": {
+      "seoTitle": "Website design and development in Casablanca",
+      "seoDescription": "Website creation in Casablanca: showcase sites, landing pages, redesigns, WordPress or Next.js. Fast, clear and easy to manage.",
+      "tagline": "Showcase sites, landing pages and redesigns",
+      "capabilities": [
+        {
+          "title": "Showcase and corporate websites",
+          "text": "Present your business, services and references on a clear website designed to bring in enquiries."
+        },
+        {
+          "title": "Landing pages",
+          "text": "A page dedicated to one offer or campaign, with a single goal and a short path."
+        },
+        {
+          "title": "Website redesign",
+          "text": "New design, reorganised content and redirects that keep your indexed pages."
+        },
+        {
+          "title": "WordPress or Next.js / React",
+          "text": "WordPress when you want to manage content yourself, Next.js when speed and custom features come first."
+        }
+      ],
+      "uses": [
+        "A company launching its first website",
+        "A website that is slow, dated or hard to edit",
+        "A campaign that needs its own page"
+      ],
+      "faq": [
+        {
+          "question": "Will I be able to edit the site myself?",
+          "answer": "Yes, if the project includes it. We set up a management interface and show you how to use it."
+        },
+        {
+          "question": "What happens to my search visibility during a redesign?",
+          "answer": "We list your current URLs, keep the important ones and redirect the others. A temporary fluctuation is still possible."
+        }
+      ]
+    },
+    "e-commerce": {
+      "seoTitle": "E-commerce website development in Morocco",
+      "seoDescription": "E-commerce development in Morocco with Shopify, WooCommerce or custom code: catalogue, payment, delivery, stock and orders.",
+      "tagline": "Shopify, WooCommerce or a custom store",
+      "capabilities": [
+        {
+          "title": "Shopify stores",
+          "text": "Setup, theme customisation and useful apps, to start selling quickly on a hosted platform."
+        },
+        {
+          "title": "WooCommerce stores",
+          "text": "A WordPress store you control, connected to your payment and delivery methods."
+        },
+        {
+          "title": "Custom e-commerce",
+          "text": "For catalogues, pricing or purchase journeys that standard platforms cannot handle."
+        },
+        {
+          "title": "Products, stock and orders",
+          "text": "Catalogue import, variants, stock tracking and daily order management."
+        }
+      ],
+      "uses": [
+        "A shop that wants to sell online",
+        "A store to rebuild or speed up",
+        "A brand with a complex catalogue"
+      ],
+      "faq": [
+        {
+          "question": "Shopify or WooCommerce, which one?",
+          "answer": "Shopify is simpler to run, with a monthly subscription. WooCommerce gives more freedom but needs hosting and maintenance. We compare both with you."
+        },
+        {
+          "question": "Can I offer cash on delivery?",
+          "answer": "Yes. Cash on delivery and card payment can be offered together, depending on your provider."
+        }
+      ]
+    },
+    "applications-mobiles": {
+      "seoTitle": "Mobile app development in Morocco",
+      "seoDescription": "Mobile app development in Morocco: Flutter, React Native or native Android. Design, development, testing and publishing.",
+      "tagline": "Android and cross-platform",
+      "capabilities": [
+        {
+          "title": "Flutter apps",
+          "text": "One codebase for Android and iOS, with a smooth and consistent interface."
+        },
+        {
+          "title": "Android apps",
+          "text": "Native development when the app relies heavily on hardware or the system."
+        },
+        {
+          "title": "React Native and Expo",
+          "text": "A good choice when you already have a React web product."
+        },
+        {
+          "title": "Publishing and follow-up",
+          "text": "Store listings, release on the app stores and fixes after launch."
+        }
+      ],
+      "uses": [
+        "A customer service in your pocket",
+        "A field team to equip",
+        "A product idea to test"
+      ],
+      "faq": [
+        {
+          "question": "Do I need two separate apps?",
+          "answer": "Not necessarily. Flutter and React Native cover Android and iOS with a shared codebase."
+        },
+        {
+          "question": "Does an app need a server?",
+          "answer": "Often yes, as soon as there are accounts, shared data or notifications. We also build the API."
+        }
+      ]
+    },
+    "logiciels-de-gestion": {
+      "seoTitle": "Custom management software: CRM and ERP in Morocco",
+      "seoDescription": "CRM, ERP, sales management, stock and dashboards built around your processes, for companies in Morocco.",
+      "tagline": "CRM, ERP, stock and dashboards",
+      "capabilities": [
+        {
+          "title": "CRM",
+          "text": "Contacts, opportunities, follow-ups and history in one place."
+        },
+        {
+          "title": "ERP",
+          "text": "Purchasing, sales, stock and invoicing connected to avoid double entry."
+        },
+        {
+          "title": "Sales and stock management",
+          "text": "Quotes, invoices, delivery notes, inventory and restocking alerts."
+        },
+        {
+          "title": "Dashboards",
+          "text": "The figures that help you decide, updated from your own data."
+        }
+      ],
+      "uses": [
+        "A business run in Excel files",
+        "Tools that do not talk to each other",
+        "Standard software that does not fit your processes"
+      ],
+      "faq": [
+        {
+          "question": "Can you import our existing data?",
+          "answer": "Yes, from Excel, CSV or an existing database. We check data quality before importing."
+        },
+        {
+          "question": "Does everything have to be built at once?",
+          "answer": "No. We recommend starting with the most useful module, then adding the others."
+        }
+      ]
+    },
+    "developpement-sur-mesure": {
+      "seoTitle": "Custom software development in Morocco",
+      "seoDescription": "Custom software development in Morocco: web applications, SaaS platforms and business tools suited to how you work.",
+      "tagline": "Web apps, SaaS and business tools",
+      "capabilities": [
+        {
+          "title": "Web applications",
+          "text": "Tools you open in a browser, with accounts, roles and permissions."
+        },
+        {
+          "title": "SaaS platforms",
+          "text": "Subscriptions, customer areas and administration to turn an idea into a product."
+        },
+        {
+          "title": "Internal tools",
+          "text": "Simple screens for the tasks your team repeats every day."
+        },
+        {
+          "title": "Project takeover",
+          "text": "Review of existing code, stabilisation, then step-by-step improvements."
+        }
+      ],
+      "uses": [
+        "A need no existing software covers",
+        "An online product to launch",
+        "An application to take over or modernise"
+      ],
+      "faq": [
+        {
+          "question": "Who owns the code?",
+          "answer": "Ownership and code handover terms are written in the quote, before work starts."
+        },
+        {
+          "question": "How is the budget estimated?",
+          "answer": "We split the project into features, then price a first useful version and the next steps."
+        }
+      ]
+    },
+    "api-automatisation": {
+      "seoTitle": "API development and automation in Morocco",
+      "seoDescription": "REST APIs, software integrations and task automation: connect your website, CRM, stock and tools.",
+      "tagline": "Connect your tools together",
+      "capabilities": [
+        {
+          "title": "REST APIs",
+          "text": "Documented, secure APIs for your web apps, mobile apps and partners."
+        },
+        {
+          "title": "Integrations",
+          "text": "Payment, delivery, CRM, accounting or email connected to your website or software."
+        },
+        {
+          "title": "Workflow automation",
+          "text": "Reports, reminders, syncing and notifications that run on their own."
+        },
+        {
+          "title": "Error monitoring",
+          "text": "Logs and alerts so you know quickly when an exchange fails."
+        }
+      ],
+      "uses": [
+        "Data copied by hand",
+        "A store to connect to your stock",
+        "A mobile app that needs an API"
+      ],
+      "faq": [
+        {
+          "question": "Can you connect software we already use?",
+          "answer": "Yes, if that software offers an API, an export or data access. We check this before quoting."
+        },
+        {
+          "question": "What if an external service goes down?",
+          "answer": "Exchanges are queued and retried where possible, and you are notified."
+        }
+      ]
+    },
+    "ui-ux-design": {
+      "seoTitle": "UI/UX design for websites, apps and software",
+      "seoDescription": "Interface design for web, mobile and software: user journeys, mockups, clickable prototypes and component systems.",
+      "tagline": "Web, mobile and software interfaces",
+      "capabilities": [
+        {
+          "title": "Website interfaces",
+          "text": "Readable pages that highlight your offer and lead to action."
+        },
+        {
+          "title": "Mobile and software interfaces",
+          "text": "Clear screens for everyday use, from forms to data tables."
+        },
+        {
+          "title": "Prototyping",
+          "text": "A clickable prototype to validate journeys before writing code."
+        },
+        {
+          "title": "User experience",
+          "text": "Review of existing journeys with concrete, prioritised recommendations."
+        }
+      ],
+      "uses": [
+        "A product to design before building",
+        "An app that users struggle with",
+        "Screens that need consistency"
+      ],
+      "faq": [
+        {
+          "question": "Do you hand over the mockups?",
+          "answer": "Yes, source files are handed over with the components and usage rules."
+        },
+        {
+          "question": "Can you build the interface too?",
+          "answer": "Yes, the same studio can design and build it, or work with your technical team."
+        }
+      ]
+    },
+    "seo-performance": {
+      "seoTitle": "Technical SEO and web performance in Morocco",
+      "seoDescription": "Technical SEO audit, loading speed and Core Web Vitals: improve the foundations of your website’s visibility.",
+      "tagline": "Speed, structure and visibility",
+      "capabilities": [
+        {
+          "title": "Technical SEO",
+          "text": "Indexing, page structure, tags, sitemap and structured data."
+        },
+        {
+          "title": "Website optimisation",
+          "text": "Images, scripts, cache and server: we deal first with what slows the site most."
+        },
+        {
+          "title": "Core Web Vitals",
+          "text": "Loading, responsiveness and stability measured before and after our work."
+        },
+        {
+          "title": "Local and multilingual visibility",
+          "text": "Pages suited to your cities, your services and your languages."
+        }
+      ],
+      "uses": [
+        "A website that is slow on mobile",
+        "Pages missing from Google",
+        "A redesign to prepare without losing ground"
+      ],
+      "faq": [
+        {
+          "question": "Do you guarantee the first position on Google?",
+          "answer": "No, nobody can guarantee it. We improve the technical and editorial elements you control, and measure the change."
+        },
+        {
+          "question": "How long before I see an effect?",
+          "answer": "Speed improves as soon as changes go live. The effect on search is measured over several weeks or months."
+        }
+      ]
+    },
+    "maintenance-securite": {
+      "seoTitle": "Website maintenance in Morocco",
+      "seoDescription": "Website maintenance in Morocco: updates, backups, security, fixes and technical support for your website.",
+      "tagline": "Updates, backups and support",
+      "capabilities": [
+        {
+          "title": "Updates",
+          "text": "CMS, plugins and dependencies updated and checked after each intervention."
+        },
+        {
+          "title": "Security",
+          "text": "HTTPS certificate, access rights, security headers and fixes for known vulnerabilities."
+        },
+        {
+          "title": "Backups",
+          "text": "Regular copies and a tested restore procedure."
+        },
+        {
+          "title": "Technical support",
+          "text": "Fixes, small improvements and answers to your questions."
+        }
+      ],
+      "uses": [
+        "A WordPress site that is no longer updated",
+        "A store that cannot go down",
+        "A website whose provider is no longer available"
+      ],
+      "faq": [
+        {
+          "question": "Can you maintain a site you did not build?",
+          "answer": "Yes, after checking what exists: access, versions, backups and weak points."
+        },
+        {
+          "question": "What if my site is hacked?",
+          "answer": "Contact us with the access you have. We isolate the site, clean the files and fix the cause."
+        }
+      ]
+    },
+    "maintenance-seo": {
+      "seoTitle": "Website maintenance and SEO in Morocco",
+      "seoDescription": "Website maintenance in Morocco: updates, backups, security, fixes and technical support for your website.",
+      "tagline": "Updates, backups and support",
+      "capabilities": [
+        {
+          "title": "Updates",
+          "text": "CMS, plugins and dependencies updated and checked after each intervention."
+        },
+        {
+          "title": "Security",
+          "text": "HTTPS certificate, access rights, security headers and fixes for known vulnerabilities."
+        },
+        {
+          "title": "Backups",
+          "text": "Regular copies and a tested restore procedure."
+        },
+        {
+          "title": "Technical support",
+          "text": "Fixes, small improvements and answers to your questions."
+        }
+      ],
+      "uses": [
+        "A WordPress site that is no longer updated",
+        "A store that cannot go down",
+        "A website whose provider is no longer available"
+      ],
+      "faq": [
+        {
+          "question": "Can you maintain a site you did not build?",
+          "answer": "Yes, after checking what exists: access, versions, backups and weak points."
+        },
+        {
+          "question": "What if my site is hacked?",
+          "answer": "Contact us with the access you have. We isolate the site, clean the files and fix the cause."
+        }
+      ]
     }
   }
 }

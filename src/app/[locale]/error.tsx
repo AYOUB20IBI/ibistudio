@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/brand/graphics";
 
 type Props = {
   error: unknown;
@@ -35,15 +36,15 @@ export default function ErrorBoundary({ error, retry, unstable_retry, reset }: P
   }, [again, digest, key]);
 
   return (
-    <section className="container-site min-h-[70vh] pb-20 pt-[calc(var(--header-h)+5rem)]" aria-busy={retrying}>
+    <section className="container-site grid min-h-[70vh] content-center pb-20 pt-[calc(var(--header-h)+4rem)]" aria-busy={retrying}>
       {retrying ? (
         <div className="h-2 w-40 animate-pulse bg-line" aria-hidden />
       ) : (
         <>
-          <p className="eyebrow mb-6 !text-red">Error</p>
-          <h1 className="text-h2">{t("errorTitle")}</h1>
+          <Label className="mb-6">{t("errorLabel")}</Label>
+          <h1 className="text-h1">{t("errorTitle")}</h1>
           <p className="mt-6 max-w-lg text-lead text-muted">{t("errorText")}</p>
-          <Button variant="dark" className="mt-10" onClick={() => again()}>
+          <Button variant="dark" className="mt-10 w-fit" onClick={() => again()}>
             {t("retry")}
           </Button>
         </>

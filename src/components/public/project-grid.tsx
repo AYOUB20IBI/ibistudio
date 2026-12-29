@@ -1,16 +1,22 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useMotion } from "@/components/animation/gsap";
+import { gsap, hasNavigated, useMotion } from "@/components/animation/gsap";
 
 /** Re-animates the grid whenever the active filter/page changes. */
 export function AnimatedGrid({ children, filterKey, className }: { children: ReactNode; filterKey: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const changed = useRef(false);
   useMotion(
     () => {
+      // First paint shows the server HTML as is.
+      if (!hasNavigated() && !changed.current) {
+        changed.current = true;
+        return;
+      }
       const items = ref.current?.querySelectorAll(":scope > *");
       if (!items?.length) return;
-      gsap.from(items, { y: 40, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: "expo.out" });
+      gsap.from(items, { y: 28, opacity: 0, duration: 0.7, stagger: 0.07, clearProps: "all" });
     },
     ref,
     [filterKey],

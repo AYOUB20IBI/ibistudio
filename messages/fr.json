@@ -1,32 +1,28 @@
 {
   "meta": {
     "services": {
-      "title": "Services",
-      "description": "Sites web, e-commerce, applications mobiles, logiciels de gestion, logos et identités visuelles : découvrez les services d’IBISTUDIO."
+      "title": "Services web, mobile et logiciels à Casablanca",
+      "description": "Sites web, e-commerce, applications mobiles, logiciels de gestion, API, UI/UX, SEO et maintenance : les services informatiques d’IBISTUDIO."
     },
     "projects": {
-      "title": "Réalisations",
-      "description": "Une sélection de projets web, mobiles, logiciels et branding réalisés par IBISTUDIO."
-    },
-    "branding": {
-      "title": "Logos & Branding",
-      "description": "Logos, identités visuelles, chartes graphiques et supports imprimés conçus par IBISTUDIO."
+      "title": "Réalisations : sites web et boutiques en ligne",
+      "description": "Sites web et boutiques e-commerce conçus et développés par IBISTUDIO pour des entreprises au Maroc et à l’international."
     },
     "studio": {
-      "title": "Le studio",
-      "description": "IBISTUDIO est un studio digital indépendant qui conçoit des expériences web, mobiles et des identités visuelles sur mesure."
+      "title": "Le studio : développement web et logiciel",
+      "description": "IBISTUDIO est un studio de développement indépendant à Casablanca. Découvrez notre façon de concevoir sites, applications et logiciels sur mesure."
     },
     "blog": {
-      "title": "Blog",
-      "description": "Articles, conseils et retours d’expérience sur le web, le design et le développement."
+      "title": "Blog : conseils web, e-commerce et logiciels",
+      "description": "Conseils pratiques sur la création de sites web, le e-commerce, les applications, le SEO et la maintenance, par IBISTUDIO."
     },
     "quote": {
-      "title": "Demander un devis",
-      "description": "Décrivez votre projet et recevez une proposition adaptée à vos besoins."
+      "title": "Demander un devis web, mobile ou logiciel",
+      "description": "Décrivez votre site, boutique, application ou logiciel et recevez une proposition adaptée à vos besoins et à votre budget."
     },
     "contact": {
-      "title": "Contact",
-      "description": "Une question ? Écrivez à IBISTUDIO, nous vous répondons rapidement."
+      "title": "Contacter l’agence digitale",
+      "description": "Une question sur votre site, votre application ou votre logiciel ? Écrivez à IBISTUDIO, agence digitale à Casablanca."
     },
     "privacy": {
       "title": "Politique de confidentialité",
@@ -43,7 +39,6 @@
     "projects": "Réalisations",
     "studio": "Studio",
     "blog": "Blog",
-    "branding": "Logos & Branding",
     "contact": "Contact",
     "quote": "Demander un devis",
     "menu": "Menu",
@@ -52,7 +47,11 @@
     "skip": "Aller au contenu",
     "mainNav": "Navigation principale",
     "language": "Langue",
-    "switchTo": "Passer en {language}"
+    "switchTo": "Passer en {language}",
+    "servicesMenu": "Ouvrir le menu des services",
+    "allServices": "Voir tous les services",
+    "menuTitle": "Quel est votre besoin ?",
+    "menuText": "Décrivez votre projet, même s’il n’est pas encore défini. Nous vous aidons à choisir la bonne solution."
   },
   "common": {
     "readMore": "En savoir plus",
@@ -78,105 +77,74 @@
     "imageOf": "Image {index} sur {total}",
     "errorTitle": "Une erreur est survenue",
     "errorText": "Nous n’avons pas pu afficher cette page. Merci de réessayer dans un instant.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "viewService": "En savoir plus",
+    "demo": "Démo",
+    "demoNote": "Interfaces de démonstration, données fictives.",
+    "realProject": "Projet réel",
+    "errorLabel": "Erreur",
+    "backToForm": "Écrire un autre message"
   },
   "hero": {
-    "label": "Studio digital indépendant",
-    "titleStart": "Nous transformons vos",
-    "titleHighlight": "idées",
-    "titleMiddle": "en expériences",
-    "titleEnd": "digitales.",
-    "description": "IBISTUDIO accompagne les entreprises dans la création de sites web, d’applications, de solutions de gestion et d’identités visuelles modernes.",
+    "label": "Agence digitale à Casablanca",
+    "line1": "Vos idées.",
+    "line2": "Notre expertise.",
+    "line3": "Votre impact.",
+    "description": "Nous développons des sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure pour accélérer la transformation digitale de votre entreprise.",
     "primary": "Démarrer un projet",
     "secondary": "Découvrir nos réalisations",
-    "slogan": "Créativité. Technologie. Impact.",
-    "previews": "Aperçu de réalisations"
+    "tagWeb": "Site e-commerce",
+    "tagMobile": "Application mobile",
+    "tagSoftware": "Logiciel sur mesure"
   },
   "tech": {
-    "label": "Technologies & expertise",
-    "srTitle": "Technologies que nous maîtrisons"
-  },
-  "projectsSection": {
-    "label": "Réalisations",
-    "title": "Des idées aux réalisations.",
-    "intro": "Une sélection de projets conçus et développés avec exigence, du premier croquis à la mise en ligne.",
-    "cta": "Voir toutes les réalisations",
-    "empty": "Nos premières études de cas arrivent très bientôt."
-  },
-  "servicesSection": {
-    "label": "Services",
-    "title": "Des solutions pensées pour votre entreprise.",
-    "intro": "Du site vitrine au logiciel métier, nous concevons des outils utiles, élégants et durables.",
-    "details": "Détails du service",
-    "quote": "Demander un devis",
-    "all": "Tous les services"
-  },
-  "brandingSection": {
-    "label": "Logos & Branding",
-    "title": "Des identités qui marquent les esprits.",
-    "intro": "Logos, identités visuelles, chartes graphiques, cartes de visite, packaging et supports imprimés.",
-    "cta": "Explorer la galerie",
-    "kinds": [
-      "Création de logos",
-      "Identités visuelles",
-      "Chartes graphiques",
-      "Cartes de visite",
-      "Packaging",
-      "Design graphique",
-      "Supports imprimés"
-    ],
-    "empty": "La galerie sera enrichie avec nos projets de branding autorisés."
-  },
-  "why": {
-    "label": "Pourquoi IBISTUDIO",
-    "title": "Bien plus qu’un simple prestataire.",
-    "intro": "Un interlocuteur unique, impliqué de la stratégie à la mise en ligne, qui s’engage sur la qualité de chaque détail.",
-    "items": {
-      "custom": {
-        "title": "Solutions sur mesure",
-        "text": "Chaque projet part de vos objectifs, pas d’un modèle générique."
-      },
-      "detail": {
-        "title": "Souci du détail",
-        "text": "Typographie, interactions, performance : rien n’est laissé au hasard."
-      },
-      "performance": {
-        "title": "Performance & sécurité",
-        "text": "Des solutions rapides, sécurisées et conformes aux bonnes pratiques."
-      },
-      "communication": {
-        "title": "Communication claire",
-        "text": "Des échanges simples, des étapes définies et des délais transparents."
-      },
-      "modern": {
-        "title": "Technologies modernes",
-        "text": "Des outils éprouvés et actuels, choisis pour durer."
-      },
-      "support": {
-        "title": "Accompagnement durable",
-        "text": "Maintenance, évolutions et conseils après la mise en ligne."
-      }
+    "label": "Expertise technique",
+    "title1": "Des technologies modernes.",
+    "title2": "Des solutions durables.",
+    "intro": "Nous choisissons chaque outil selon votre projet, votre budget et la facilité de maintenance, jamais par effet de mode.",
+    "srTitle": "Technologies utilisées",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "commerce": "E-commerce et CMS",
+      "data": "Bases de données"
     }
   },
+  "projectsSection": {
+    "label": "Nos réalisations",
+    "title1": "Des projets concrets.",
+    "title2": "Des résultats durables",
+    "intro": "Des sites et boutiques en ligne livrés à de vrais clients.",
+    "cta": "Découvrir tous nos projets"
+  },
+  "servicesSection": {
+    "label": "Nos expertises",
+    "title": "Des solutions digitales pour chaque ambition",
+    "intro": "Du site vitrine au logiciel métier, nous concevons des outils utiles, rapides et faciles à faire évoluer.",
+    "all": "Tous nos services"
+  },
   "process": {
-    "label": "Méthode",
-    "title": "Un processus clair, en quatre étapes.",
+    "label": "Notre méthode",
+    "title1": "De votre idée",
+    "title2": "à la mise en ligne",
+    "live": "En ligne",
     "steps": {
       "discovery": {
-        "title": "Découverte",
+        "title": "Analyse",
         "text": "Comprendre vos besoins, votre activité et vos objectifs."
       },
       "design": {
         "title": "Conception",
-        "text": "Définir la stratégie, le design et l’architecture du projet."
+        "text": "Définir l’architecture et créer les interfaces."
       },
       "development": {
         "title": "Développement",
-        "text": "Construire, tester et optimiser la solution."
+        "text": "Développer, intégrer, sécuriser et tester."
       },
       "delivery": {
         "title": "Livraison",
-        "text": "Déployer le projet et assurer l’accompagnement."
+        "text": "Déployer, former et faire évoluer."
       }
     }
   },
@@ -185,44 +153,67 @@
     "title": "Ils nous ont fait confiance."
   },
   "faq": {
-    "label": "FAQ",
-    "title": "Questions fréquentes.",
-    "intro": "Vous ne trouvez pas votre réponse ?",
-    "contact": "Contactez-nous"
+    "label": "Foire aux questions",
+    "title": "Vous avez des questions ?",
+    "intro": "Les réponses aux questions que l’on nous pose le plus souvent avant de démarrer un projet.",
+    "helpTitle": "Une autre question en tête ?",
+    "helpText": "Écrivez-nous, nous vous répondons personnellement.",
+    "contact": "Nous contacter",
+    "start": "Démarrer un projet"
   },
   "cta": {
-    "label": "Parlons de votre projet",
-    "line1": "Vous avez une idée ?",
-    "line2": "Construisons-la ensemble.",
+    "label": "Contact et devis",
+    "line1": "Votre prochain projet commence",
+    "line2": "ici.",
+    "text": "Parlons de vos objectifs et construisons ensemble la solution digitale adaptée à votre entreprise.",
     "quote": "Demander un devis",
-    "whatsapp": "Écrire sur WhatsApp",
-    "email": "Envoyer un e-mail",
-    "whatsappText": "Bonjour IBISTUDIO, j’aimerais parler d’un projet."
+    "contact": "Nous contacter",
+    "whatsapp": "Discuter sur WhatsApp",
+    "whatsappText": "Bonjour IBISTUDIO, j’aimerais parler d’un projet.",
+    "formTitle": "Parlez-nous de votre projet",
+    "formHint": "Les champs marqués * sont obligatoires.",
+    "service": "Service souhaité",
+    "budget": "Budget estimé",
+    "choose": "Sélectionnez une option",
+    "unsure": "Je ne sais pas encore",
+    "message": "Description du projet",
+    "messageHint": "20 caractères minimum",
+    "submit": "Envoyer ma demande",
+    "subject": "Projet"
   },
   "footer": {
     "navigation": "Navigation",
     "services": "Services",
     "contact": "Contact",
+    "studio": "Studio",
+    "about": "À propos",
+    "method": "Méthode",
+    "form": "Formulaire de contact",
+    "location": "Casablanca, Maroc",
     "follow": "Suivre le studio",
     "legal": "Mentions légales",
-    "privacy": "Confidentialité",
+    "privacy": "Politique de confidentialité",
     "rights": "Tous droits réservés.",
-    "backToTop": "Haut de page"
+    "backToTop": "Haut de page",
+    "ctaTitle": "Parlons de votre projet"
   },
   "servicesPage": {
     "label": "Services",
-    "title": "Ce que nous faisons, et comment nous le faisons bien.",
-    "intro": "IBISTUDIO réunit design, développement et stratégie pour livrer des solutions digitales complètes.",
+    "title": "Services informatiques et développement sur mesure",
+    "intro": "Une même équipe pour concevoir, développer, optimiser et maintenir vos outils numériques.",
     "included": "Ce que comprend ce service",
+    "capabilities": "Ce que nous réalisons",
+    "uses": "Pour qui, pour quoi ?",
+    "questions": "Questions sur ce service",
     "related": "Réalisations associées",
     "otherServices": "Autres services",
-    "ctaTitle": "Un projet de {service} ?",
+    "ctaTitle": "Un projet en tête ? Parlons-en.",
     "ctaText": "Décrivez votre besoin, nous revenons vers vous avec une proposition claire."
   },
   "projectsPage": {
     "label": "Réalisations",
-    "title": "Des projets concrets, conçus pour durer.",
-    "intro": "Sites web, plateformes e-commerce, applications, logiciels et identités visuelles.",
+    "title": "Des projets web concrets, conçus pour durer.",
+    "intro": "Sites vitrines, sites institutionnels et boutiques en ligne livrés à nos clients.",
     "all": "Tous",
     "filter": "Filtrer par catégorie",
     "empty": "Aucune réalisation publiée dans cette catégorie pour le moment.",
@@ -241,46 +232,41 @@
     "about": "À propos du projet",
     "fullPage": "Page complète",
     "scrollHint": "Faites défiler pour parcourir la page",
-    "visuals": "Visuels"
-  },
-  "brandingPage": {
-    "label": "Logos & Branding",
-    "title": "L’identité visuelle, au cœur de votre marque.",
-    "intro": "Chaque marque mérite un langage visuel propre. Voici une sélection de logos et d’identités réalisés pour nos clients.",
-    "caseStudy": "Voir l’étude de cas",
-    "enlarge": "Agrandir"
+    "visuals": "Visuels",
+    "count": "{count, plural, one {# projet} other {# projets}}"
   },
   "studioPage": {
     "label": "Le studio",
-    "title": "Un studio indépendant, une exigence de grande agence.",
-    "intro": "IBISTUDIO est un studio digital indépendant. Nous concevons et développons des sites web, des applications, des logiciels de gestion et des identités visuelles pour des entreprises au Maroc, en France, au Canada et à l’international.",
+    "title": "Un studio de développement indépendant.",
+    "intro": "Nous concevons et développons des sites web, des boutiques en ligne, des applications et des logiciels de gestion pour des entreprises au Maroc et à l’international.",
     "missionTitle": "Notre mission",
-    "missionText": "Aider chaque entreprise à exister en ligne avec des outils beaux, utiles et performants, sans complexité inutile.",
+    "missionText": "Aider chaque entreprise à travailler et à vendre avec des outils numériques utiles, rapides et simples à utiliser.",
     "approachTitle": "Notre approche",
-    "approachText": "Un interlocuteur direct, des choix techniques expliqués, un design pensé pour vos clients et un suivi après la livraison.",
-    "valuesTitle": "Ce qui nous guide",
-    "remote": "Basé au Maroc, nous travaillons à distance avec des clients du monde entier, en français et en anglais."
+    "approachText": "Un interlocuteur direct, des choix techniques expliqués, des interfaces pensées pour vos utilisateurs et un suivi après la livraison.",
+    "remote": "Basés à Casablanca, nous travaillons sur place et à distance, en français et en anglais."
   },
   "blogPage": {
     "label": "Blog",
-    "title": "Idées, conseils et coulisses.",
-    "intro": "Des articles pour mieux comprendre le web, le design et le développement.",
-    "empty": "Les premiers articles arrivent bientôt.",
+    "title": "Conseils, technologies et expertise digitale.",
+    "intro": "Des articles pour mieux comprendre le web, le e-commerce, les logiciels et le référencement.",
+    "empty": "Les premiers articles sont en préparation.",
     "published": "Publié le {date}",
-    "backToBlog": "Retour au blog"
+    "backToBlog": "Retour au blog",
+    "emptyText": "En attendant, découvrez nos services ou posez-nous directement votre question."
   },
   "quotePage": {
     "label": "Devis",
-    "title": "Parlons de votre projet.",
+    "title": "Demandez votre devis.",
     "intro": "Quelques questions pour comprendre votre besoin. Comptez environ trois minutes. Aucune inscription n’est nécessaire."
   },
   "contactPage": {
     "label": "Contact",
-    "title": "Écrivez-nous.",
-    "intro": "Une question, une collaboration ou simplement un bonjour ? Nous répondons à chaque message.",
+    "title": "Parlons de votre projet digital.",
+    "intro": "Une question, un projet, un site à améliorer ? Nous répondons à chaque message.",
     "direct": "Contact direct",
-    "quoteHint": "Vous avez un projet précis ?",
-    "quoteLink": "Demandez plutôt un devis"
+    "quoteHint": "Vous avez un projet précis ?",
+    "quoteLink": "Demandez plutôt un devis",
+    "quoteText": "Le formulaire de devis nous donne les informations utiles pour chiffrer votre projet. Comptez environ trois minutes."
   },
   "quoteForm": {
     "steps": {
@@ -291,7 +277,7 @@
       "confirmation": "Confirmation"
     },
     "stepOf": "Étape {current} sur {total}",
-    "servicesTitle": "Quels services vous intéressent ?",
+    "servicesTitle": "Quels services vous intéressent ?",
     "servicesHint": "Sélectionnez un ou plusieurs services.",
     "projectTitle": "Parlez-nous de votre projet",
     "budgetTitle": "Budget et délai",
@@ -319,7 +305,7 @@
     "submitting": "Envoi en cours…",
     "summary": "Récapitulatif",
     "successTitle": "Merci, votre demande est bien reçue.",
-    "successText": "Votre référence : {reference}. Nous étudions votre projet et revenons vers vous rapidement.",
+    "successText": "Votre référence : {reference}. Nous étudions votre projet et revenons vers vous rapidement.",
     "successEmail": "Un e-mail de confirmation vous a été envoyé.",
     "newRequest": "Faire une nouvelle demande",
     "noServices": "Les services seront bientôt disponibles. Vous pouvez nous écrire via la page contact."
@@ -351,7 +337,7 @@
     "consent": "J’accepte que mes données soient utilisées pour répondre à mon message.",
     "submit": "Envoyer le message",
     "submitting": "Envoi en cours…",
-    "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement."
+    "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement."
   },
   "formErrors": {
     "validation": "Merci de vérifier les champs indiqués.",
@@ -378,13 +364,13 @@
     "projects": "Voir nos réalisations"
   },
   "legal": {
-    "updated": "Dernière mise à jour : {date}",
+    "updated": "Dernière mise à jour : {date}",
     "privacy": {
       "intro": "La présente politique explique comment {studio} collecte et utilise les données personnelles transmises via ce site.",
       "sections": [
         {
           "title": "Données collectées",
-          "text": "Nous collectons uniquement les informations que vous nous transmettez volontairement via les formulaires de contact et de demande de devis : nom, e-mail, téléphone, entreprise, pays et description de votre projet."
+          "text": "Nous collectons uniquement les informations que vous nous transmettez volontairement via les formulaires de contact et de demande de devis : nom, e-mail, téléphone, entreprise, pays et description de votre projet."
         },
         {
           "title": "Finalités",
@@ -408,7 +394,7 @@
         },
         {
           "title": "Vos droits",
-          "text": "Vous pouvez demander l’accès, la rectification ou la suppression de vos données à tout moment en nous écrivant. Au Maroc, ces droits s’exercent conformément à la loi 09-08 ; dans l’Union européenne, conformément au RGPD."
+          "text": "Vous pouvez demander l’accès, la rectification ou la suppression de vos données à tout moment en nous écrivant. Au Maroc, ces droits s’exercent conformément à la loi 09-08 ; dans l’Union européenne, conformément au RGPD."
         }
       ],
       "contact": "Pour exercer vos droits, écrivez-nous à <link>{email}</link>.",
@@ -418,7 +404,7 @@
       "sections": [
         {
           "title": "Éditeur du site",
-          "text": "Ce site est édité par {studio}, studio digital indépendant."
+          "text": "Ce site est édité par {studio}, agence digitale et studio de développement indépendant à Casablanca."
         },
         {
           "title": "Hébergement",
@@ -433,7 +419,565 @@
           "text": "Les informations publiées sont fournies à titre indicatif et peuvent être modifiées à tout moment."
         }
       ],
-      "contact": "Contact : <link>{email}</link>"
+      "contact": "Contact : <link>{email}</link>"
+    }
+  },
+  "site": {
+    "title": "Agence digitale à Casablanca : sites web et logiciels | IBISTUDIO",
+    "description": "Création de sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure à Casablanca. Parlez de votre projet à IBISTUDIO.",
+    "about": "Agence digitale à Casablanca. Nous développons des sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure.",
+    "slogan": "Développement. Technologie. Innovation."
+  },
+  "intro": {
+    "status": "Initialisation",
+    "loading": "Chargement",
+    "location": "Casablanca, Maroc"
+  },
+  "interactive": {
+    "label": "Explorer nos services",
+    "title": "Choisissez votre besoin, nous construisons la solution.",
+    "discover": "Découvrir le service"
+  },
+  "software": {
+    "label": "Logiciels sur mesure pour entreprises",
+    "title1": "Simplifiez votre gestion.",
+    "title2": "Accélérez votre activité.",
+    "intro": "Des logiciels conçus autour de vos processus pour centraliser vos données, réduire la double saisie et suivre votre activité au même endroit.",
+    "primary": "Discuter de mon logiciel",
+    "secondary": "Voir les fonctionnalités",
+    "cases": {
+      "sales": {
+        "title": "Gestion commerciale",
+        "text": "Devis, factures et suivi des ventes"
+      },
+      "crm": {
+        "title": "CRM et relation client",
+        "text": "Contacts, pipeline et historique"
+      },
+      "stock": {
+        "title": "ERP et gestion de stock",
+        "text": "Inventaire, achats et approvisionnement"
+      },
+      "auto": {
+        "title": "Automatisation",
+        "text": "Tâches répétitives, rapports et synchronisation"
+      }
+    }
+  },
+  "seo": {
+    "label": "Technique et performance",
+    "line1": "Un site performant.",
+    "line2": "Visible.",
+    "line3": "Sécurisé.",
+    "intro": "Nous améliorons les fondations techniques de votre site : vitesse, structure, accessibilité et protection. Le classement dans Google dépend de nombreux facteurs, nous travaillons ceux qui sont entre vos mains.",
+    "cta": "Optimiser mon site web",
+    "items": {
+      "seo": {
+        "title": "Référencement naturel",
+        "text": "Audit technique, structure des pages, balisage et données structurées."
+      },
+      "vitals": {
+        "title": "Core Web Vitals",
+        "text": "Vitesse de chargement, réactivité et stabilité visuelle, mesurées avant et après."
+      },
+      "security": {
+        "title": "Sécurité des applications",
+        "text": "HTTPS, en-têtes de sécurité, gestion des accès et dépendances à jour."
+      },
+      "care": {
+        "title": "Maintenance et évolutions",
+        "text": "Mises à jour, sauvegardes, corrections et petites évolutions."
+      }
+    }
+  },
+  "about": {
+    "label": "Studio indépendant à Casablanca",
+    "title": "Un partenaire technique engagé dans votre réussite.",
+    "text": "IBISTUDIO conçoit et développe des solutions numériques sur mesure pour les entreprises marocaines et internationales. Vous échangez directement avec les personnes qui construisent votre projet, en français ou en anglais.",
+    "cta": "Découvrir le studio",
+    "items": {
+      "custom": {
+        "title": "Développement personnalisé",
+        "text": "Chaque projet part de vos objectifs, pas d’un modèle générique."
+      },
+      "quality": {
+        "title": "Qualité du code",
+        "text": "Un code lisible, versionné et pensé pour évoluer."
+      },
+      "communication": {
+        "title": "Communication transparente",
+        "text": "Des étapes définies et des points réguliers, sans jargon."
+      },
+      "performance": {
+        "title": "Performance et sécurité",
+        "text": "Vitesse et protection des données prises en compte dès la conception."
+      },
+      "support": {
+        "title": "Accompagnement durable",
+        "text": "Maintenance, évolutions et conseils après la mise en ligne."
+      }
+    }
+  },
+  "blogSection": {
+    "label": "Le blog",
+    "title": "Conseils, technologies et expertise digitale",
+    "cta": "Voir tous les articles",
+    "read": "Lire l’article"
+  },
+  "mock": {
+    "dashboard": "Tableau de bord",
+    "clients": "Clients",
+    "sales": "Ventes",
+    "stock": "Stock",
+    "reports": "Rapports",
+    "settings": "Paramètres",
+    "search": "Rechercher",
+    "revenue": "Ventes du mois",
+    "orders": "Commandes",
+    "alerts": "Stock bas",
+    "activity": "Activité",
+    "recent": "Commandes récentes",
+    "order": "Commande",
+    "status": "Statut",
+    "amount": "Montant",
+    "paid": "Payée",
+    "pending": "En cours",
+    "shipped": "Expédiée",
+    "clientA": "Client A",
+    "clientB": "Client B",
+    "clientC": "Client C",
+    "create": "Nouveau",
+    "hello": "Bonjour",
+    "delivery": "Votre livraison",
+    "onway": "En route",
+    "prepared": "Préparée",
+    "delivered": "Livrée",
+    "track": "Suivre la commande",
+    "home": "Accueil",
+    "profile": "Profil",
+    "booking": "Réserver",
+    "slots": "Créneaux disponibles",
+    "confirm": "Confirmer",
+    "appointment": "Rendez-vous",
+    "shop": "Boutique",
+    "invoice": "Facture",
+    "email": "E-mail",
+    "payment": "Paiement",
+    "synced": "Synchronisé",
+    "automation": "Automatisation",
+    "audit": "Audit technique",
+    "titles": "Titres et descriptions",
+    "sitemap": "Plan du site",
+    "structured": "Données structurées",
+    "mobile": "Affichage mobile",
+    "images": "Poids des images",
+    "ok": "OK",
+    "todo": "À corriger",
+    "loading": "Chargement",
+    "response": "Réactivité",
+    "stability": "Stabilité",
+    "maintenance": "Suivi du site",
+    "updates": "Mises à jour",
+    "backup": "Sauvegarde",
+    "certificate": "Certificat HTTPS",
+    "monitoring": "Surveillance",
+    "access": "Gestion des accès",
+    "done": "Fait",
+    "scheduled": "Planifié",
+    "active": "Actif",
+    "wireframe": "Maquette",
+    "components": "Composants",
+    "button": "Bouton",
+    "prototype": "Prototype",
+    "pages": "Pages",
+    "needs": "Besoins",
+    "goals": "Objectifs",
+    "users": "Utilisateurs",
+    "scope": "Périmètre",
+    "deploy": "Déploiement",
+    "tests": "Tests",
+    "live": "En ligne"
+  },
+  "serviceDetails": {
+    "sites-web": {
+      "seoTitle": "Création de site web à Casablanca",
+      "seoDescription": "Création de site web à Casablanca : site vitrine, landing page, refonte, WordPress ou Next.js. Un site rapide, clair et facile à gérer.",
+      "tagline": "Sites vitrines, landing pages et refontes",
+      "capabilities": [
+        {
+          "title": "Sites vitrines et institutionnels",
+          "text": "Présentez votre activité, vos services et vos références sur un site clair, pensé pour générer des demandes."
+        },
+        {
+          "title": "Landing pages",
+          "text": "Une page dédiée à une offre ou une campagne, avec un seul objectif et un parcours court."
+        },
+        {
+          "title": "Refonte de site existant",
+          "text": "Nouveau design, contenus réorganisés et redirections pour conserver vos pages déjà indexées."
+        },
+        {
+          "title": "WordPress ou Next.js / React",
+          "text": "WordPress quand vous voulez gérer vos contenus vous-même, Next.js quand la vitesse et le sur-mesure priment."
+        }
+      ],
+      "uses": [
+        "Une entreprise qui lance son premier site",
+        "Un site lent, daté ou difficile à modifier",
+        "Une campagne qui a besoin d’une page dédiée"
+      ],
+      "faq": [
+        {
+          "question": "Pourrai-je modifier le site moi-même ?",
+          "answer": "Oui, si le projet le prévoit. Nous installons une interface de gestion et vous montrons comment l’utiliser."
+        },
+        {
+          "question": "Que devient mon référencement lors d’une refonte ?",
+          "answer": "Nous listons vos URL actuelles, conservons celles qui comptent et redirigeons les autres. Une variation temporaire reste possible."
+        }
+      ]
+    },
+    "e-commerce": {
+      "seoTitle": "Création de site e-commerce au Maroc",
+      "seoDescription": "Création de site e-commerce au Maroc avec Shopify, WooCommerce ou sur mesure : catalogue, paiement, livraison, stock et commandes.",
+      "tagline": "Shopify, WooCommerce ou boutique sur mesure",
+      "capabilities": [
+        {
+          "title": "Boutiques Shopify",
+          "text": "Mise en place, personnalisation du thème et applications utiles, pour vendre rapidement avec une plateforme hébergée."
+        },
+        {
+          "title": "Boutiques WooCommerce",
+          "text": "Une boutique WordPress dont vous gardez la maîtrise, reliée à vos moyens de paiement et de livraison."
+        },
+        {
+          "title": "E-commerce sur mesure",
+          "text": "Pour les catalogues, tarifs ou parcours d’achat que les plateformes standard ne gèrent pas."
+        },
+        {
+          "title": "Produits, stock et commandes",
+          "text": "Import du catalogue, variantes, suivi du stock et gestion des commandes au quotidien."
+        }
+      ],
+      "uses": [
+        "Un commerce qui veut vendre en ligne",
+        "Une boutique à refaire ou à accélérer",
+        "Une marque avec un catalogue complexe"
+      ],
+      "faq": [
+        {
+          "question": "Shopify ou WooCommerce, que choisir ?",
+          "answer": "Shopify est plus simple à exploiter, avec un abonnement mensuel. WooCommerce offre plus de liberté mais demande un hébergement et une maintenance. Nous comparons les deux avec vous."
+        },
+        {
+          "question": "Puis-je proposer le paiement à la livraison ?",
+          "answer": "Oui. Le paiement à la livraison et le paiement par carte peuvent être proposés ensemble, selon votre prestataire."
+        }
+      ]
+    },
+    "applications-mobiles": {
+      "seoTitle": "Création d’application mobile au Maroc",
+      "seoDescription": "Création d’application mobile au Maroc : Flutter, React Native ou Android natif. Conception, développement, tests et publication.",
+      "tagline": "Android et multiplateforme",
+      "capabilities": [
+        {
+          "title": "Applications Flutter",
+          "text": "Une seule base de code pour Android et iOS, avec une interface fluide et cohérente."
+        },
+        {
+          "title": "Applications Android",
+          "text": "Un développement natif quand l’application dépend fortement du matériel ou du système."
+        },
+        {
+          "title": "React Native et Expo",
+          "text": "Un bon choix quand vous avez déjà un produit web en React."
+        },
+        {
+          "title": "Publication et suivi",
+          "text": "Préparation des fiches, mise en ligne sur les stores et corrections après le lancement."
+        }
+      ],
+      "uses": [
+        "Un service client à portée de main",
+        "Une équipe terrain à équiper",
+        "Une idée de produit à tester"
+      ],
+      "faq": [
+        {
+          "question": "Faut-il développer deux applications séparées ?",
+          "answer": "Pas forcément. Flutter et React Native permettent de couvrir Android et iOS avec une base commune."
+        },
+        {
+          "question": "Une application a-t-elle besoin d’un serveur ?",
+          "answer": "Souvent oui, dès qu’il y a des comptes, des données partagées ou des notifications. Nous développons aussi l’API."
+        }
+      ]
+    },
+    "logiciels-de-gestion": {
+      "seoTitle": "Logiciel de gestion sur mesure : CRM et ERP au Maroc",
+      "seoDescription": "CRM, ERP, gestion commerciale, stock et tableaux de bord développés autour de vos processus, pour les entreprises au Maroc.",
+      "tagline": "CRM, ERP, stock et tableaux de bord",
+      "capabilities": [
+        {
+          "title": "CRM",
+          "text": "Contacts, opportunités, relances et historique des échanges au même endroit."
+        },
+        {
+          "title": "ERP",
+          "text": "Achats, ventes, stock et facturation reliés pour éviter la double saisie."
+        },
+        {
+          "title": "Gestion commerciale et stock",
+          "text": "Devis, factures, bons de livraison, inventaire et alertes de réapprovisionnement."
+        },
+        {
+          "title": "Tableaux de bord",
+          "text": "Les indicateurs utiles à vos décisions, mis à jour à partir de vos données."
+        }
+      ],
+      "uses": [
+        "Une activité gérée dans des fichiers Excel",
+        "Des outils qui ne communiquent pas entre eux",
+        "Un logiciel standard qui ne suit pas vos processus"
+      ],
+      "faq": [
+        {
+          "question": "Peut-on reprendre nos données existantes ?",
+          "answer": "Oui, à partir d’Excel, de CSV ou d’une base existante. Nous vérifions la qualité des données avant l’import."
+        },
+        {
+          "question": "Faut-il tout développer d’un coup ?",
+          "answer": "Non. Nous conseillons de commencer par le module le plus utile, puis d’ajouter les autres."
+        }
+      ]
+    },
+    "developpement-sur-mesure": {
+      "seoTitle": "Développement de logiciel sur mesure au Maroc",
+      "seoDescription": "Développement de logiciel sur mesure au Maroc : applications web, plateformes SaaS et outils métier adaptés à votre fonctionnement.",
+      "tagline": "Applications web, SaaS et outils métier",
+      "capabilities": [
+        {
+          "title": "Applications web",
+          "text": "Des outils accessibles depuis un navigateur, avec comptes, rôles et droits d’accès."
+        },
+        {
+          "title": "Plateformes SaaS",
+          "text": "Abonnements, espaces clients et administration pour transformer une idée en produit."
+        },
+        {
+          "title": "Outils internes",
+          "text": "Des écrans simples pour les tâches que votre équipe répète chaque jour."
+        },
+        {
+          "title": "Reprise de projet",
+          "text": "Analyse d’un code existant, stabilisation puis évolution par étapes."
+        }
+      ],
+      "uses": [
+        "Un besoin qu’aucun logiciel ne couvre",
+        "Un produit en ligne à lancer",
+        "Une application à reprendre ou moderniser"
+      ],
+      "faq": [
+        {
+          "question": "Qui est propriétaire du code ?",
+          "answer": "Les conditions de propriété et de remise du code sont écrites dans le devis, avant le démarrage."
+        },
+        {
+          "question": "Comment estimer le budget ?",
+          "answer": "Nous découpons le projet en fonctionnalités, puis chiffrons une première version utile et les étapes suivantes."
+        }
+      ]
+    },
+    "api-automatisation": {
+      "seoTitle": "Développement d’API et automatisation au Maroc",
+      "seoDescription": "API REST, intégrations entre logiciels et automatisation de tâches : connectez votre site, votre CRM, votre stock et vos outils.",
+      "tagline": "Connectez vos outils entre eux",
+      "capabilities": [
+        {
+          "title": "API REST",
+          "text": "Des API documentées et sécurisées pour vos applications web, mobiles et partenaires."
+        },
+        {
+          "title": "Intégrations",
+          "text": "Paiement, livraison, CRM, comptabilité ou e-mail reliés à votre site ou logiciel."
+        },
+        {
+          "title": "Automatisation des tâches",
+          "text": "Rapports, relances, synchronisations et notifications exécutés sans intervention."
+        },
+        {
+          "title": "Suivi des erreurs",
+          "text": "Journaux et alertes pour savoir rapidement quand un échange échoue."
+        }
+      ],
+      "uses": [
+        "Des données recopiées à la main",
+        "Une boutique à relier à votre stock",
+        "Une application mobile qui a besoin d’une API"
+      ],
+      "faq": [
+        {
+          "question": "Pouvez-vous connecter un logiciel que nous utilisons déjà ?",
+          "answer": "Oui, si ce logiciel propose une API, un export ou un accès aux données. Nous le vérifions avant de chiffrer."
+        },
+        {
+          "question": "Que se passe-t-il si un service externe tombe en panne ?",
+          "answer": "Les échanges sont mis en attente et relancés lorsque c’est possible, et vous êtes prévenu."
+        }
+      ]
+    },
+    "ui-ux-design": {
+      "seoTitle": "UI/UX design de sites, applications et logiciels",
+      "seoDescription": "Conception d’interfaces web, mobiles et logicielles : parcours, maquettes, prototypes cliquables et systèmes de composants.",
+      "tagline": "Interfaces web, mobiles et logicielles",
+      "capabilities": [
+        {
+          "title": "Interfaces de sites web",
+          "text": "Des pages lisibles qui mettent en avant votre offre et guident vers l’action."
+        },
+        {
+          "title": "Interfaces mobiles et logicielles",
+          "text": "Des écrans clairs pour les usages quotidiens, du formulaire au tableau de données."
+        },
+        {
+          "title": "Prototypage",
+          "text": "Un prototype cliquable pour valider les parcours avant d’écrire du code."
+        },
+        {
+          "title": "Expérience utilisateur",
+          "text": "Analyse des parcours existants et recommandations concrètes, classées par priorité."
+        }
+      ],
+      "uses": [
+        "Un produit à dessiner avant de développer",
+        "Une application que les utilisateurs comprennent mal",
+        "Des écrans à rendre cohérents"
+      ],
+      "faq": [
+        {
+          "question": "Livrez-vous les maquettes ?",
+          "answer": "Oui, les fichiers sources sont remis avec les composants et les règles d’utilisation."
+        },
+        {
+          "question": "Pouvez-vous aussi développer l’interface ?",
+          "answer": "Oui, le même studio peut concevoir et développer, ou travailler avec votre équipe technique."
+        }
+      ]
+    },
+    "seo-performance": {
+      "seoTitle": "SEO technique et performance web au Maroc",
+      "seoDescription": "Audit SEO technique, vitesse de chargement et Core Web Vitals : améliorez les bases de la visibilité de votre site au Maroc.",
+      "tagline": "Vitesse, structure et visibilité",
+      "capabilities": [
+        {
+          "title": "SEO technique",
+          "text": "Indexation, structure des pages, balises, plan du site et données structurées."
+        },
+        {
+          "title": "Optimisation du site",
+          "text": "Images, scripts, cache et serveur : nous traitons d’abord ce qui ralentit le plus."
+        },
+        {
+          "title": "Core Web Vitals",
+          "text": "Mesure du chargement, de la réactivité et de la stabilité, avant et après intervention."
+        },
+        {
+          "title": "Visibilité locale et multilingue",
+          "text": "Pages adaptées à vos villes, à vos services et à vos langues."
+        }
+      ],
+      "uses": [
+        "Un site lent sur mobile",
+        "Des pages absentes de Google",
+        "Une refonte à préparer sans perdre d’acquis"
+      ],
+      "faq": [
+        {
+          "question": "Garantissez-vous la première position sur Google ?",
+          "answer": "Non, personne ne peut le garantir. Nous améliorons les éléments techniques et éditoriaux que vous maîtrisez, et mesurons l’évolution."
+        },
+        {
+          "question": "Combien de temps avant de voir un effet ?",
+          "answer": "La vitesse s’améliore dès la mise en ligne. L’effet sur le référencement se mesure sur plusieurs semaines ou mois."
+        }
+      ]
+    },
+    "maintenance-securite": {
+      "seoTitle": "Maintenance de site web au Maroc",
+      "seoDescription": "Maintenance de site web au Maroc : mises à jour, sauvegardes, sécurité, corrections et assistance technique pour votre site.",
+      "tagline": "Mises à jour, sauvegardes et assistance",
+      "capabilities": [
+        {
+          "title": "Mises à jour",
+          "text": "CMS, extensions et dépendances mis à jour et vérifiés après chaque intervention."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Certificat HTTPS, droits d’accès, en-têtes de sécurité et correction des failles connues."
+        },
+        {
+          "title": "Sauvegardes",
+          "text": "Des copies régulières et une procédure de restauration testée."
+        },
+        {
+          "title": "Assistance technique",
+          "text": "Corrections, petites évolutions et réponses à vos questions."
+        }
+      ],
+      "uses": [
+        "Un site WordPress qui n’est plus mis à jour",
+        "Une boutique qui ne peut pas s’arrêter",
+        "Un site dont le prestataire n’est plus disponible"
+      ],
+      "faq": [
+        {
+          "question": "Pouvez-vous maintenir un site que vous n’avez pas créé ?",
+          "answer": "Oui, après une vérification de l’existant : accès, versions, sauvegardes et points à risque."
+        },
+        {
+          "question": "Que faire si mon site est piraté ?",
+          "answer": "Contactez-nous avec les accès dont vous disposez. Nous isolons le site, nettoyons les fichiers et corrigeons la cause."
+        }
+      ]
+    },
+    "maintenance-seo": {
+      "seoTitle": "Maintenance de site web et SEO au Maroc",
+      "seoDescription": "Maintenance de site web au Maroc : mises à jour, sauvegardes, sécurité, corrections et assistance technique pour votre site.",
+      "tagline": "Mises à jour, sauvegardes et assistance",
+      "capabilities": [
+        {
+          "title": "Mises à jour",
+          "text": "CMS, extensions et dépendances mis à jour et vérifiés après chaque intervention."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Certificat HTTPS, droits d’accès, en-têtes de sécurité et correction des failles connues."
+        },
+        {
+          "title": "Sauvegardes",
+          "text": "Des copies régulières et une procédure de restauration testée."
+        },
+        {
+          "title": "Assistance technique",
+          "text": "Corrections, petites évolutions et réponses à vos questions."
+        }
+      ],
+      "uses": [
+        "Un site WordPress qui n’est plus mis à jour",
+        "Une boutique qui ne peut pas s’arrêter",
+        "Un site dont le prestataire n’est plus disponible"
+      ],
+      "faq": [
+        {
+          "question": "Pouvez-vous maintenir un site que vous n’avez pas créé ?",
+          "answer": "Oui, après une vérification de l’existant : accès, versions, sauvegardes et points à risque."
+        },
+        {
+          "question": "Que faire si mon site est piraté ?",
+          "answer": "Contactez-nous avec les accès dont vous disposez. Nous isolons le site, nettoyons les fichiers et corrigeons la cause."
+        }
+      ]
     }
   }
 }

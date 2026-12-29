@@ -5,13 +5,13 @@ import { ArrowLeft } from "lucide-react";
 import { resolveLocale } from "@/i18n/server";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { Breadcrumbs } from "@/components/ui/page-parts";
+import { Breadcrumbs, PAGE_TOP } from "@/components/ui/page-parts";
 import { Cover } from "@/components/ui/media";
 import { Markdown } from "@/components/ui/markdown";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ImageReveal } from "@/components/animation/effects";
-import { RevealText } from "@/components/animation/reveal";
-import { ContactCta } from "@/components/sections/home-sections";
+import { SplitHeading } from "@/components/animation/reveal";
+import { ContactSection } from "@/components/sections/contact";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { getPostBySlug, getPublishedPostSlugs } from "@/server/data/public/content";
 import { buildMetadata, localizedUrl, truncate } from "@/lib/seo";
@@ -61,31 +61,31 @@ export default async function PostPage({ params }: Props) {
   ]);
 
   return (
-    <article className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+    <article className={PAGE_TOP}>
       <div className="container-site">
         <Breadcrumbs locale={locale} items={[{ label: nav("blog"), href: "/blog" }, { label: post.title }]} />
         <header className="mx-auto max-w-4xl pb-12">
           {post.publishedAt && (
-            <p className="mb-6 font-mono text-xs uppercase tracking-[0.14em] text-red">
+            <p className="mb-6 font-mono text-sm text-red-text">
               <time dateTime={post.publishedAt.toISOString()}>{t("published", { date: formatDate(post.publishedAt, locale) })}</time>
             </p>
           )}
-          <RevealText as="h1" text={post.title} immediate className="text-h1" />
+          <SplitHeading as="h1" immediate className="text-h1">{post.title}</SplitHeading>
           {post.excerpt && <p className="mt-8 text-lead text-muted">{post.excerpt}</p>}
         </header>
         {post.cover && (
-          <ImageReveal immediate className="aspect-[16/9]">
+          <ImageReveal immediate className="aspect-[16/9] rounded-xl">
             <Cover src={post.cover} alt={post.coverAlt} sizes="100vw" priority placeholderLabel={tc("noCover")} className="absolute inset-0" />
           </ImageReveal>
         )}
         <div className="mx-auto max-w-3xl py-16 md:py-24">
           <Markdown source={post.content} className="prose-ib" />
-          <Link href="/blog" className="mt-16 inline-flex items-center gap-2 font-display font-semibold hover:text-red">
+          <Link href="/blog" className="mt-16 inline-flex items-center gap-2 min-h-11 font-semibold hover:text-red-text">
             <ArrowLeft className="size-4" aria-hidden /> {t("backToBlog")}
           </Link>
         </div>
       </div>
-      <ContactCta locale={locale} settings={settings} />
+      <ContactSection locale={locale} settings={settings} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
