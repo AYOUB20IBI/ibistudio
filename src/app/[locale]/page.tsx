@@ -63,7 +63,7 @@ export default async function HomePage({ params }: Props) {
       {show.technologies && <TechSection locale={locale} />}
       {show.services && services.length > 0 && (
         <>
-          <ServicesSection locale={locale} services={services} />
+          <ServicesSection locale={locale} services={services} shots={shots} />
           <InteractiveServices locale={locale} services={services} shots={shots} />
         </>
       )}
