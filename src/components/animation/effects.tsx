@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, hasNavigated, ScrollTrigger, useGSAP, useMotion } from "./gsap";
+import { gsap, hasNavigated, ScrollTrigger, useGSAP, useMotion, whenUncovered } from "./gsap";
 import { cn } from "@/lib/utils";
 
 /** Clip-path mask reveal with a slight de-zoom of the inner media. */
@@ -29,12 +29,16 @@ export function ImageReveal({
     if (immediate && !hasNavigated()) return;
     const media = el.querySelector("img, video, [data-media]");
     const from = direction === "up" ? "inset(100% 0% 0% 0%)" : "inset(0% 100% 0% 0%)";
-    const tl = gsap.timeline({
-      delay,
-      scrollTrigger: immediate ? undefined : { trigger: el, start: "top 85%", once: true },
-    });
-    tl.fromTo(el, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" });
-    if (zoom && media && isDesktop) tl.from(media, { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.1);
+    const play = () => {
+      const tl = gsap.timeline({
+        delay,
+        scrollTrigger: immediate ? undefined : { trigger: el, start: "top 85%", once: true },
+      });
+      tl.fromTo(el, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" });
+      if (zoom && media && isDesktop) tl.from(media, { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.1);
+      return () => void tl.revert();
+    };
+    return immediate ? whenUncovered(play) : play();
   }, ref);
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>

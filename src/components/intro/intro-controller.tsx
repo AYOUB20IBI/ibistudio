@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, INTRO_REVEAL_EVENT, useGSAP } from "@/components/animation/gsap";
+import { letterStagger, openCurtain } from "./open-curtain";
 
 /** The intro never waits longer than this for assets. */
 const MAX_WAIT_MS = 1600;
@@ -41,24 +42,11 @@ export function IntroController() {
 
     const entrance = gsap
       .timeline()
-      .from($("[data-letter]"), { yPercent: 115, duration: 0.75, stagger: { each: 0.035, from: "center" } }, 0)
+      .from($("[data-letter]"), { yPercent: 115, duration: 0.75, stagger: letterStagger(0.06) }, 0)
       .from($("[data-band]"), { x: 90, duration: 0.8, stagger: 0.04, ease: "expo.out" }, 0)
       .from($("[data-intro-ui]"), { opacity: 0, duration: 0.35, ease: "power1.out" }, 0);
 
-    const curtain = gsap
-      .timeline({ paused: true, onComplete: finish })
-      .call(open, undefined, 0.12)
-      .to($("[data-intro-ui]"), { opacity: 0, duration: 0.22, ease: "power1.out" }, 0)
-      .set($("[data-intro-edge]"), { opacity: 1 }, 0)
-      .to($("[data-intro-word]"), { opacity: 0, duration: 0.12, ease: "none" }, 0.1)
-      // The right half opens first, led by a thin edge…
-      .to(root, { "--r": 116, duration: 0.85, ease: "power3.inOut" }, 0)
-      .to($("[data-intro-edge]"), { xPercent: 70, duration: 0.85, ease: "power3.inOut" }, 0)
-      // The black word clears before the headline settles underneath.
-      .to($("[data-intro-after]"), { opacity: 0, duration: 0.22, ease: "none" }, 0.62)
-      // …then the main bands carry the rest of the black away to the left.
-      .to(root, { "--l": -18, duration: 0.95, ease: "power3.inOut" }, 0.4)
-      .to($("[data-intro-bands]"), { xPercent: -85, duration: 0.95, ease: "power3.inOut" }, 0.4);
+    const curtain = openCurtain(root, open, finish);
 
     // Real progress: fonts, above-the-fold images, document.
     let done = 0;

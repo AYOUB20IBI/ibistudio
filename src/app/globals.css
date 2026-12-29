@@ -163,10 +163,10 @@ p {
 
 /* First-visit intro. Hidden by default: only the boot script in the root layout
    shows it, and the same script removes it if anything fails to start. */
-.ib-intro { display: none; }
-html.intro .ib-intro { display: block; }
+.ib-curtain { display: none; }
+html.intro #ib-intro { display: block; }
 /* Until the animation runs, the letters and bands it brings in stay hidden. */
-html.intro:not([data-intro-started]) .ib-intro :is([data-letter], [data-band]) { opacity: 0; }
+html.intro:not([data-intro-started]) #ib-intro :is([data-letter], [data-band]) { opacity: 0; }
 
 /* Panels whose size never depends on their content: skipped until near the screen. */
 .lazy-panel { content-visibility: auto; }
@@ -179,7 +179,7 @@ html.intro:not([data-intro-started]) .ib-intro :is([data-letter], [data-band]) {
 .ib-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.intro .ib-intro { display: none; }
+  html.intro #ib-intro { display: none; }
   *,
   *::before,
   *::after {

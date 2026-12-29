@@ -13,11 +13,30 @@ if (typeof window !== "undefined") {
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };
 
-/** Fired by the intro when the curtain starts to open. */
+/** Fired by the intro and the page transitions when the curtain starts to open. */
 export const INTRO_REVEAL_EVENT = "ib:reveal";
 
+/** Class on <html> while a page transition hides the page. */
+export const ROUTE_COVER_CLASS = "route-cover";
+
+/** True while the intro or a page transition hides the page. */
 export const introIsCovering = () =>
-  document.documentElement.classList.contains("intro") && !document.documentElement.classList.contains("intro-open");
+  document.documentElement.classList.contains(ROUTE_COVER_CLASS) ||
+  (document.documentElement.classList.contains("intro") && !document.documentElement.classList.contains("intro-open"));
+
+/** Runs an entrance now, or as soon as the screen covering the page starts to open. */
+export function whenUncovered(run: () => void | (() => void)) {
+  if (!introIsCovering()) return run();
+  let cleanup: void | (() => void);
+  const play = () => {
+    cleanup = run();
+  };
+  window.addEventListener(INTRO_REVEAL_EVENT, play, { once: true });
+  return () => {
+    window.removeEventListener(INTRO_REVEAL_EVENT, play);
+    cleanup?.();
+  };
+}
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

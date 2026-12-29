@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { gsap, hasNavigated, riseLines, useMotion } from "./gsap";
+import { gsap, hasNavigated, riseLines, useMotion, whenUncovered } from "./gsap";
 
 type RevealProps = {
   children: ReactNode;
@@ -55,8 +55,10 @@ export function SplitHeading({ children, className, as: Tag = "h2", id, immediat
     if (!el) return;
     if (immediate) {
       if (!hasNavigated()) return;
-      const split = riseLines(el);
-      return () => split.revert();
+      return whenUncovered(() => {
+        const split = riseLines(el);
+        return () => split.revert();
+      });
     }
     if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
     const split = riseLines(el, { scrollTrigger: { trigger: el, start: "top 88%", once: true } });

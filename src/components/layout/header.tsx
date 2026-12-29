@@ -37,6 +37,7 @@ export function Header({ services }: { services: HeaderService[] }) {
   const dotRef = useRef<HTMLSpanElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
   const focusPanel = useRef(false);
+  const clickedAt = useRef([-9, -9]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
 
@@ -106,6 +107,10 @@ export function Header({ services }: { services: HeaderService[] }) {
     { dependencies: [pathname] },
   );
 
+  // After a page transition the browser reports the pointer, still where it clicked, as a new hover.
+  const restingOnClick = (e: { clientX: number; clientY: number }) =>
+    Math.hypot(e.clientX - clickedAt.current[0], e.clientY - clickedAt.current[1]) <= 2;
+
   const openMega = () => {
     window.clearTimeout(closeTimer.current);
     focusPanel.current = false;
@@ -156,12 +161,23 @@ export function Header({ services }: { services: HeaderService[] }) {
                     key={item.href}
                     data-nav-item
                     className="flex items-center"
-                    onPointerEnter={mega ? (e) => e.pointerType === "mouse" && openMega() : undefined}
-                    onPointerLeave={mega ? (e) => e.pointerType === "mouse" && closeMegaSoon() : undefined}
+                    onPointerEnter={mega ? (e) => e.pointerType === "mouse" && !restingOnClick(e) && openMega() : undefined}
+                    onPointerLeave={
+                      mega
+                        ? (e) => {
+                            if (e.pointerType !== "mouse") return;
+                            if (!restingOnClick(e)) clickedAt.current = [-9, -9];
+                            closeMegaSoon();
+                          }
+                        : undefined
+                    }
                   >
                     <Link
                       href={item.href}
-                      onClick={closeAll}
+                      onClick={(e) => {
+                        clickedAt.current = [e.clientX, e.clientY];
+                        closeAll();
+                      }}
                       aria-current={active ? "page" : undefined}
                       className={cn("inline-flex min-h-11 items-center pl-5 pr-2 text-base transition-colors", active ? "font-semibold text-ink" : "text-ink/80 hover:text-ink")}
                     >
