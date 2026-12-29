@@ -78,7 +78,6 @@
     "errorTitle": "Something went wrong",
     "errorText": "We couldn’t display this page. Please try again in a moment.",
     "retry": "Try again",
-    "viewService": "Learn more",
     "demo": "Demo",
     "demoNote": "Demonstration interfaces, sample data.",
     "realProject": "Real project",
