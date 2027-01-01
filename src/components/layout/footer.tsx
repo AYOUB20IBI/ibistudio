@@ -83,7 +83,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <Column title={t("studio")}>
               <li><Link className={link} href="/studio">{t("about")}</Link></li>
               <li><NextLink className={link} href={`${getPathname({ locale, href: "/studio" })}#methode`}>{t("method")}</NextLink></li>
-              <li><Link className={link} href="/agence-web-france">{t("france")}</Link></li>
+              <li><Link className={link} href="/developpeur-web-france">{t("france")}</Link></li>
               <li className="-ml-1.5"><LocaleSwitcher dark /></li>
             </Column>
           </div>

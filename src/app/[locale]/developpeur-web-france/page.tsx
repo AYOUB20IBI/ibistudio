@@ -21,7 +21,7 @@ import { buildMetadata, localizedUrl, pageTexts } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const HREF = "/agence-web-france";
+const HREF = "/developpeur-web-france";
 
 /** Work shown here has a .fr address. */
 const isFrench = (url: string | null) => Boolean(url && URL.canParse(url) && new URL(url).hostname.endsWith(".fr"));

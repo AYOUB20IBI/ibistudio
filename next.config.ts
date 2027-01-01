@@ -36,6 +36,12 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/agence-web-france", destination: "/developpeur-web-france", permanent: true },
+      { source: "/en/web-agency-france", destination: "/en/web-developer-france", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

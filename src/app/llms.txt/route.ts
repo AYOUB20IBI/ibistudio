@@ -26,7 +26,7 @@ async function section(locale: Locale) {
   const block = (title: string, rows: string[]) => (rows.length ? [`## ${title}`, "", ...rows, ""] : []);
   return [
     ...block(t("services"), services.map((s) => link(s.title, localizedUrl(locale, { pathname: "/services/[slug]", params: { slug: s.slug } }), s.shortDescription))),
-    ...block("France", [link(tfr("title"), localizedUrl(locale, "/agence-web-france"), tfr("description"))]),
+    ...block("France", [link(tfr("title"), localizedUrl(locale, "/developpeur-web-france"), tfr("description"))]),
     ...block(tp("label"), projects.map((p) => link(p.title, localizedUrl(locale, { pathname: "/projets/[slug]", params: { slug: p.slug } }), p.excerpt))),
     ...block(tb("label"), posts.map((p) => link(p.title, localizedUrl(locale, { pathname: "/blog/[slug]", params: { slug: p.slug } }), p.excerpt))),
     ...block(tf("label"), faqs.flatMap((f) => [`### ${oneLine(f.question)}`, "", oneLine(f.answer), ""])),

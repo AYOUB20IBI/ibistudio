@@ -11,7 +11,7 @@ import { HeroMotion } from "./hero-motion";
 
 const chip = "absolute z-10 rounded-md border border-line bg-paper px-2.5 py-1.5 font-mono text-[0.625rem] uppercase leading-none tracking-[0.04em] shadow-[0_8px_20px_-10px_rgb(8_8_8/0.35)] sm:text-xs";
 
-/** Homepage hero. The h1 carries both the agency line and the headline. */
+/** Homepage hero. The h1 carries both the activity line and the headline. */
 export async function Hero({ locale, project, availability }: { locale: Locale; project: ProjectCard | null; availability?: string | null }) {
   const [t, tc] = await Promise.all([getTranslations({ locale, namespace: "hero" }), getTranslations({ locale, namespace: "common" })]);
   return (

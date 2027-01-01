@@ -12,7 +12,7 @@ import { useSettingsForm } from "./settings-form";
 const PAGES: Record<SeoPageKey, { label: string; fr: string; en: string }> = {
   services: { label: "Services", fr: "/services", en: "/en/services" },
   projects: { label: "Réalisations", fr: "/realisations", en: "/en/projects" },
-  france: { label: "Agence web France", fr: "/agence-web-france", en: "/en/web-agency-france" },
+  france: { label: "Freelance France", fr: "/developpeur-web-france", en: "/en/web-developer-france" },
   studio: { label: "Studio", fr: "/studio", en: "/en/studio" },
   blog: { label: "Blog", fr: "/blog", en: "/en/blog" },
   quote: { label: "Devis", fr: "/devis", en: "/en/quote" },
@@ -78,7 +78,7 @@ export function SeoForm({ defaults, builtIn }: { defaults: SiteSettings; builtIn
 /* ───────────── Google ───────────── */
 
 const TYPE_LABELS: Record<(typeof BUSINESS_TYPES)[number], string> = {
-  ProfessionalService: "Service professionnel (agence, studio)",
+  ProfessionalService: "Service professionnel (freelance, studio)",
   LocalBusiness: "Commerce ou entreprise locale",
   Organization: "Organisation sans adresse publique",
 };
@@ -110,7 +110,7 @@ export function BusinessForm({ defaults }: { defaults: SiteSettings }) {
       <Panel title="Entreprise" description="Seuls les champs remplis sont transmis à Google. Le nom, l’e-mail et le téléphone viennent des Paramètres.">
         <div className="grid gap-5 md:grid-cols-2">
           {k.select("business.type", "Type d’entreprise", BUSINESS_TYPES.map((t) => ({ value: t, label: TYPE_LABELS[t] })))}
-          {k.text("business.legalName", "Raison sociale", { hint: "Le nom officiel, s’il est différent du nom du studio." })}
+          {k.text("business.legalName", "Nom légal", { hint: "Auto-entrepreneur : votre nom et prénom. Affiché dans les mentions légales." })}
           {k.text("business.street", "Rue et numéro", { hint: "Laissez vide si vous ne recevez pas de clients sur place." })}
           {k.text("business.postalCode", "Code postal")}
           {k.text("business.city", "Ville")}

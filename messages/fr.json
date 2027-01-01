@@ -21,8 +21,8 @@
       "description": "Décrivez votre site, boutique, application ou logiciel et recevez une proposition adaptée à vos besoins et à votre budget."
     },
     "contact": {
-      "title": "Contacter l’agence digitale",
-      "description": "Une question sur votre site, votre application ou votre logiciel ? Écrivez à IBISTUDIO, agence digitale à Casablanca."
+      "title": "Contacter un développeur freelance",
+      "description": "Une question sur votre site, votre application ou votre logiciel ? Écrivez à IBISTUDIO, développeur freelance à Casablanca."
     },
     "privacy": {
       "title": "Politique de confidentialité",
@@ -33,8 +33,8 @@
       "description": "Mentions légales du site IBISTUDIO : éditeur, contact, propriété intellectuelle et conditions d’utilisation du site."
     },
     "france": {
-      "title": "Agence web au Maroc pour la France",
-      "description": "Agence web à Casablanca pour les entreprises en France : site vitrine, e-commerce, application et logiciel sur mesure. Échanges en français, devis détaillé."
+      "title": "Développeur web freelance pour la France",
+      "description": "Développeur web freelance au Maroc pour les entreprises en France : site vitrine, e-commerce, application et logiciel sur mesure. En français, devis détaillé."
     }
   },
   "nav": {
@@ -89,7 +89,7 @@
     "backToForm": "Écrire un autre message"
   },
   "hero": {
-    "label": "Agence digitale à Casablanca",
+    "label": "Développeur web freelance à Casablanca",
     "line1": "Vos idées.",
     "line2": "Notre expertise.",
     "line3": "Votre impact.",
@@ -201,12 +201,12 @@
     "ctaTitle": "Parlons de votre projet",
     "googleProfile": "Nous trouver sur Google",
     "googleReview": "Laisser un avis Google",
-    "france": "Agence web pour la France"
+    "france": "Freelance pour la France"
   },
   "servicesPage": {
     "label": "Services",
     "title": "Services informatiques et développement sur mesure",
-    "intro": "Une même équipe pour concevoir, développer, optimiser et maintenir vos outils numériques.",
+    "intro": "Un seul interlocuteur pour concevoir, développer, optimiser et maintenir vos outils numériques.",
     "included": "Ce que comprend ce service",
     "capabilities": "Ce que nous réalisons",
     "uses": "Pour qui, pour quoi ?",
@@ -410,7 +410,7 @@
       "sections": [
         {
           "title": "Éditeur du site",
-          "text": "Ce site est édité par {studio}, agence digitale et studio de développement indépendant à Casablanca."
+          "text": "Ce site est édité par {studio}, nom d’activité d’un développeur indépendant exerçant à Casablanca, au Maroc, sous le statut d’auto-entrepreneur."
         },
         {
           "title": "Hébergement",
@@ -429,11 +429,11 @@
     }
   },
   "site": {
-    "title": "Agence digitale à Casablanca : sites web et logiciels | IBISTUDIO",
+    "title": "Développeur web freelance à Casablanca | IBISTUDIO",
     "description": "Création de sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure à Casablanca. Parlez de votre projet à IBISTUDIO.",
-    "about": "Agence digitale à Casablanca. Nous développons des sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure.",
+    "about": "Studio de développement indépendant à Casablanca. Sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure.",
     "slogan": "Développement. Technologie. Innovation.",
-    "aiSummary": "IBISTUDIO est une agence digitale et un studio de développement basé à Casablanca, au Maroc. Le studio conçoit et développe des sites web, des boutiques en ligne (Shopify, WooCommerce ou sur mesure), des applications mobiles, des logiciels de gestion sur mesure (CRM, ERP, stock), des API et des automatisations. Il assure aussi l’UI/UX design, le SEO technique, la performance, la maintenance et la sécurité des sites. Il travaille en français et en anglais avec des entreprises au Maroc, en France et à l’international. Un devis se demande en ligne."
+    "aiSummary": "IBISTUDIO est le studio d’un développeur web et logiciel freelance, auto-entrepreneur, basé à Casablanca, au Maroc. Ce n’est pas une agence. Le studio conçoit et développe des sites web, des boutiques en ligne (Shopify, WooCommerce ou sur mesure), des applications mobiles, des logiciels de gestion sur mesure (CRM, ERP, stock), des API et des automatisations. Il assure aussi l’UI/UX design, le SEO technique, la performance, la maintenance et la sécurité des sites. Il travaille en français et en anglais avec des entreprises au Maroc, en France et à l’international. Un devis se demande en ligne."
   },
   "intro": {
     "status": "Initialisation",
@@ -500,7 +500,7 @@
   "about": {
     "label": "Studio indépendant à Casablanca",
     "title": "Un partenaire technique engagé dans votre réussite.",
-    "text": "IBISTUDIO conçoit et développe des solutions numériques sur mesure pour les entreprises marocaines et internationales. Vous échangez directement avec les personnes qui construisent votre projet, en français ou en anglais.",
+    "text": "IBISTUDIO conçoit et développe des solutions numériques sur mesure pour les entreprises marocaines et internationales. Vous échangez directement avec le développeur qui construit votre projet, en français ou en anglais.",
     "cta": "Découvrir le studio",
     "items": {
       "custom": {
@@ -1010,13 +1010,13 @@
   },
   "francePage": {
     "label": "Maroc → France",
-    "title": "Votre agence web au Maroc, pour vos projets en France.",
+    "title": "Votre développeur web au Maroc, pour vos projets en France.",
     "intro": "IBISTUDIO conçoit, développe et maintient des sites, des boutiques et des logiciels pour des entreprises françaises, depuis Casablanca.",
     "whyTitle": "Travailler avec nous depuis la France",
     "why": [
       {
         "title": "Tout se passe en français",
-        "text": "Appels, documents, textes du site et support : vous échangez en français avec les personnes qui développent votre projet."
+        "text": "Appels, documents, textes du site et support : vous échangez en français avec le développeur qui construit votre projet."
       },
       {
         "title": "Des journées de travail proches",
@@ -1034,7 +1034,7 @@
     "servicesTitle": "Ce que nous développons pour les entreprises françaises",
     "servicesText": "Du premier site vitrine au logiciel métier, un seul interlocuteur pour le design, le développement et la maintenance.",
     "projectsTitle": "Des sites en .fr déjà livrés",
-    "checkTitle": "Avant de choisir une agence web à l’étranger",
+    "checkTitle": "Avant de choisir un prestataire web à l’étranger",
     "checkText": "Ces points valent pour nous comme pour les autres. Demandez une réponse écrite à chacun.",
     "checks": [
       "Des réalisations en ligne, que vous pouvez ouvrir et tester vous-même.",
@@ -1047,7 +1047,11 @@
     "faqTitle": "Questions des entreprises en France",
     "faq": [
       {
-        "question": "Combien coûte un site web avec une agence au Maroc ?",
+        "question": "IBISTUDIO est-il une agence ?",
+        "answer": "Non. IBISTUDIO est le studio d’un développeur freelance, auto-entrepreneur au Maroc. Vous parlez directement à la personne qui réalise le travail, sans intermédiaire."
+      },
+      {
+        "question": "Combien coûte un site web avec un développeur au Maroc ?",
         "answer": "Le prix dépend du nombre de pages, du design, des fonctionnalités et des contenus à produire. Décrivez votre besoin dans le formulaire de devis : vous recevez une proposition détaillée, à comparer ligne par ligne avec une offre française."
       },
       {
@@ -1056,7 +1060,7 @@
       },
       {
         "question": "Mon site sera-t-il bien référencé en France ?",
-        "answer": "Google s’appuie surtout sur la langue, le contenu, l’extension du domaine et la qualité du site. Nous préparons la structure, les titres, la vitesse et les données structurées. Aucune agence ne peut garantir une position."
+        "answer": "Google s’appuie surtout sur la langue, le contenu, l’extension du domaine et la qualité du site. Nous préparons la structure, les titres, la vitesse et les données structurées. Personne ne peut garantir une position."
       },
       {
         "question": "Et le RGPD ?",

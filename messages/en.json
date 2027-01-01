@@ -21,8 +21,8 @@
       "description": "Describe your website, store, app or software and receive a proposal suited to your needs and budget."
     },
     "contact": {
-      "title": "Contact the digital agency",
-      "description": "A question about your website, app or software? Write to IBISTUDIO, a digital agency in Casablanca."
+      "title": "Contact a freelance developer",
+      "description": "A question about your website, app or software? Write to IBISTUDIO, a freelance developer in Casablanca."
     },
     "privacy": {
       "title": "Privacy policy",
@@ -33,8 +33,8 @@
       "description": "Legal notice for the IBISTUDIO website: publisher, contact details, intellectual property and terms of use."
     },
     "france": {
-      "title": "Web agency in Morocco for France",
-      "description": "Web agency in Casablanca working with companies in France: websites, online stores, apps and custom software. French and English spoken, detailed quotes."
+      "title": "Freelance web developer for France",
+      "description": "Freelance web developer in Morocco working with companies in France: websites, online stores, apps and custom software. French and English, detailed quotes."
     }
   },
   "nav": {
@@ -89,7 +89,7 @@
     "backToForm": "Write another message"
   },
   "hero": {
-    "label": "Digital agency in Casablanca",
+    "label": "Freelance web developer in Casablanca",
     "line1": "Your ideas.",
     "line2": "Our expertise.",
     "line3": "Your impact.",
@@ -201,12 +201,12 @@
     "ctaTitle": "Let’s talk about your project",
     "googleProfile": "Find us on Google",
     "googleReview": "Leave a Google review",
-    "france": "Web agency for France"
+    "france": "Freelance for France"
   },
   "servicesPage": {
     "label": "Services",
     "title": "IT services and custom development",
-    "intro": "One team to design, build, improve and maintain your digital tools.",
+    "intro": "One contact to design, build, improve and maintain your digital tools.",
     "included": "What this service includes",
     "capabilities": "What we build",
     "uses": "Who is it for?",
@@ -410,7 +410,7 @@
       "sections": [
         {
           "title": "Publisher",
-          "text": "This website is published by {studio}, an independent digital agency and development studio in Casablanca."
+          "text": "This website is published by {studio}, the business name of an independent developer working in Casablanca, Morocco, under the auto-entrepreneur (sole trader) status."
         },
         {
           "title": "Hosting",
@@ -429,11 +429,11 @@
     }
   },
   "site": {
-    "title": "Digital agency in Casablanca: websites and software | IBISTUDIO",
+    "title": "Freelance web developer in Casablanca | IBISTUDIO",
     "description": "Websites, e-commerce stores, mobile apps and custom software, built in Casablanca. Tell IBISTUDIO about your project.",
-    "about": "Digital agency in Casablanca. We build websites, e-commerce stores, mobile apps and custom software.",
+    "about": "Independent development studio in Casablanca. Websites, e-commerce stores, mobile apps and custom software.",
     "slogan": "Development. Technology. Innovation.",
-    "aiSummary": "IBISTUDIO is a digital agency and development studio based in Casablanca, Morocco. The studio designs and builds websites, online stores (Shopify, WooCommerce or custom), mobile apps, custom management software (CRM, ERP, stock), APIs and automations. It also provides UI/UX design, technical SEO, performance, website maintenance and security. It works in French and English with companies in Morocco, France and abroad. Quotes can be requested online."
+    "aiSummary": "IBISTUDIO is the studio of a freelance web and software developer, registered as an auto-entrepreneur (sole trader) and based in Casablanca, Morocco. It is not an agency. The studio designs and builds websites, online stores (Shopify, WooCommerce or custom), mobile apps, custom management software (CRM, ERP, stock), APIs and automations. It also provides UI/UX design, technical SEO, performance, website maintenance and security. It works in French and English with companies in Morocco, France and abroad. Quotes can be requested online."
   },
   "intro": {
     "status": "Initialization",
@@ -500,7 +500,7 @@
   "about": {
     "label": "Independent studio in Casablanca",
     "title": "A technical partner committed to your success.",
-    "text": "IBISTUDIO designs and builds custom digital solutions for Moroccan and international companies. You talk directly to the people building your project, in French or English.",
+    "text": "IBISTUDIO designs and builds custom digital solutions for Moroccan and international companies. You talk directly to the developer building your project, in French or English.",
     "cta": "Discover the studio",
     "items": {
       "custom": {
@@ -1010,13 +1010,13 @@
   },
   "francePage": {
     "label": "Morocco → France",
-    "title": "Your web agency in Morocco, for your projects in France.",
+    "title": "Your web developer in Morocco, for your projects in France.",
     "intro": "IBISTUDIO designs, builds and maintains websites, online stores and software for French companies, from Casablanca.",
     "whyTitle": "Working with us from France",
     "why": [
       {
         "title": "French and English spoken",
-        "text": "Calls, documents, website copy and support: you speak directly with the people who build your project."
+        "text": "Calls, documents, website copy and support: you speak directly with the developer who builds your project."
       },
       {
         "title": "Similar working hours",
@@ -1034,7 +1034,7 @@
     "servicesTitle": "What we build for French companies",
     "servicesText": "From a first website to business software, one contact for design, development and maintenance.",
     "projectsTitle": "Websites already delivered on .fr domains",
-    "checkTitle": "Before choosing a web agency abroad",
+    "checkTitle": "Before choosing a web provider abroad",
     "checkText": "These points apply to us as much as to anyone else. Ask for a written answer to each one.",
     "checks": [
       "Live projects you can open and test yourself.",
@@ -1047,7 +1047,11 @@
     "faqTitle": "Questions from companies in France",
     "faq": [
       {
-        "question": "How much does a website cost with an agency in Morocco?",
+        "question": "Is IBISTUDIO an agency?",
+        "answer": "No. IBISTUDIO is the studio of a freelance developer, registered as an auto-entrepreneur (sole trader) in Morocco. You speak directly to the person doing the work, with no middleman."
+      },
+      {
+        "question": "How much does a website cost with a developer in Morocco?",
         "answer": "The price depends on the number of pages, the design, the features and the content to produce. Describe your needs in the quote form: you receive a detailed proposal that you can compare line by line with a French offer."
       },
       {
@@ -1056,7 +1060,7 @@
       },
       {
         "question": "Will my site rank well in France?",
-        "answer": "Google mostly relies on the language, the content, the domain extension and the quality of the site. We prepare the structure, titles, speed and structured data. No agency can guarantee a position."
+        "answer": "Google mostly relies on the language, the content, the domain extension and the quality of the site. We prepare the structure, titles, speed and structured data. Nobody can guarantee a position."
       },
       {
         "question": "What about GDPR?",

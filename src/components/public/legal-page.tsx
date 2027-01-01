@@ -21,10 +21,11 @@ export async function LegalPage({ locale, kind }: { locale: Locale; kind: "priva
       </PageIntro>
       <div className="prose-ib max-w-3xl py-12 md:py-16 lg:ml-[33.333%]">
         {kind === "privacy" && <p>{t("privacy.intro", { studio })}</p>}
-        {sections.map((s) => (
+        {sections.map((s, i) => (
           <section key={s.title}>
             <h2>{s.title}</h2>
             <p>{s.text.replace("{studio}", studio)}</p>
+            {kind === "notice" && i === 0 && settings.business.legalName && <p>{settings.business.legalName}</p>}
           </section>
         ))}
         {kind === "privacy" ? (

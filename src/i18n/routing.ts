@@ -20,7 +20,7 @@ export const routing = defineRouting({
     "/projets": { fr: "/realisations", en: "/projects" },
     "/projets/[slug]": { fr: "/realisations/[slug]", en: "/projects/[slug]" },
     "/studio": "/studio",
-    "/agence-web-france": { fr: "/agence-web-france", en: "/web-agency-france" },
+    "/developpeur-web-france": { fr: "/developpeur-web-france", en: "/web-developer-france" },
     "/blog": "/blog",
     "/blog/[slug]": "/blog/[slug]",
     "/devis": { fr: "/devis", en: "/quote" },
