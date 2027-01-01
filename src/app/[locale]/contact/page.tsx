@@ -52,7 +52,7 @@ export default async function ContactPage({ params }: Props) {
                     <li>
                       <a href={`mailto:${settings.email}`} className={row}>
                         <Mail className="size-5 text-red" aria-hidden />
-                        <span><span className="sr-only">{tc("email")}: </span>{settings.email}</span>
+                        <span className="min-w-0 wrap-anywhere"><span className="sr-only">{tc("email")}: </span>{settings.email}</span>
                       </a>
                     </li>
                   )}

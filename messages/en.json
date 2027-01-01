@@ -31,6 +31,10 @@
     "legal": {
       "title": "Legal notice",
       "description": "Legal notice for the IBISTUDIO website: publisher, contact details, intellectual property and terms of use."
+    },
+    "france": {
+      "title": "Web agency in Morocco for France",
+      "description": "Web agency in Casablanca working with companies in France: websites, online stores, apps and custom software. French and English spoken, detailed quotes."
     }
   },
   "nav": {
@@ -196,7 +200,8 @@
     "backToTop": "Back to top",
     "ctaTitle": "Let’s talk about your project",
     "googleProfile": "Find us on Google",
-    "googleReview": "Leave a Google review"
+    "googleReview": "Leave a Google review",
+    "france": "Web agency for France"
   },
   "servicesPage": {
     "label": "Services",
@@ -428,7 +433,7 @@
     "description": "Websites, e-commerce stores, mobile apps and custom software, built in Casablanca. Tell IBISTUDIO about your project.",
     "about": "Digital agency in Casablanca. We build websites, e-commerce stores, mobile apps and custom software.",
     "slogan": "Development. Technology. Innovation.",
-    "aiSummary": "IBISTUDIO is a digital agency and development studio based in Casablanca, Morocco. The studio designs and builds websites, online stores (Shopify, WooCommerce or custom), mobile apps, custom management software (CRM, ERP, stock), APIs and automations. It also provides UI/UX design, technical SEO, performance, website maintenance and security. It works in French and English with companies in Morocco and abroad. Quotes can be requested online."
+    "aiSummary": "IBISTUDIO is a digital agency and development studio based in Casablanca, Morocco. The studio designs and builds websites, online stores (Shopify, WooCommerce or custom), mobile apps, custom management software (CRM, ERP, stock), APIs and automations. It also provides UI/UX design, technical SEO, performance, website maintenance and security. It works in French and English with companies in Morocco, France and abroad. Quotes can be requested online."
   },
   "intro": {
     "status": "Initialization",
@@ -645,6 +650,18 @@
         {
           "question": "What happens to my search visibility during a redesign?",
           "answer": "We list your current URLs, keep the important ones and redirect the others. A temporary fluctuation is still possible."
+        },
+        {
+          "question": "How much does a website cost in Casablanca?",
+          "answer": "The price depends on the number of pages, the design, the features and the content. The quote lists what is included, along with yearly costs such as the domain and hosting."
+        },
+        {
+          "question": "How long does it take to build a website?",
+          "answer": "It mostly depends on the number of pages and on when your texts and photos are ready. The schedule is set in the quote, step by step."
+        },
+        {
+          "question": "Do you work with companies outside Casablanca?",
+          "answer": "Yes. The whole project can be followed remotely, anywhere in Morocco, in France and beyond, in French or English."
         }
       ]
     },
@@ -990,5 +1007,65 @@
         }
       ]
     }
+  },
+  "francePage": {
+    "label": "Morocco → France",
+    "title": "Your web agency in Morocco, for your projects in France.",
+    "intro": "IBISTUDIO designs, builds and maintains websites, online stores and software for French companies, from Casablanca.",
+    "whyTitle": "Working with us from France",
+    "why": [
+      {
+        "title": "French and English spoken",
+        "text": "Calls, documents, website copy and support: you speak directly with the people who build your project."
+      },
+      {
+        "title": "Similar working hours",
+        "text": "Casablanca and Paris work at close hours. A question asked in the morning does not wait for another continent to wake up."
+      },
+      {
+        "title": "A written scope",
+        "text": "Pages, features, timing, code ownership and maintenance are described in the quote before we start."
+      },
+      {
+        "title": "Simple remote follow-up",
+        "text": "You watch the site progress on a preview link and approve each step before launch."
+      }
+    ],
+    "servicesTitle": "What we build for French companies",
+    "servicesText": "From a first website to business software, one contact for design, development and maintenance.",
+    "projectsTitle": "Websites already delivered on .fr domains",
+    "checkTitle": "Before choosing a web agency abroad",
+    "checkText": "These points apply to us as much as to anyone else. Ask for a written answer to each one.",
+    "checks": [
+      "Live projects you can open and test yourself.",
+      "The name of the person in charge of your project, and when they are available.",
+      "What the price includes: design, copy, SEO, hosting, training.",
+      "Who owns the domain name, the accounts and the code at the end.",
+      "How your data and your customers’ data are protected.",
+      "What happens after launch: fixes, updates, improvements."
+    ],
+    "faqTitle": "Questions from companies in France",
+    "faq": [
+      {
+        "question": "How much does a website cost with an agency in Morocco?",
+        "answer": "The price depends on the number of pages, the design, the features and the content to produce. Describe your needs in the quote form: you receive a detailed proposal that you can compare line by line with a French offer."
+      },
+      {
+        "question": "How do we follow the project remotely?",
+        "answer": "By video call, email or WhatsApp, with a preview link to watch the site progress. Each step is approved with you before the next one starts."
+      },
+      {
+        "question": "Will my site rank well in France?",
+        "answer": "Google mostly relies on the language, the content, the domain extension and the quality of the site. We prepare the structure, titles, speed and structured data. No agency can guarantee a position."
+      },
+      {
+        "question": "What about GDPR?",
+        "answer": "If your site collects data in Europe, GDPR applies wherever your provider is based. As Morocco is outside the European Union, any access to personal data must be covered by contract, for example with standard contractual clauses. The site can be hosted in Europe."
+      },
+      {
+        "question": "Can you take over an existing website?",
+        "answer": "Yes, after reviewing the site, its code and its accounts. We then tell you whether it is better to fix it, rebuild it or leave it as it is."
+      }
+    ]
   }
 }

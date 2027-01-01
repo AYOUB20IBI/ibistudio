@@ -74,10 +74,11 @@ export function SettingsForm({ defaults }: { defaults: SiteSettings }) {
           {k.text("address.en", "Adresse (EN)")}
         </div>
       </Panel>
-      <Panel title="Réseaux sociaux">
+      <Panel title="Réseaux sociaux" description="Les icônes Instagram, Facebook et TikTok sont toujours affichées. Elles deviennent cliquables dès que le lien est rempli.">
         <div className="grid gap-5 md:grid-cols-2">
           {k.text("social.instagram", "Instagram", { type: "url", placeholder: "https://instagram.com/…" })}
           {k.text("social.facebook", "Facebook", { type: "url", placeholder: "https://facebook.com/…" })}
+          {k.text("social.tiktok", "TikTok", { type: "url", placeholder: "https://tiktok.com/@…" })}
           {k.text("social.linkedin", "LinkedIn", { type: "url", placeholder: "https://linkedin.com/…" })}
           {k.text("social.github", "GitHub", { type: "url", placeholder: "https://github.com/…" })}
           {k.text("social.behance", "Behance", { type: "url", placeholder: "https://behance.net/…" })}

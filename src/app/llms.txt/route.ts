@@ -10,7 +10,7 @@ import { getSiteSettings } from "@/server/data/public/settings";
 const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
 async function section(locale: Locale) {
-  const [settings, services, { items: projects }, faqs, { items: posts }, t, tp, tf, tb] = await Promise.all([
+  const [settings, services, { items: projects }, faqs, { items: posts }, t, tp, tf, tb, tfr] = await Promise.all([
     getSiteSettings(),
     listServices(locale),
     listPublishedProjects(locale, { page: 1, pageSize: 50 }),
@@ -20,11 +20,13 @@ async function section(locale: Locale) {
     getTranslations({ locale, namespace: "projectsSection" }),
     getTranslations({ locale, namespace: "faq" }),
     getTranslations({ locale, namespace: "blogPage" }),
+    getTranslations({ locale, namespace: "meta.france" }),
   ]);
   const link = (title: string, url: string, text: string) => `- [${oneLine(title)}](${url})${text ? `: ${oneLine(text)}` : ""}`;
   const block = (title: string, rows: string[]) => (rows.length ? [`## ${title}`, "", ...rows, ""] : []);
   return [
     ...block(t("services"), services.map((s) => link(s.title, localizedUrl(locale, { pathname: "/services/[slug]", params: { slug: s.slug } }), s.shortDescription))),
+    ...block("France", [link(tfr("title"), localizedUrl(locale, "/agence-web-france"), tfr("description"))]),
     ...block(tp("label"), projects.map((p) => link(p.title, localizedUrl(locale, { pathname: "/projets/[slug]", params: { slug: p.slug } }), p.excerpt))),
     ...block(tb("label"), posts.map((p) => link(p.title, localizedUrl(locale, { pathname: "/blog/[slug]", params: { slug: p.slug } }), p.excerpt))),
     ...block(tf("label"), faqs.flatMap((f) => [`### ${oneLine(f.question)}`, "", oneLine(f.answer), ""])),

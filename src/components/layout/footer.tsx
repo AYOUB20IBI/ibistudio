@@ -11,7 +11,7 @@ import { getCurrentYear, getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
 import { safeExternalUrl, whatsappLink } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
-import { SocialIcons, socialLinks } from "./social-icons";
+import { SocialIcons } from "./social-icons";
 import { NoBreak } from "@/components/ui/no-break";
 import { FooterWord } from "./footer-word";
 
@@ -75,16 +75,15 @@ export async function Footer({ locale }: { locale: Locale }) {
               <li className="py-1.5 text-paper/75">{settings.address[locale] || t("location")}</li>
               {maps && <li><a className={link} href={maps} target="_blank" rel="noopener noreferrer">{t("googleProfile")}</a></li>}
               {review && <li><a className={link} href={review} target="_blank" rel="noopener noreferrer">{t("googleReview")}</a></li>}
-              {socialLinks(settings).length > 0 && (
-                <li className="pt-3">
-                  <h3 className="sr-only">{t("follow")}</h3>
-                  <SocialIcons settings={settings} />
-                </li>
-              )}
+              <li className="pt-3">
+                <h3 className="sr-only">{t("follow")}</h3>
+                <SocialIcons settings={settings} />
+              </li>
             </Column>
             <Column title={t("studio")}>
               <li><Link className={link} href="/studio">{t("about")}</Link></li>
               <li><NextLink className={link} href={`${getPathname({ locale, href: "/studio" })}#methode`}>{t("method")}</NextLink></li>
+              <li><Link className={link} href="/agence-web-france">{t("france")}</Link></li>
               <li className="-ml-1.5"><LocaleSwitcher dark /></li>
             </Column>
           </div>

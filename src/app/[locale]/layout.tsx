@@ -7,6 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { siteUrl } from "@/config/site";
 import { Header } from "@/components/layout/header";
+import { WhatsappButton } from "@/components/layout/whatsapp-button";
 import { RouteCurtain } from "@/components/layout/route-curtain";
 import { Footer } from "@/components/layout/footer";
 import { ScrollTriggerRefresher } from "@/components/animation/effects";
@@ -95,6 +96,7 @@ export default async function LocaleLayout({ children, params }: Props & { child
             {children}
           </main>
           <Footer locale={locale} />
+          <WhatsappButton number={settings.whatsapp} label={messages.cta.whatsapp} text={messages.cta.whatsappText} />
           <RouteCurtain status="Transition // 02" loading={messages.intro.loading} location={messages.intro.location} slogan={messages.site.slogan} />
           <Toaster position="bottom-right" toastOptions={{ className: "!rounded-[10px] !font-sans" }} />
         </NextIntlClientProvider>

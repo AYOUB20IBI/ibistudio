@@ -26,7 +26,7 @@ export const HOME_SECTIONS = [
 export type HomeSection = (typeof HOME_SECTIONS)[number];
 
 /** Pages whose search title and description can be overridden. Empty = built-in text. */
-export const SEO_PAGES = ["services", "projects", "studio", "blog", "quote", "contact"] as const;
+export const SEO_PAGES = ["services", "projects", "france", "studio", "blog", "quote", "contact"] as const;
 export type SeoPageKey = (typeof SEO_PAGES)[number];
 
 export const SCHEMA_TYPES = ["organization", "website", "services", "projects", "articles", "faq", "breadcrumbs"] as const;
@@ -78,6 +78,7 @@ export const siteSettingsSchema = z.object({
   social: z.object({
     instagram: optUrlOrEmpty,
     facebook: optUrlOrEmpty,
+    tiktok: optUrlOrEmpty,
     linkedin: optUrlOrEmpty,
     github: optUrlOrEmpty,
     behance: optUrlOrEmpty,
@@ -158,7 +159,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phone: "",
   whatsapp: "",
   address: { fr: "", en: "" },
-  social: { instagram: "", facebook: "", linkedin: "", github: "", behance: "" },
+  social: { instagram: "", facebook: "", tiktok: "", linkedin: "", github: "", behance: "" },
   seo: {
     title: {
       fr: "IBISTUDIO — Studio digital indépendant",
@@ -189,7 +190,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     latitude: "",
     longitude: "",
     priceRange: "",
-    areaServed: { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
+    areaServed: { fr: "Casablanca, Maroc, France", en: "Casablanca, Morocco, France" },
     googleProfileUrl: "",
     googleReviewUrl: "",
     profiles: "",

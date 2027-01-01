@@ -58,12 +58,13 @@ const scoreOf = (checks: SeoCheck[]) => {
 const PAGE_HREF: Record<SeoPageKey, Href> = {
   services: "/services",
   projects: "/projets",
+  france: "/agence-web-france",
   studio: "/studio",
   blog: "/blog",
   quote: "/devis",
   contact: "/contact",
 };
-const PAGE_NAME: Record<SeoPageKey, string> = { services: "Services", projects: "Réalisations", studio: "Studio", blog: "Blog", quote: "Devis", contact: "Contact" };
+const PAGE_NAME: Record<SeoPageKey, string> = { services: "Services", projects: "Réalisations", france: "Agence web France", studio: "Studio", blog: "Blog", quote: "Devis", contact: "Contact" };
 
 type Draft = Omit<SeoPageAudit, "score" | "checks"> & { title: string; description: string; extra: SeoCheck[] };
 

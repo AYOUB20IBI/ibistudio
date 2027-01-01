@@ -31,6 +31,10 @@
     "legal": {
       "title": "Mentions légales",
       "description": "Mentions légales du site IBISTUDIO : éditeur, contact, propriété intellectuelle et conditions d’utilisation du site."
+    },
+    "france": {
+      "title": "Agence web au Maroc pour la France",
+      "description": "Agence web à Casablanca pour les entreprises en France : site vitrine, e-commerce, application et logiciel sur mesure. Échanges en français, devis détaillé."
     }
   },
   "nav": {
@@ -196,7 +200,8 @@
     "backToTop": "Haut de page",
     "ctaTitle": "Parlons de votre projet",
     "googleProfile": "Nous trouver sur Google",
-    "googleReview": "Laisser un avis Google"
+    "googleReview": "Laisser un avis Google",
+    "france": "Agence web pour la France"
   },
   "servicesPage": {
     "label": "Services",
@@ -428,7 +433,7 @@
     "description": "Création de sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure à Casablanca. Parlez de votre projet à IBISTUDIO.",
     "about": "Agence digitale à Casablanca. Nous développons des sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure.",
     "slogan": "Développement. Technologie. Innovation.",
-    "aiSummary": "IBISTUDIO est une agence digitale et un studio de développement basé à Casablanca, au Maroc. Le studio conçoit et développe des sites web, des boutiques en ligne (Shopify, WooCommerce ou sur mesure), des applications mobiles, des logiciels de gestion sur mesure (CRM, ERP, stock), des API et des automatisations. Il assure aussi l’UI/UX design, le SEO technique, la performance, la maintenance et la sécurité des sites. Il travaille en français et en anglais avec des entreprises au Maroc et à l’international. Un devis se demande en ligne."
+    "aiSummary": "IBISTUDIO est une agence digitale et un studio de développement basé à Casablanca, au Maroc. Le studio conçoit et développe des sites web, des boutiques en ligne (Shopify, WooCommerce ou sur mesure), des applications mobiles, des logiciels de gestion sur mesure (CRM, ERP, stock), des API et des automatisations. Il assure aussi l’UI/UX design, le SEO technique, la performance, la maintenance et la sécurité des sites. Il travaille en français et en anglais avec des entreprises au Maroc, en France et à l’international. Un devis se demande en ligne."
   },
   "intro": {
     "status": "Initialisation",
@@ -645,6 +650,18 @@
         {
           "question": "Que devient mon référencement lors d’une refonte ?",
           "answer": "Nous listons vos URL actuelles, conservons celles qui comptent et redirigeons les autres. Une variation temporaire reste possible."
+        },
+        {
+          "question": "Combien coûte la création d’un site web à Casablanca ?",
+          "answer": "Le prix dépend du nombre de pages, du design, des fonctionnalités et des contenus. Le devis détaille ce qui est compris, ainsi que les frais annuels comme le domaine et l’hébergement."
+        },
+        {
+          "question": "Combien de temps faut-il pour créer un site ?",
+          "answer": "Cela dépend surtout du nombre de pages et de la disponibilité de vos textes et photos. Le calendrier est fixé dans le devis, étape par étape."
+        },
+        {
+          "question": "Travaillez-vous avec des entreprises hors de Casablanca ?",
+          "answer": "Oui. Le projet peut se suivre entièrement à distance, partout au Maroc, en France et ailleurs, en français ou en anglais."
         }
       ]
     },
@@ -990,5 +1007,65 @@
         }
       ]
     }
+  },
+  "francePage": {
+    "label": "Maroc → France",
+    "title": "Votre agence web au Maroc, pour vos projets en France.",
+    "intro": "IBISTUDIO conçoit, développe et maintient des sites, des boutiques et des logiciels pour des entreprises françaises, depuis Casablanca.",
+    "whyTitle": "Travailler avec nous depuis la France",
+    "why": [
+      {
+        "title": "Tout se passe en français",
+        "text": "Appels, documents, textes du site et support : vous échangez en français avec les personnes qui développent votre projet."
+      },
+      {
+        "title": "Des journées de travail proches",
+        "text": "Casablanca et Paris travaillent à des heures voisines. Une question posée le matin n’attend pas la nuit d’un autre continent."
+      },
+      {
+        "title": "Un périmètre écrit",
+        "text": "Pages, fonctionnalités, délais, propriété du code et maintenance sont décrits dans le devis, avant de commencer."
+      },
+      {
+        "title": "Un suivi à distance simple",
+        "text": "Vous voyez le site avancer sur un lien de prévisualisation et vous validez chaque étape avant la mise en ligne."
+      }
+    ],
+    "servicesTitle": "Ce que nous développons pour les entreprises françaises",
+    "servicesText": "Du premier site vitrine au logiciel métier, un seul interlocuteur pour le design, le développement et la maintenance.",
+    "projectsTitle": "Des sites en .fr déjà livrés",
+    "checkTitle": "Avant de choisir une agence web à l’étranger",
+    "checkText": "Ces points valent pour nous comme pour les autres. Demandez une réponse écrite à chacun.",
+    "checks": [
+      "Des réalisations en ligne, que vous pouvez ouvrir et tester vous-même.",
+      "Le nom de la personne qui suit votre projet, et ses disponibilités.",
+      "Ce que le prix comprend : design, textes, référencement, hébergement, formation.",
+      "Qui possède le nom de domaine, les accès et le code à la fin du projet.",
+      "Comment vos données et celles de vos clients sont protégées.",
+      "Ce qui se passe après la mise en ligne : corrections, mises à jour, évolutions."
+    ],
+    "faqTitle": "Questions des entreprises en France",
+    "faq": [
+      {
+        "question": "Combien coûte un site web avec une agence au Maroc ?",
+        "answer": "Le prix dépend du nombre de pages, du design, des fonctionnalités et des contenus à produire. Décrivez votre besoin dans le formulaire de devis : vous recevez une proposition détaillée, à comparer ligne par ligne avec une offre française."
+      },
+      {
+        "question": "Comment suivre le projet à distance ?",
+        "answer": "Par appels vidéo, par e-mail ou sur WhatsApp, avec un lien de prévisualisation pour voir le site avancer. Chaque étape est validée avec vous avant de passer à la suivante."
+      },
+      {
+        "question": "Mon site sera-t-il bien référencé en France ?",
+        "answer": "Google s’appuie surtout sur la langue, le contenu, l’extension du domaine et la qualité du site. Nous préparons la structure, les titres, la vitesse et les données structurées. Aucune agence ne peut garantir une position."
+      },
+      {
+        "question": "Et le RGPD ?",
+        "answer": "Si votre site collecte des données en Europe, le RGPD s’applique, quel que soit le pays du prestataire. Le Maroc étant hors de l’Union européenne, l’accès éventuel aux données personnelles doit être encadré par contrat, par exemple avec les clauses contractuelles types. Le site peut être hébergé en Europe."
+      },
+      {
+        "question": "Pouvez-vous reprendre un site existant ?",
+        "answer": "Oui, après un examen du site, de son code et de ses accès. Nous vous disons ensuite s’il vaut mieux le corriger, le refondre ou le garder tel quel."
+      }
+    ]
   }
 }
