@@ -7,9 +7,12 @@ import { toast } from "sonner";
 import { useFieldArray, useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
+import { SITE_NAME } from "@/config/site";
+import { titleSuffix } from "@/lib/seo-rules";
 import { ArrowDown, ArrowUp, ExternalLink, ImagePlus, X } from "lucide-react";
 import { projectSchema } from "@/lib/validation/admin";
 import { saveProject, setProjectStatus } from "@/server/actions/admin/projects";
+import { SearchPreview } from "../seo/search-preview";
 import { MediaPicker, MediaThumb } from "../media";
 import { AButton, AField, AInput, LocaleTabs, Panel, StatusBadge } from "../ui";
 import { FormActions, formKit, localeErrors, SlugFromTitle, STATUS_OPTIONS, useSave } from "../form-kit";
@@ -61,6 +64,7 @@ export function ProjectForm({
                     {k.text(`translations.${l}.seoTitle`, "Titre SEO", { hint: "Laisser vide pour utiliser le titre." })}
                     {k.text(`translations.${l}.seoDescription`, "Description SEO", { hint: "Laisser vide pour utiliser le résumé." })}
                   </div>
+                  <SearchPreview control={form.control} title={[`translations.${l}.seoTitle`, `translations.${l}.title`]} description={[`translations.${l}.seoDescription`, `translations.${l}.excerpt`]} suffix={titleSuffix(SITE_NAME)} path="/realisations/…" />
                 </div>
               )}
             </LocaleTabs>

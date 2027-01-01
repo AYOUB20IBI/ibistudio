@@ -9,7 +9,7 @@ import { DraftArrow, RedBands } from "@/components/brand/graphics";
 import { ButtonLink } from "@/components/ui/button";
 import { getCurrentYear, getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
-import { whatsappLink } from "@/lib/utils";
+import { safeExternalUrl, whatsappLink } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 import { SocialIcons, socialLinks } from "./social-icons";
 import { NoBreak } from "@/components/ui/no-break";
@@ -26,6 +26,8 @@ export async function Footer({ locale }: { locale: Locale }) {
     getCurrentYear(),
   ]);
   const wa = whatsappLink(settings.whatsapp);
+  const maps = safeExternalUrl(settings.business.googleProfileUrl);
+  const review = safeExternalUrl(settings.business.googleReviewUrl);
   const tel = settings.phone.replace(/\s+/g, "");
   const direct = [settings.email, settings.phone].filter(Boolean).join("  •  ");
 
@@ -71,6 +73,8 @@ export async function Footer({ locale }: { locale: Locale }) {
               {wa && <li><a className={link} href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
               <li><Link className={link} href="/contact">{t("form")}</Link></li>
               <li className="py-1.5 text-paper/75">{settings.address[locale] || t("location")}</li>
+              {maps && <li><a className={link} href={maps} target="_blank" rel="noopener noreferrer">{t("googleProfile")}</a></li>}
+              {review && <li><a className={link} href={review} target="_blank" rel="noopener noreferrer">{t("googleReview")}</a></li>}
               {socialLinks(settings).length > 0 && (
                 <li className="pt-3">
                   <h3 className="sr-only">{t("follow")}</h3>

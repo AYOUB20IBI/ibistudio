@@ -15,9 +15,8 @@ export async function ProjectFeature({
   project,
   index,
   className,
-  sizes = "(min-width:1280px) 30vw, (min-width:768px) 45vw, 90vw",
+  sizes = "(min-width:768px) 42vw, 90vw",
   headingLevel = 3,
-  tall = false,
   priority = false,
 }: {
   locale: Locale;
@@ -26,18 +25,16 @@ export async function ProjectFeature({
   className?: string;
   sizes?: string;
   headingLevel?: 2 | 3;
-  /** Fixed-height visual, for rows that mix card widths. */
-  tall?: boolean;
   priority?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: "common" });
   const H = `h${headingLevel}` as const;
   const Icon = CATEGORY_ICONS[project.category?.key ?? ""] ?? Globe;
-  // Checkerboard of light and black grounds: rows of two on the home page, of three in the listing.
-  const dark = tall ? index % 4 === 1 || index % 4 === 2 : index % 2 === 1;
+  // Checkerboard of light and black grounds on rows of two.
+  const dark = index % 4 === 1 || index % 4 === 2;
   return (
     <article className={cn("group relative flex flex-col overflow-hidden rounded-[1.25rem] border border-line bg-paper transition-[border-color,box-shadow] duration-500 hover:border-ink hover:shadow-[0_24px_50px_-24px_rgb(8_8_8/0.35)]", className)}>
-      <div className={cn("relative overflow-hidden", dark ? "bg-ink" : "bg-mist", tall ? "h-[clamp(15rem,27vw,27rem)]" : "aspect-[16/11]")}>
+      <div className={cn("relative overflow-hidden", dark ? "bg-ink" : "bg-mist", "aspect-[16/11]")}>
         {project.cover && project.presentation === "web" ? (
           <>
             <div className={cn("tech-grid absolute inset-0", dark && "[--grid-line:rgb(255_255_255/0.08)]")} aria-hidden />

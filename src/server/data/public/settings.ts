@@ -24,13 +24,14 @@ export async function getSiteSettings(): Promise<SiteSettings> {
  * and visual identities. Untouched defaults are shown as the current IT copy;
  * anything edited in the back office always wins.
  */
-function withCurrentPositioning(site: SiteSettings): SiteSettings {
+export function withCurrentPositioning(site: SiteSettings): SiteSettings {
   const copy: Record<Locale, typeof frMessages.site> = { fr: frMessages.site, en: enMessages.site };
   const next = structuredClone(site);
   for (const l of locales) {
     if (site.seo.title[l] === DEFAULT_SETTINGS.seo.title[l]) next.seo.title[l] = copy[l].title;
     if (site.seo.description[l] === DEFAULT_SETTINGS.seo.description[l]) next.seo.description[l] = copy[l].description;
     if (site.description[l] === DEFAULT_SETTINGS.description[l]) next.description[l] = copy[l].about;
+    if (!site.seo.ai.summary[l]) next.seo.ai.summary[l] = copy[l].aiSummary;
     if (site.slogan[l] === DEFAULT_SETTINGS.slogan[l]) next.slogan[l] = copy[l].slogan;
   }
   return next;

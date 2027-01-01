@@ -14,7 +14,8 @@ import { SplitHeading } from "@/components/animation/reveal";
 import { ContactSection } from "@/components/sections/contact";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { getPostBySlug, getPublishedPostSlugs } from "@/server/data/public/content";
-import { buildMetadata, localizedUrl, truncate } from "@/lib/seo";
+import { organizationRef } from "@/lib/schema";
+import { buildMetadata, imageUrl, localizedUrl, truncate } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -86,7 +87,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       </div>
       <ContactSection locale={locale} settings={settings} />
-      <JsonLd
+      {settings.seo.schemas.articles && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
@@ -94,13 +95,13 @@ export default async function PostPage({ params }: Props) {
           description: post.excerpt || truncate(post.content),
           url: localizedUrl(locale, href(post.slug)),
           inLanguage: locale,
-          ...(post.cover ? { image: post.cover } : {}),
+          ...(post.cover ? { image: imageUrl(post.cover) } : {}),
           ...(post.publishedAt ? { datePublished: post.publishedAt.toISOString() } : {}),
           dateModified: post.updatedAt.toISOString(),
-          author: { "@type": "Organization", name: settings.studioName },
-          publisher: { "@type": "Organization", name: settings.studioName },
+          author: organizationRef(settings),
+          publisher: organizationRef(settings),
         }}
-      />
+      />}
     </article>
   );
 }

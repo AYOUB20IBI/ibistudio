@@ -5,14 +5,14 @@ import { Breadcrumbs, PageIntro, PAGE_TOP } from "@/components/ui/page-parts";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageTexts } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "meta.quote" }), getSiteSettings()]);
-  return buildMetadata({ locale, href: "/devis", title: t("title"), description: t("description"), settings });
+  return buildMetadata({ locale, href: "/devis", ...pageTexts(settings, "quote", locale, { title: t("title"), description: t("description") }), settings });
 }
 
 export default async function QuotePage({ params }: Props) {

@@ -13,6 +13,7 @@
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/seed.ts",
     "db:seed:it-services": "tsx scripts/add-it-services.ts",
+    "db:seed:seo": "tsx scripts/seo-content.ts",
     "db:seed:samples": "tsx scripts/seed-samples.ts",
     "db:seed:portfolio": "tsx scripts/seed-portfolio.ts",
     "admin:create": "tsx scripts/create-admin.ts"

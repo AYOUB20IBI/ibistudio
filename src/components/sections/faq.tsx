@@ -15,7 +15,7 @@ export function faqJsonLd(items: { question: string; answer: string }[]) {
   };
 }
 
-export async function FaqSection({ locale, items }: { locale: Locale; items: FaqItem[] }) {
+export async function FaqSection({ locale, items, schema }: { locale: Locale; items: FaqItem[]; schema: boolean }) {
   if (!items.length) return null;
   const t = await getTranslations({ locale, namespace: "faq" });
   return (
@@ -36,7 +36,7 @@ export async function FaqSection({ locale, items }: { locale: Locale; items: Faq
         </div>
         <Accordion items={items} />
       </div>
-      <JsonLd data={faqJsonLd(items)} />
+      {schema && <JsonLd data={faqJsonLd(items)} />}
     </section>
   );
 }

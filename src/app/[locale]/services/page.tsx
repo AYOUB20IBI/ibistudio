@@ -10,14 +10,16 @@ import { getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
 import { listPublishedProjects } from "@/server/data/public/projects";
 import { PAGE_SIZE } from "@/config/site";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/json-ld";
+import { collectionNode, graph } from "@/lib/schema";
+import { buildMetadata, pageTexts } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "meta.services" }), getSiteSettings()]);
-  return buildMetadata({ locale, href: "/services", title: t("title"), description: t("description"), settings });
+  return buildMetadata({ locale, href: "/services", ...pageTexts(settings, "services", locale, { title: t("title"), description: t("description") }), settings });
 }
 
 export default async function ServicesPage({ params }: Props) {
@@ -41,6 +43,17 @@ export default async function ServicesPage({ params }: Props) {
       </div>
       <ProcessSection locale={locale} />
       <ContactSection locale={locale} settings={settings} />
+      {settings.seo.schemas.services && (
+        <JsonLd
+          data={graph(
+            collectionNode(
+              locale,
+              { title: t("title"), description: t("intro"), href: "/services" },
+              services.map((s) => ({ title: s.title, href: { pathname: "/services/[slug]", params: { slug: s.slug } } })),
+            ),
+          )}
+        />
+      )}
     </>
   );
 }

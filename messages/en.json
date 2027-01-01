@@ -26,11 +26,11 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "description": "How IBISTUDIO collects, uses and protects your personal data."
+      "description": "How IBISTUDIO collects, uses and protects your personal data, and how to access, correct or delete the information you share."
     },
     "legal": {
       "title": "Legal notice",
-      "description": "Legal notice for the IBISTUDIO website."
+      "description": "Legal notice for the IBISTUDIO website: publisher, contact details, intellectual property and terms of use."
     }
   },
   "nav": {
@@ -194,7 +194,9 @@
     "privacy": "Privacy policy",
     "rights": "All rights reserved.",
     "backToTop": "Back to top",
-    "ctaTitle": "Let’s talk about your project"
+    "ctaTitle": "Let’s talk about your project",
+    "googleProfile": "Find us on Google",
+    "googleReview": "Leave a Google review"
   },
   "servicesPage": {
     "label": "Services",
@@ -425,7 +427,8 @@
     "title": "Digital agency in Casablanca: websites and software | IBISTUDIO",
     "description": "Websites, e-commerce stores, mobile apps and custom software, built in Casablanca. Tell IBISTUDIO about your project.",
     "about": "Digital agency in Casablanca. We build websites, e-commerce stores, mobile apps and custom software.",
-    "slogan": "Development. Technology. Innovation."
+    "slogan": "Development. Technology. Innovation.",
+    "aiSummary": "IBISTUDIO is a digital agency and development studio based in Casablanca, Morocco. The studio designs and builds websites, online stores (Shopify, WooCommerce or custom), mobile apps, custom management software (CRM, ERP, stock), APIs and automations. It also provides UI/UX design, technical SEO, performance, website maintenance and security. It works in French and English with companies in Morocco and abroad. Quotes can be requested online."
   },
   "intro": {
     "status": "Initialization",
@@ -595,7 +598,16 @@
     "scope": "Scope",
     "deploy": "Deployment",
     "tests": "Tests",
-    "live": "Live"
+    "live": "Live",
+    "alt": {
+      "logiciels-de-gestion": "Sample management software: sales, orders and stock dashboard",
+      "applications-mobiles": "Sample mobile apps: delivery tracking and online booking",
+      "developpement-sur-mesure": "Sample custom development: API code and dashboard",
+      "api-automatisation": "Diagram of an API connecting store, payment, CRM, stock and email",
+      "ui-ux-design": "Sample UI/UX design: page prototype and components",
+      "seo-performance": "Sample technical SEO audit: Core Web Vitals and checks",
+      "maintenance-securite": "Sample maintenance report: monitoring, backup and HTTPS certificate"
+    }
   },
   "serviceDetails": {
     "sites-web": {

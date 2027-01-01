@@ -26,6 +26,7 @@ import {
   getRetiredProjectSlugs,
   type ProjectCard,
 } from "@/server/data/public/projects";
+import { organizationRef } from "@/lib/schema";
 import { buildMetadata, localizedUrl, truncate } from "@/lib/seo";
 import { formatDate, safeExternalUrl } from "@/lib/utils";
 
@@ -214,7 +215,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       {neighbours.related.length > 0 && (
         <section aria-labelledby="related-title" className="container-site py-16 md:py-24">
           <h2 id="related-title" className="mb-10 text-h2 font-bold">{t("related")}</h2>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+          <div className="grid gap-4 md:grid-cols-2 xl:gap-6">
             {neighbours.related.map((p, i) => (
               <ProjectFeature key={p.id} locale={locale} project={p} index={i} />
             ))}
@@ -224,7 +225,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       <ContactSection locale={locale} settings={settings} />
 
-      <JsonLd
+      {settings.seo.schemas.projects && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
@@ -237,9 +238,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           dateModified: project.updatedAt.toISOString(),
           inLanguage: locale,
           keywords: project.technologies.join(", "),
-          creator: { "@type": "Organization", name: settings.studioName, url: localizedUrl(locale, "/") },
+          creator: organizationRef(settings),
         }}
-      />
+      />}
     </article>
   );
 }

@@ -10,7 +10,9 @@ import { AnimatedGrid } from "@/components/public/project-grid";
 import { ContactSection } from "@/components/sections/contact";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { getProjectFilters, listPublishedProjects } from "@/server/data/public/projects";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/json-ld";
+import { collectionNode, graph } from "@/lib/schema";
+import { buildMetadata, pageTexts } from "@/lib/seo";
 import { PAGE_SIZE } from "@/config/site";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -19,15 +21,16 @@ type Props = { params: Promise<{ locale: string }>; searchParams: SearchParams }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "meta.projects" }), getSiteSettings()]);
-  return buildMetadata({ locale, href: "/projets", title: t("title"), description: t("description"), settings });
+  return buildMetadata({ locale, href: "/projets", ...pageTexts(settings, "projects", locale, { title: t("title"), description: t("description") }), settings });
 }
 
 export default async function ProjectsPage({ params, searchParams }: Props) {
   const locale = await resolveLocale(params);
-  const [t, nav, settings] = await Promise.all([
+  const [t, nav, settings, { items: projects }] = await Promise.all([
     getTranslations({ locale, namespace: "projectsPage" }),
     getTranslations({ locale, namespace: "nav" }),
     getSiteSettings(),
+    listPublishedProjects(locale, { page: 1, pageSize: PAGE_SIZE.projects }),
   ]);
   return (
     <>
@@ -40,6 +43,17 @@ export default async function ProjectsPage({ params, searchParams }: Props) {
         </Suspense>
       </div>
       <ContactSection locale={locale} settings={settings} />
+      {settings.seo.schemas.projects && (
+        <JsonLd
+          data={graph(
+            collectionNode(
+              locale,
+              { title: t("title"), description: t("intro"), href: "/projets" },
+              projects.map((p) => ({ title: p.title, href: { pathname: "/projets/[slug]", params: { slug: p.slug } } })),
+            ),
+          )}
+        />
+      )}
     </>
   );
 }
@@ -64,7 +78,7 @@ async function ProjectsListing({ locale, searchParams }: { locale: Locale; searc
       </div>
 
       {items.length ? (
-        <AnimatedGrid filterKey={`${category ?? "all"}-${page}`} className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+        <AnimatedGrid filterKey={`${category ?? "all"}-${page}`} className="grid gap-4 md:grid-cols-2 xl:gap-6">
           {items.map((p, i) => (
             <ProjectFeature key={p.id} locale={locale} project={p} index={(page - 1) * PAGE_SIZE.projects + i} headingLevel={2} priority={i < 2} />
           ))}
@@ -85,7 +99,7 @@ async function ProjectsListing({ locale, searchParams }: { locale: Locale; searc
 
 function GridSkeleton() {
   return (
-    <div className="grid gap-4 py-14 md:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+    <div className="grid gap-4 py-14 md:grid-cols-2" aria-busy="true">
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i}>
           <div className="aspect-[4/3] animate-pulse rounded-xl bg-mist" />

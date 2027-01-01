@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { getPathname } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { siteUrl, SITE_NAME } from "@/config/site";
-import type { SiteSettings } from "@/lib/validation/settings";
+import type { SeoPageKey, SiteSettings } from "@/lib/validation/settings";
 
 export type Href = Parameters<typeof getPathname>[0]["href"];
 
 export function absoluteUrl(path: string) {
   return `${siteUrl()}${path === "/" ? "" : path}` || siteUrl();
 }
+
+/** Full address of an image stored as a URL or as a path of this site. */
+export const imageUrl = (src: string) => (src.startsWith("/") ? absoluteUrl(src) : src);
 
 export function localizedUrl(locale: Locale, href: Href) {
   return absoluteUrl(getPathname({ locale, href }));
@@ -39,7 +42,7 @@ export function buildMetadata(opts: {
   }
   if (hrefs.fr) languages["x-default"] = localizedUrl("fr", hrefs.fr);
   const canonical = localizedUrl(locale, opts.href);
-  const image = opts.image || settings.seo.ogImage || absoluteUrl("/brand/og.png");
+  const image = (opts.image && imageUrl(opts.image)) || settings.seo.ogImage || absoluteUrl("/brand/og.png");
   const title = opts.absoluteTitle ? { absolute: opts.title } : opts.title;
 
   return {
@@ -64,6 +67,12 @@ export function buildMetadata(opts: {
     },
     robots: opts.noindex ? { index: false, follow: false } : undefined,
   };
+}
+
+/** Search title and description of a fixed page: the back-office text when there is one, else the built-in one. */
+export function pageTexts(settings: SiteSettings, page: SeoPageKey, locale: Locale, builtIn: { title: string; description: string }) {
+  const own = settings.seo.pages[page];
+  return { title: own.title[locale] || builtIn.title, description: own.description[locale] || builtIn.description };
 }
 
 export function truncate(text: string, max = 160) {

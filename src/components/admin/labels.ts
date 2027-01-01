@@ -40,6 +40,8 @@ const ACTIONS: Record<string, string> = {
   "media.delete": "Média supprimé",
   "settings.update": "Paramètres modifiés",
   "settings.seo": "SEO modifié",
+  "settings.business": "Fiche Google modifiée",
+  "media.alts": "Textes alternatifs modifiés",
 };
 
 export function activityLabel(action: string) {

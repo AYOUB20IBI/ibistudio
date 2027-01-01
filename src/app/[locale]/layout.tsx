@@ -37,6 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     applicationName: settings.studioName,
     icons: settings.favicon ? { icon: settings.favicon } : undefined,
     formatDetection: { telephone: false },
+    verification: {
+      ...(settings.seo.verification.google ? { google: settings.seo.verification.google } : {}),
+      ...(settings.seo.verification.bing ? { other: { "msvalidate.01": settings.seo.verification.bing } } : {}),
+    },
   };
 }
 

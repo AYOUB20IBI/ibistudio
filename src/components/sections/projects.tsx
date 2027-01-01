@@ -7,7 +7,7 @@ import { ProjectFilters } from "@/components/public/project-filters";
 import { ButtonLink } from "@/components/ui/button";
 import type { ProjectCard } from "@/server/data/public/projects";
 
-/** Four delivered projects on an asymmetric 62/38 grid. */
+/** Four delivered projects, two per row, one per row on phones. */
 export async function SelectedProjects({ locale, projects, filters }: { locale: Locale; projects: ProjectCard[]; filters: { key: string; name: string }[] }) {
   if (!projects.length) return null;
   const [t, tp] = await Promise.all([getTranslations({ locale, namespace: "projectsSection" }), getTranslations({ locale, namespace: "projectsPage" })]);
@@ -28,15 +28,12 @@ export async function SelectedProjects({ locale, projects, filters }: { locale: 
         <div className="relative">
           <Cross className="left-0 top-0 -ml-2 -mt-2 text-ink/40 max-md:hidden" />
           <Cross className="left-full top-full ml-2 mt-2 text-ink/40 max-md:hidden" />
-          <Reveal className="grid gap-4 md:grid-cols-5" stagger={0.09}>
-            {projects.slice(0, 4).map((p, i) => {
-              const wide = i % 4 === 0 || i % 4 === 3;
-              return (
-                <div key={p.id} data-reveal className={wide ? "md:col-span-3" : "md:col-span-2"}>
-                  <ProjectFeature locale={locale} project={p} index={i} tall className="h-full" sizes={wide ? "(min-width:768px) 48vw, 90vw" : "(min-width:768px) 32vw, 90vw"} />
-                </div>
-              );
-            })}
+          <Reveal className="grid gap-4 md:grid-cols-2 xl:gap-6" stagger={0.09}>
+            {projects.slice(0, 4).map((p, i) => (
+              <div key={p.id} data-reveal>
+                <ProjectFeature locale={locale} project={p} index={i} className="h-full" />
+              </div>
+            ))}
           </Reveal>
         </div>
         <div className="mt-10 flex justify-center">

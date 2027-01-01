@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
+import { SITE_NAME } from "@/config/site";
+import { titleSuffix } from "@/lib/seo-rules";
 import { postSchema } from "@/lib/validation/admin";
 import { savePost } from "@/server/actions/admin/content";
+import { SearchPreview } from "../seo/search-preview";
 import { LocaleTabs, Panel } from "../ui";
 import { FormActions, formKit, localeErrors, SlugFromTitle, STATUS_OPTIONS, useSave } from "../form-kit";
 
@@ -39,6 +42,7 @@ export function PostForm({ id, defaults }: { id: string | null; defaults: In }) 
                   {k.text(`translations.${l}.seoTitle`, "Titre SEO")}
                   {k.text(`translations.${l}.seoDescription`, "Description SEO")}
                 </div>
+                <SearchPreview control={form.control} title={[`translations.${l}.seoTitle`, `translations.${l}.title`]} description={[`translations.${l}.seoDescription`, `translations.${l}.excerpt`]} suffix={titleSuffix(SITE_NAME)} path="/blog/…" />
               </div>
             )}
           </LocaleTabs>

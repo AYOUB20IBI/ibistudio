@@ -7,7 +7,7 @@ import { getPublishedPostSlugs, listPosts } from "@/server/data/public/content";
 
 type StaticPath = Exclude<AppPathname, `${string}[slug]`>;
 type Dynamic = "/projets/[slug]" | "/services/[slug]" | "/blog/[slug]";
-type SlugRow = { id: string; locale: Locale; slug: string; updatedAt: Date };
+type SlugRow = { id: string; locale: Locale; slug: string; cover?: string | null; updatedAt: Date };
 
 const STATIC: { path: StaticPath; priority: number }[] = [
   { path: "/", priority: 1 },
@@ -35,6 +35,8 @@ function dynamicEntries(pathname: Dynamic, rows: SlugRow[], priority: number) {
       lastModified: group[0].updatedAt,
       changeFrequency: "monthly",
       priority,
+      // Sitemap XML is not escaped by Next, so an address with "&" is left out.
+      ...(group[0].cover && !/[&<>]/.test(group[0].cover) ? { images: [group[0].cover] } : {}),
     }),
   );
 }

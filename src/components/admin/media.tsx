@@ -183,28 +183,29 @@ export function MediaUploader({ onUploaded, multiple = true }: { onUploaded?: (i
 export function ExternalMediaForm({ onAdded }: { onAdded?: (item: MediaItem) => void }) {
   const [url, setUrl] = useState("");
   const [pending, start] = useTransition();
+  const add = () =>
+    start(async () => {
+      const res = await addExternalMedia({ url, altFr: "", altEn: "" });
+      if (res.ok && res.data) {
+        toast.success(res.message);
+        setUrl("");
+        onAdded?.(res.data);
+      } else if (!res.ok) toast.error(res.error);
+    });
+  // Not a <form>: the picker opens inside the content forms, and forms cannot be nested.
   return (
-    <form
-      className="flex flex-wrap items-end gap-2"
-      onSubmit={(e) => {
-        e.preventDefault();
-        start(async () => {
-          const res = await addExternalMedia({ url, altFr: "", altEn: "" });
-          if (res.ok && res.data) {
-            toast.success(res.message);
-            setUrl("");
-            onAdded?.(res.data);
-          } else if (!res.ok) toast.error(res.error);
-        });
-      }}
-    >
+    <div className="flex flex-wrap items-end gap-2">
       <AField label="Image externe (URL https)" htmlFor="ext-url" className="min-w-64 flex-1">
-        <AInput id="ext-url" type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" required />
+        <AInput id="ext-url" type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" onKeyDown={(e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          if (url && !pending) add();
+        }} />
       </AField>
-      <AButton type="submit" tone="outline" loading={pending}>
+      <AButton tone="outline" loading={pending} disabled={!url} onClick={add}>
         <Link2 className="size-4" aria-hidden /> Ajouter
       </AButton>
-    </form>
+    </div>
   );
 }
 

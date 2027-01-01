@@ -21,7 +21,8 @@ import { getSiteSettings } from "@/server/data/public/settings";
 import { getPublishedServiceSlugs, getRetiredServiceSlugs, getServiceBySlug, listServices } from "@/server/data/public/services";
 import { getProjectsForService, listPublishedProjects } from "@/server/data/public/projects";
 import { PAGE_SIZE } from "@/config/site";
-import { absoluteUrl, buildMetadata, localizedUrl, truncate } from "@/lib/seo";
+import { areasServed, organizationRef } from "@/lib/schema";
+import { buildMetadata, localizedUrl, truncate } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -160,7 +161,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <section aria-labelledby="related-title" className="section-pad border-t border-line">
           <div className="container-site">
             <SplitHeading id="related-title" className="mb-10 text-h2 font-bold">{t("related")}</SplitHeading>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+            <div className="grid gap-4 md:grid-cols-2 xl:gap-6">
               {related.map((p, i) => <ProjectFeature key={p.id} locale={locale} project={p} index={i} />)}
             </div>
           </div>
@@ -173,7 +174,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <SplitHeading id="service-faq-title" className="max-w-[12ch] text-h2 font-bold">{t("questions")}</SplitHeading>
             <Accordion items={extra.faq.map((f) => ({ id: f.question, ...f }))} />
           </div>
-          <JsonLd data={faqJsonLd(extra.faq)} />
+          {settings.seo.schemas.faq && <JsonLd data={faqJsonLd(extra.faq)} />}
         </section>
       )}
 
@@ -197,17 +198,17 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <ContactSection locale={locale} settings={settings} />
 
-      <JsonLd
+      {settings.seo.schemas.services && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "Service",
           name: service.title,
           description: service.shortDescription,
           url,
-          provider: { "@type": "ProfessionalService", "@id": `${absoluteUrl("/")}#organization`, name: settings.studioName, url: absoluteUrl("/") },
-          areaServed: { "@type": "Country", name: locale === "fr" ? "Maroc" : "Morocco" },
+          provider: organizationRef(settings),
+          areaServed: areasServed(settings, locale),
         }}
-      />
+      />}
     </article>
   );
 }

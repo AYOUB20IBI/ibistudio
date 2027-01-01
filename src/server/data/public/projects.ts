@@ -229,7 +229,7 @@ export async function getProjectNeighbours(
       ? loadCards({
           where: and(isPublic(), eq(projects.categoryId, categoryId), ne(projects.id, projectId)),
           orderBy: order,
-          limit: 3,
+          limit: 4,
         })
       : Promise.resolve([]),
   ]);
@@ -249,13 +249,13 @@ export async function getProjectNeighbours(
   };
 }
 
-export async function getPublishedProjectSlugs(): Promise<{ id: string; locale: Locale; slug: string; updatedAt: Date }[]> {
+export async function getPublishedProjectSlugs(): Promise<{ id: string; locale: Locale; slug: string; cover: string | null; updatedAt: Date }[]> {
   "use cache";
   cacheTag(TAGS.projects);
   cacheLife("hours");
   if (!hasDatabase()) return [];
   return getDb()
-    .select({ id: projects.id, locale: projectTranslations.locale, slug: projectTranslations.slug, updatedAt: projects.updatedAt })
+    .select({ id: projects.id, cover: projects.coverImage, locale: projectTranslations.locale, slug: projectTranslations.slug, updatedAt: projects.updatedAt })
     .from(projectTranslations)
     .innerJoin(projects, eq(projects.id, projectTranslations.projectId))
     .where(isPublic());
@@ -275,7 +275,7 @@ export async function getRetiredProjectSlugs(): Promise<{ locale: Locale; slug: 
     .where(and(eq(projects.status, "published"), inArray(categories.key, [...HIDDEN_CATEGORY_KEYS])));
 }
 
-export async function getProjectsForService(locale: Locale, serviceId: string, limit = 3): Promise<ProjectCard[]> {
+export async function getProjectsForService(locale: Locale, serviceId: string, limit = 4): Promise<ProjectCard[]> {
   "use cache";
   cacheTag(TAGS.projects, TAGS.services);
   cacheLife("hours");

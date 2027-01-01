@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useForm, type Path } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { HOME_SECTIONS, siteSettingsSchema, type SiteSettings } from "@/lib/validation/settings";
+import { HOME_SECTIONS, siteSettingsSchema, type SettingsSection, type SiteSettings } from "@/lib/validation/settings";
 import { saveSettings } from "@/server/actions/admin/settings";
 import { Panel } from "../ui";
 import { FormActions, formKit } from "../form-kit";
@@ -22,7 +22,7 @@ const SECTION_LABELS: Record<(typeof HOME_SECTIONS)[number], string> = {
   contact: "10 · Appel à l’action contact",
 };
 
-function useSettingsForm(defaults: SiteSettings, section: "general" | "seo") {
+export function useSettingsForm(defaults: SiteSettings, section: SettingsSection) {
   const form = useForm<SiteSettings>({ resolver: zodResolver(siteSettingsSchema), defaultValues: defaults });
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -99,26 +99,6 @@ export function SettingsForm({ defaults }: { defaults: SiteSettings }) {
       </Panel>
       <Panel title="Statistiques de visite">
         {k.text("analytics.plausibleDomain", "Domaine Plausible", { placeholder: "ibistudio.ma", hint: "Laisser vide pour désactiver. Plausible ne dépose pas de cookie." })}
-      </Panel>
-      <FormActions pending={pending} />
-    </form>
-  );
-}
-
-export function SeoForm({ defaults }: { defaults: SiteSettings }) {
-  const { onSubmit, pending, k } = useSettingsForm(defaults, "seo");
-  return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6">
-      <Panel title="Référencement par défaut" description="Utilisé lorsqu’une page n’a pas de titre ou de description SEO spécifique.">
-        <div className="grid gap-5 md:grid-cols-2">
-          {k.text("seo.title.fr", "Titre (FR)", { hint: "60 caractères environ." })}
-          {k.text("seo.title.en", "Titre (EN)")}
-          {k.text("seo.description.fr", "Description (FR)", { textarea: true, rows: 3, hint: "155 caractères environ." })}
-          {k.text("seo.description.en", "Description (EN)", { textarea: true, rows: 3 })}
-        </div>
-      </Panel>
-      <Panel title="Partage sur les réseaux" description="Image Open Graph par défaut (1200×630 px).">
-        {k.image("seo.ogImage", "Image Open Graph")}
       </Panel>
       <FormActions pending={pending} />
     </form>

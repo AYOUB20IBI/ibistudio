@@ -26,11 +26,11 @@
     },
     "privacy": {
       "title": "Politique de confidentialité",
-      "description": "Comment IBISTUDIO collecte, utilise et protège vos données personnelles."
+      "description": "Comment IBISTUDIO collecte, utilise et protège vos données personnelles, et comment exercer vos droits d’accès, de correction et de suppression."
     },
     "legal": {
       "title": "Mentions légales",
-      "description": "Mentions légales du site IBISTUDIO."
+      "description": "Mentions légales du site IBISTUDIO : éditeur, contact, propriété intellectuelle et conditions d’utilisation du site."
     }
   },
   "nav": {
@@ -194,7 +194,9 @@
     "privacy": "Politique de confidentialité",
     "rights": "Tous droits réservés.",
     "backToTop": "Haut de page",
-    "ctaTitle": "Parlons de votre projet"
+    "ctaTitle": "Parlons de votre projet",
+    "googleProfile": "Nous trouver sur Google",
+    "googleReview": "Laisser un avis Google"
   },
   "servicesPage": {
     "label": "Services",
@@ -425,7 +427,8 @@
     "title": "Agence digitale à Casablanca : sites web et logiciels | IBISTUDIO",
     "description": "Création de sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure à Casablanca. Parlez de votre projet à IBISTUDIO.",
     "about": "Agence digitale à Casablanca. Nous développons des sites web, boutiques e-commerce, applications mobiles et logiciels sur mesure.",
-    "slogan": "Développement. Technologie. Innovation."
+    "slogan": "Développement. Technologie. Innovation.",
+    "aiSummary": "IBISTUDIO est une agence digitale et un studio de développement basé à Casablanca, au Maroc. Le studio conçoit et développe des sites web, des boutiques en ligne (Shopify, WooCommerce ou sur mesure), des applications mobiles, des logiciels de gestion sur mesure (CRM, ERP, stock), des API et des automatisations. Il assure aussi l’UI/UX design, le SEO technique, la performance, la maintenance et la sécurité des sites. Il travaille en français et en anglais avec des entreprises au Maroc et à l’international. Un devis se demande en ligne."
   },
   "intro": {
     "status": "Initialisation",
@@ -595,7 +598,16 @@
     "scope": "Périmètre",
     "deploy": "Déploiement",
     "tests": "Tests",
-    "live": "En ligne"
+    "live": "En ligne",
+    "alt": {
+      "logiciels-de-gestion": "Exemple de logiciel de gestion : tableau de bord des ventes, commandes et stock",
+      "applications-mobiles": "Exemples d’applications mobiles : suivi de livraison et réservation en ligne",
+      "developpement-sur-mesure": "Exemple de développement sur mesure : code d’une API et tableau de bord",
+      "api-automatisation": "Schéma d’une API qui relie boutique, paiement, CRM, stock et e-mail",
+      "ui-ux-design": "Exemple de maquette UI/UX : prototype de page et composants",
+      "seo-performance": "Exemple d’audit SEO technique : Core Web Vitals et points de contrôle",
+      "maintenance-securite": "Exemple de suivi de maintenance : surveillance, sauvegarde et certificat HTTPS"
+    }
   },
   "serviceDetails": {
     "sites-web": {

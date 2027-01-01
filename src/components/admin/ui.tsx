@@ -14,7 +14,7 @@ export { abtn };
 
 export function AButton({ tone = "dark", className, loading, children, type = "button", ...props }: ComponentProps<"button"> & { tone?: Tone; loading?: boolean }) {
   return (
-    <button type={type} className={abtn(tone, className)} disabled={loading || props.disabled} aria-busy={loading} {...props}>
+    <button type={type} className={abtn(tone, className)} {...props} disabled={loading || props.disabled} aria-busy={loading}>
       {loading && <Loader2 className="size-4 animate-spin" aria-hidden />}
       {children}
     </button>
@@ -233,6 +233,15 @@ const MESSAGES: Record<string, string> = {
   tooShort: "Trop court.",
   tooLong: "Trop long.",
   invalid: "Valeur invalide.",
+  verification: "Code invalide : collez le code ou la balise meta entière.",
+  time: "Heure invalide.",
+  coordinate: "Coordonnée invalide (ex. 33.5731).",
+  year: "Année invalide (4 chiffres).",
+  country: "Code pays à 2 lettres (ex. MA).",
+  urls: "Chaque ligne doit être un lien complet (https://…).",
+  hours: "Indiquez une heure d’ouverture avant l’heure de fermeture.",
+  jsonld: "JSON invalide : vérifiez les guillemets, les virgules et la présence de « @type ».",
+  placeholder: "Remplacez ou supprimez les champs « À REMPLACER ».",
   mismatch: "Les mots de passe ne correspondent pas.",
 };
 export function msg(m?: string) {

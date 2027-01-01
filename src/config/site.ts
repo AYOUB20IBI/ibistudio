@@ -32,4 +32,4 @@ export const HIDDEN_CATEGORY_KEYS: readonly string[] = ["logo", "identite-visuel
  */
 export const SERVICE_SUCCESSORS: Readonly<Record<string, string>> = { "maintenance-seo": "maintenance-securite" };
 
-export const PAGE_SIZE = { projects: 9, posts: 9, admin: 15 } as const;
+export const PAGE_SIZE = { projects: 12, posts: 9, admin: 15 } as const;

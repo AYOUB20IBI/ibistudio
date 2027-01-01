@@ -7,21 +7,34 @@ import { settings } from "@/db/schema";
 import { requireAdmin } from "@/server/auth/guard";
 import { logActivity } from "@/server/activity";
 import { TAGS } from "@/server/data/public/shared";
-import { normalizeSettings, siteSettingsSchema } from "@/lib/validation/settings";
+import { withCurrentPositioning } from "@/server/data/public/settings";
+import { normalizeSettings, siteSettingsSchema, type SettingsSection, type SiteSettings } from "@/lib/validation/settings";
 import { failure, zodFieldErrors, type ActionResult } from "./result";
 
-/** Saves the full settings document (SEO and general pages share it). */
-export async function saveSettings(values: unknown, section: "general" | "seo"): Promise<ActionResult> {
+/**
+ * The general, SEO and Google pages edit one document. Each only writes its own
+ * part, so a page left open elsewhere cannot overwrite the others.
+ */
+export async function saveSettings(values: unknown, section: SettingsSection): Promise<ActionResult> {
   try {
     const user = await requireAdmin();
     const parsed = siteSettingsSchema.safeParse(values);
     if (!parsed.success) return { ok: false, error: "Vérifiez le formulaire.", fieldErrors: zodFieldErrors(parsed.error) };
     const db = getDb();
+    const [row] = await db.select().from(settings).where(eq(settings.key, "site")).limit(1);
+    const stored = normalizeSettings(row?.value);
+    const { seo, business } = parsed.data;
+    const value: SiteSettings = {
+      general: { ...parsed.data, seo: stored.seo, business: stored.business },
+      seo: { ...stored, seo: { ...stored.seo, title: seo.title, description: seo.description, ogImage: seo.ogImage, pages: seo.pages } },
+      business: { ...stored, business, seo: { ...stored.seo, verification: seo.verification } },
+      visibility: { ...stored, seo: { ...stored.seo, ai: seo.ai, schemas: seo.schemas, customJsonLd: seo.customJsonLd } },
+    }[section];
     await db
       .insert(settings)
-      .values({ key: "site", value: parsed.data, updatedById: user.id })
-      .onConflictDoUpdate({ target: settings.key, set: { value: parsed.data, updatedById: user.id } });
-    await logActivity({ userId: user.id, action: section === "seo" ? "settings.seo" : "settings.update", resourceType: "settings", resourceId: "site" });
+      .values({ key: "site", value, updatedById: user.id })
+      .onConflictDoUpdate({ target: settings.key, set: { value, updatedById: user.id } });
+    await logActivity({ userId: user.id, action: section === "general" ? "settings.update" : section === "business" ? "settings.business" : "settings.seo", resourceType: "settings", resourceId: "site" });
     updateTag(TAGS.settings);
     return { ok: true, message: "Paramètres enregistrés." };
   } catch (e) {
@@ -32,5 +45,5 @@ export async function saveSettings(values: unknown, section: "general" | "seo"):
 export async function loadSettingsForEdit() {
   await requireAdmin();
   const [row] = await getDb().select().from(settings).where(eq(settings.key, "site")).limit(1);
-  return normalizeSettings(row?.value);
+  return withCurrentPositioning(normalizeSettings(row?.value));
 }

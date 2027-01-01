@@ -8,7 +8,9 @@ import { Breadcrumbs, PageIntro, PAGE_TOP } from "@/components/ui/page-parts";
 import { ContactForm } from "@/components/forms/contact-form";
 import { SocialIcons } from "@/components/layout/social-icons";
 import { getSiteSettings } from "@/server/data/public/settings";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/json-ld";
+import { aboutNode, graph } from "@/lib/schema";
+import { buildMetadata, pageTexts } from "@/lib/seo";
 import { whatsappLink } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -16,7 +18,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "meta.contact" }), getSiteSettings()]);
-  return buildMetadata({ locale, href: "/contact", title: t("title"), description: t("description"), settings });
+  return buildMetadata({ locale, href: "/contact", ...pageTexts(settings, "contact", locale, { title: t("title"), description: t("description") }), settings });
 }
 
 export default async function ContactPage({ params }: Props) {
@@ -82,6 +84,7 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </aside>
       </div>
+      {settings.seo.schemas.organization && <JsonLd data={graph(aboutNode("ContactPage", settings, locale, { title: t("title"), description: t("intro"), href: "/contact" }))} />}
     </div>
   );
 }

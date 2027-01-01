@@ -24,16 +24,17 @@ const usesShot = (key: string, shots: ServiceShots) => (key === "sites-web" ? sh
 export async function ServiceVisual({ serviceKey, locale, shots, sizes, large = false, priority = false, still = false }: { serviceKey: string; locale: Locale; shots: ServiceShots; sizes: string; large?: boolean; priority?: boolean; /** Use the pre-rendered image instead of live HTML: for small or repeated uses. */ still?: boolean }) {
   const shot = usesShot(serviceKey, shots);
   if (shot?.cover) {
-    return <BrowserFrame src={shot.cover} alt={large ? shot.coverAlt : ""} url={shot.websiteUrl} sizes={sizes} priority={priority} />;
+    return <BrowserFrame src={shot.cover} alt={shot.coverAlt} url={shot.websiteUrl} sizes={sizes} priority={priority} />;
   }
   if (still) {
+    const t = await getTranslations({ locale, namespace: "mock" });
     const image = serviceKey === "maintenance-seo" ? "maintenance-securite" : serviceKey in SIZES ? (serviceKey as keyof typeof SIZES) : "logiciels-de-gestion";
     const [width, height] = SIZES[image];
     const phones = image === "applications-mobiles";
     return (
       <Image
         src={`/mockups/${image}-${locale}.webp`}
-        alt=""
+        alt={t(`alt.${image}`)}
         width={width}
         height={height}
         sizes={sizes}

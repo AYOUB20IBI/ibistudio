@@ -9,7 +9,7 @@ import { PostCard } from "@/components/public/post-card";
 import { AnimatedGrid } from "@/components/public/project-grid";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { listPosts } from "@/server/data/public/content";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageTexts } from "@/lib/seo";
 import { PAGE_SIZE } from "@/config/site";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -18,7 +18,7 @@ type Props = { params: Promise<{ locale: string }>; searchParams: SearchParams }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "meta.blog" }), getSiteSettings()]);
-  return buildMetadata({ locale, href: "/blog", title: t("title"), description: t("description"), settings });
+  return buildMetadata({ locale, href: "/blog", ...pageTexts(settings, "blog", locale, { title: t("title"), description: t("description") }), settings });
 }
 
 export default async function BlogPage({ params, searchParams }: Props) {

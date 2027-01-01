@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localizedUrl, type Href } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { getSiteSettings } from "@/server/data/public/settings";
 import { SplitHeading } from "@/components/animation/reveal";
 import { Label } from "@/components/brand/graphics";
 import { JsonLd } from "./json-ld";
@@ -13,7 +14,7 @@ import { JsonLd } from "./json-ld";
 export type Crumb = { label: string; href?: Href };
 
 export async function Breadcrumbs({ locale, items, dark = false }: { locale: Locale; items: Crumb[]; dark?: boolean }) {
-  const t = await getTranslations({ locale, namespace: "common" });
+  const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "common" }), getSiteSettings()]);
   const all: Crumb[] = [{ label: t("home"), href: "/" }, ...items];
   return (
     <>
@@ -35,7 +36,7 @@ export async function Breadcrumbs({ locale, items, dark = false }: { locale: Loc
           ))}
         </ol>
       </nav>
-      <JsonLd
+      {settings.seo.schemas.breadcrumbs && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -46,7 +47,7 @@ export async function Breadcrumbs({ locale, items, dark = false }: { locale: Loc
             ...(c.href ? { item: localizedUrl(locale, c.href) } : {}),
           })),
         }}
-      />
+      />}
     </>
   );
 }

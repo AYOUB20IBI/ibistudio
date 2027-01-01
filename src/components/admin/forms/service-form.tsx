@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
+import { SITE_NAME } from "@/config/site";
+import { titleSuffix } from "@/lib/seo-rules";
 import { serviceSchema } from "@/lib/validation/admin";
 import { saveService } from "@/server/actions/admin/catalog";
 import { SERVICE_ICON_NAMES, ServiceIcon } from "@/components/public/service-icon";
+import { SearchPreview } from "../seo/search-preview";
 import { LocaleTabs, Panel } from "../ui";
 import { FormActions, formKit, localeErrors, SlugFromTitle, STATUS_OPTIONS, useSave } from "../form-kit";
 
@@ -36,6 +39,7 @@ export function ServiceForm({ id, defaults }: { id: string | null; defaults: In 
                   {k.text(`translations.${l}.seoTitle`, "Titre SEO")}
                   {k.text(`translations.${l}.seoDescription`, "Description SEO")}
                 </div>
+                <SearchPreview control={form.control} title={[`translations.${l}.seoTitle`, `translations.${l}.title`]} description={[`translations.${l}.seoDescription`, `translations.${l}.shortDescription`]} suffix={titleSuffix(SITE_NAME)} path="/services/…" />
               </div>
             )}
           </LocaleTabs>

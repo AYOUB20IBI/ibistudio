@@ -17,8 +17,8 @@ import { getSiteSettings } from "@/server/data/public/settings";
 import { getProjectFilters, listPublishedProjects } from "@/server/data/public/projects";
 import { listServices } from "@/server/data/public/services";
 import { listFaqs, listPosts, listTestimonials } from "@/server/data/public/content";
-import { absoluteUrl, buildMetadata, localizedUrl } from "@/lib/seo";
-import { socialLinks } from "@/components/layout/social-icons";
+import { customNodes, graph, organizationNode, websiteNode } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 import { PAGE_SIZE } from "@/config/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -52,6 +52,21 @@ export default async function HomePage({ params }: Props) {
   const shots = pickShots(projects);
   const featured = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
 
+  const { schemas } = settings.seo;
+  const nodes = [
+    ...(schemas.organization
+      ? [
+          organizationNode(
+            settings,
+            locale,
+            services.map((x) => ({ title: x.title, description: x.shortDescription, href: { pathname: "/services/[slug]", params: { slug: x.slug } } })),
+          ),
+        ]
+      : []),
+    ...(schemas.website ? [websiteNode(settings)] : []),
+  ];
+  const custom = customNodes(settings);
+
   return (
     <>
       <Intro locale={locale} />
@@ -78,52 +93,11 @@ export default async function HomePage({ params }: Props) {
       {show.process && <ProcessSection locale={locale} />}
       {show.testimonials && <TestimonialsSection locale={locale} items={testimonials} />}
       <BlogSection locale={locale} posts={posts.items} />
-      {show.faq && <FaqSection locale={locale} items={faqs} />}
+      {show.faq && <FaqSection locale={locale} items={faqs} schema={schemas.faq} />}
       {show.contact && <ContactSection locale={locale} settings={settings} services={services} />}
 
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "ProfessionalService",
-              "@id": `${absoluteUrl("/")}#organization`,
-              name: settings.studioName,
-              description: settings.description[locale],
-              slogan: settings.slogan[locale],
-              url: absoluteUrl("/"),
-              logo: absoluteUrl("/brand/ib-mark.svg"),
-              ...(settings.email ? { email: settings.email } : {}),
-              ...(settings.phone ? { telephone: settings.phone } : {}),
-              address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
-              areaServed: [{ "@type": "City", name: "Casablanca" }, { "@type": "Country", name: locale === "fr" ? "Maroc" : "Morocco" }],
-              knowsLanguage: ["fr", "en"],
-              ...(socialLinks(settings).length ? { sameAs: socialLinks(settings).map((s) => s.href) } : {}),
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Services",
-                itemListElement: services.map((s) => ({
-                  "@type": "Offer",
-                  itemOffered: {
-                    "@type": "Service",
-                    name: s.title,
-                    description: s.shortDescription,
-                    url: localizedUrl(locale, { pathname: "/services/[slug]", params: { slug: s.slug } }),
-                  },
-                })),
-              },
-            },
-            {
-              "@type": "WebSite",
-              "@id": `${absoluteUrl("/")}#website`,
-              url: absoluteUrl("/"),
-              name: settings.studioName,
-              inLanguage: ["fr", "en"],
-              publisher: { "@id": `${absoluteUrl("/")}#organization` },
-            },
-          ],
-        }}
-      />
+      {nodes.length > 0 && <JsonLd data={graph(...nodes)} />}
+      {custom && <JsonLd data={custom} />}
     </>
   );
 }

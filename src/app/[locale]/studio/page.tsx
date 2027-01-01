@@ -10,7 +10,9 @@ import { TechSection } from "@/components/sections/tech";
 import { SplitHeading } from "@/components/animation/reveal";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { listPublishedProjects } from "@/server/data/public/projects";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/json-ld";
+import { aboutNode, graph } from "@/lib/schema";
+import { buildMetadata, pageTexts } from "@/lib/seo";
 import { PAGE_SIZE } from "@/config/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -18,7 +20,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "meta.studio" }), getSiteSettings()]);
-  return buildMetadata({ locale, href: "/studio", title: t("title"), description: t("description"), settings });
+  return buildMetadata({ locale, href: "/studio", ...pageTexts(settings, "studio", locale, { title: t("title"), description: t("description") }), settings });
 }
 
 export default async function StudioPage({ params }: Props) {
@@ -61,6 +63,7 @@ export default async function StudioPage({ params }: Props) {
       <TechSection locale={locale} />
       <ProcessSection locale={locale} />
       <ContactSection locale={locale} settings={settings} />
+      {settings.seo.schemas.organization && <JsonLd data={graph(aboutNode("AboutPage", settings, locale, { title: t("title"), description: t("remote"), href: "/studio" }))} />}
     </>
   );
 }
