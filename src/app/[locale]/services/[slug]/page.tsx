@@ -21,7 +21,8 @@ import { getSiteSettings } from "@/server/data/public/settings";
 import { getPublishedServiceSlugs, getRetiredServiceSlugs, getServiceBySlug, listServices } from "@/server/data/public/services";
 import { getProjectsForService, listPublishedProjects } from "@/server/data/public/projects";
 import { PAGE_SIZE } from "@/config/site";
-import { areasServed, organizationRef } from "@/lib/schema";
+import { planForService } from "@/lib/pricing";
+import { areasServed, organizationRef, planOffer } from "@/lib/schema";
 import { buildMetadata, localizedUrl, truncate } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -77,16 +78,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { locale, service } = await load(params);
-  const [t, nav, tc, all, related, extra, settings, { items: projects }] = await Promise.all([
+  const [t, nav, tc, tpr, all, related, extra, settings, { items: projects }] = await Promise.all([
     getTranslations({ locale, namespace: "servicesPage" }),
     getTranslations({ locale, namespace: "nav" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "pricing" }),
     listServices(locale),
     getProjectsForService(locale, service.id),
     detailsFor(locale, service.key),
     getSiteSettings(),
     listPublishedProjects(locale, { page: 1, pageSize: PAGE_SIZE.projects }),
   ]);
+  const plan = planForService(settings, service.key, locale);
   const others = all.filter((s) => s.id !== service.id);
   const shots = pickShots(related.length ? related : projects);
   const url = localizedUrl(locale, { pathname: "/services/[slug]", params: { slug: service.slug } });
@@ -100,6 +103,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             <Label className="mb-6">{extra?.tagline ?? nav("services")}</Label>
             <SplitHeading as="h1" immediate className="text-h1">{service.title}</SplitHeading>
             <p className="mt-6 max-w-xl text-lead text-muted">{service.shortDescription}</p>
+            {plan && (
+              <p className="mt-6">
+                <Link href="/tarifs" className="link-underline inline-flex min-h-9 items-center font-semibold">{tpr("from")}&nbsp;{plan.price}{plan.monthly && ` ${tpr("month")}`}</Link>
+              </p>
+            )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/devis">{tc("requestQuote")}</ButtonLink>
               <ButtonLink href="/projets" variant="outline">{nav("projects")}</ButtonLink>
@@ -207,6 +215,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           url,
           provider: organizationRef(settings),
           areaServed: areasServed(settings, locale),
+          ...(plan ? { offers: planOffer(plan, locale) } : {}),
         }}
       />}
     </article>

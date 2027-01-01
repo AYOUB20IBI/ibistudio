@@ -35,6 +35,10 @@
     "france": {
       "title": "Freelance web developer for France",
       "description": "Freelance web developer in Morocco working with companies in France: websites, online stores, apps and custom software. French and English, detailed quotes."
+    },
+    "pricing": {
+      "title": "Pricing: websites and online stores",
+      "description": "Website prices with a freelance developer in Morocco: landing page, business website, online store, software and maintenance. Written quote before we start."
     }
   },
   "nav": {
@@ -55,7 +59,8 @@
     "servicesMenu": "Open the services menu",
     "allServices": "View all services",
     "menuTitle": "What do you need?",
-    "menuText": "Describe your project, even if it is not fully defined. We help you choose the right solution."
+    "menuText": "Describe your project, even if it is not fully defined. We help you choose the right solution.",
+    "pricing": "Pricing"
   },
   "common": {
     "readMore": "Learn more",
@@ -201,7 +206,8 @@
     "ctaTitle": "Let’s talk about your project",
     "googleProfile": "Find us on Google",
     "googleReview": "Leave a Google review",
-    "france": "Freelance for France"
+    "france": "Freelance for France",
+    "cookies": "Cookie settings"
   },
   "servicesPage": {
     "label": "Services",
@@ -404,7 +410,8 @@
         }
       ],
       "contact": "To exercise your rights, write to <link>{email}</link>.",
-      "contactFallback": "To exercise your rights, use the form on the contact page."
+      "contactFallback": "To exercise your rights, use the form on the contact page.",
+      "cookiesTracking": "A technical cookie is used for the secure administration area. Only with your consent, Google Analytics and Google Ads set cookies to measure visits and how well our ads work; this data is processed by Google. Your choice is kept in your browser and you can change it at any time with the “Cookie settings” link at the bottom of the page."
     },
     "notice": {
       "sections": [
@@ -1069,6 +1076,58 @@
       {
         "question": "Can you take over an existing website?",
         "answer": "Yes, after reviewing the site, its code and its accounts. We then tell you whether it is better to fix it, rebuild it or leave it as it is."
+      }
+    ]
+  },
+  "consent": {
+    "title": "Measurement cookies",
+    "text": "With your consent, Google measures visits and how well our ads work. The site works the same way if you refuse.",
+    "accept": "Accept",
+    "refuse": "Refuse"
+  },
+  "pricing": {
+    "label": "Pricing",
+    "title": "Clear prices, before we start.",
+    "pageTitle": "How much will your project cost?",
+    "intro": "Starting prices to help you plan your budget. The quote is free and in writing, so you know what you are paying for.",
+    "plans": "Our offers",
+    "from": "From",
+    "month": "/ month",
+    "onQuote": "On quote",
+    "popular": "Recommended",
+    "details": "See detailed pricing",
+    "scope": "What is included or extra",
+    "includedTitle": "Included in every project",
+    "included": [
+      "A site that works on phones, tablets and computers",
+      "A contact form and a WhatsApp button",
+      "SEO basics: titles, descriptions, sitemap, structured data",
+      "A version for you to approve before launch"
+    ],
+    "extraTitle": "To plan for on top",
+    "extra": [
+      "The domain name and hosting, paid every year",
+      "Subscriptions: Shopify, paid extensions, external tools",
+      "Copywriting, photos and translation, if you do not have them",
+      "The advertising budget, paid directly to Google or Meta"
+    ],
+    "faqTitle": "Questions about prices",
+    "faq": [
+      {
+        "question": "Why “from”?",
+        "answer": "Because no two projects need the same work. The number of pages, the features and the content change the price. The exact amount is written in your quote."
+      },
+      {
+        "question": "Is the quote free?",
+        "answer": "Yes. Describe your project in the form, receive a written proposal, then decide."
+      },
+      {
+        "question": "How does payment work?",
+        "answer": "The payment schedule and method are written in the quote before we start."
+      },
+      {
+        "question": "What if my needs change?",
+        "answer": "A request that is not in the quote is priced separately. Nothing is billed without your agreement."
       }
     ]
   }

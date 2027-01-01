@@ -9,6 +9,7 @@ const TABS = [
   { href: "/admin/seo/textes", label: "Titres et textes" },
   { href: "/admin/seo/google", label: "Google Business" },
   { href: "/admin/seo/schemas", label: "Schémas et IA" },
+  { href: "/admin/seo/publicite", label: "Google Ads" },
   { href: "/admin/seo/images", label: "Images (alt)" },
 ];
 

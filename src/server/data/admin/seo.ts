@@ -58,13 +58,14 @@ const scoreOf = (checks: SeoCheck[]) => {
 const PAGE_HREF: Record<SeoPageKey, Href> = {
   services: "/services",
   projects: "/projets",
+  pricing: "/tarifs",
   france: "/developpeur-web-france",
   studio: "/studio",
   blog: "/blog",
   quote: "/devis",
   contact: "/contact",
 };
-const PAGE_NAME: Record<SeoPageKey, string> = { services: "Services", projects: "Réalisations", france: "Freelance France", studio: "Studio", blog: "Blog", quote: "Devis", contact: "Contact" };
+const PAGE_NAME: Record<SeoPageKey, string> = { services: "Services", projects: "Réalisations", pricing: "Tarifs", france: "Freelance France", studio: "Studio", blog: "Blog", quote: "Devis", contact: "Contact" };
 
 type Draft = Omit<SeoPageAudit, "score" | "checks"> & { title: string; description: string; extra: SeoCheck[] };
 
@@ -90,7 +91,7 @@ export async function getSeoAudit() {
       title: settings.seo.title[l], description: settings.seo.description[l], extra: [],
     });
     for (const key of SEO_PAGES) {
-      if (key === "blog" && !content.posts.length) continue;
+      if ((key === "blog" && !content.posts.length) || (key === "pricing" && !settings.pricing.enabled)) continue;
       const texts = pageTexts(settings, key, l, m.meta[key]);
       drafts.push({
         id: key, group: "Pages", name: PAGE_NAME[key], locale: l, url: localizedUrl(l, PAGE_HREF[key]), editHref: "/admin/seo/textes",

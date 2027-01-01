@@ -19,6 +19,7 @@ export const HOME_SECTIONS = [
   "branding",
   "why",
   "process",
+  "pricing",
   "testimonials",
   "faq",
   "contact",
@@ -26,7 +27,7 @@ export const HOME_SECTIONS = [
 export type HomeSection = (typeof HOME_SECTIONS)[number];
 
 /** Pages whose search title and description can be overridden. Empty = built-in text. */
-export const SEO_PAGES = ["services", "projects", "france", "studio", "blog", "quote", "contact"] as const;
+export const SEO_PAGES = ["services", "projects", "pricing", "france", "studio", "blog", "quote", "contact"] as const;
 export type SeoPageKey = (typeof SEO_PAGES)[number];
 
 export const SCHEMA_TYPES = ["organization", "website", "services", "projects", "articles", "faq", "breadcrumbs"] as const;
@@ -63,6 +64,28 @@ export function parseCustomJsonLd(value: string): Record<string, unknown> | Reco
     return null;
   }
 }
+
+/** Offers of the pricing section, in display order. */
+export const PLAN_KEYS = ["landing", "website", "shop", "software", "maintenance"] as const;
+export type PlanKey = (typeof PLAN_KEYS)[number];
+
+const price = z.string().trim().regex(/^\d{0,7}$/, { error: "price" });
+const longLoc = z.object({ fr: z.string().trim().max(1200), en: z.string().trim().max(1200) });
+const planSchema = z.object({
+  visible: z.boolean(),
+  popular: z.boolean(),
+  monthly: z.boolean(),
+  /** Starting prices, digits only. Empty = on quote. */
+  mad: price,
+  eur: price,
+  name: loc,
+  summary: loc,
+  /** One item per line. */
+  features: longLoc,
+});
+type Plan = z.infer<typeof planSchema>;
+
+const conversion = z.string().trim().regex(/^(AW-\d+\/[\w-]+)?$/, { error: "conversion" });
 
 export const siteSettingsSchema = z.object({
   studioName: z.string().trim().min(1).max(80),
@@ -131,6 +154,19 @@ export const siteSettingsSchema = z.object({
       )
       .length(7),
   }),
+  pricing: z.object({
+    enabled: z.boolean(),
+    note: loc,
+    plans: z.object(Object.fromEntries(PLAN_KEYS.map((p) => [p, planSchema])) as Record<PlanKey, typeof planSchema>),
+  }),
+  /** Google Analytics and Google Ads. Empty = nothing is loaded. */
+  ads: z.object({
+    analyticsId: z.string().trim().toUpperCase().regex(/^(G-[A-Z0-9]+)?$/, { error: "analyticsId" }),
+    adsId: z.string().trim().toUpperCase().regex(/^(AW-\d+)?$/, { error: "adsId" }),
+    leadLabel: conversion,
+    whatsappLabel: conversion,
+    callLabel: conversion,
+  }),
   homeSections: z.record(z.enum(HOME_SECTIONS), z.boolean()),
   availability: z.object({
     enabled: z.boolean(),
@@ -143,7 +179,56 @@ export const siteSettingsSchema = z.object({
 
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 
-export type SettingsSection = "general" | "seo" | "business" | "visibility";
+export type SettingsSection = "general" | "seo" | "business" | "visibility" | "pricing" | "ads";
+
+const plan = (p: Partial<Plan> & Pick<Plan, "name" | "summary" | "features">): Plan => ({ visible: true, popular: false, monthly: false, mad: "", eur: "", ...p });
+
+const DEFAULT_PLANS: Record<PlanKey, Plan> = {
+  landing: plan({
+    mad: "1900", eur: "250",
+    name: { fr: "Landing page", en: "Landing page" },
+    summary: { fr: "Une page pour une offre, une campagne ou un lancement.", en: "One page for an offer, a campaign or a launch." },
+    features: {
+      fr: "Une page sur mesure\nAdaptée au mobile\nFormulaire et bouton WhatsApp\nPrête pour Google Ads",
+      en: "One custom page\nWorks on every phone\nForm and WhatsApp button\nReady for Google Ads",
+    },
+  }),
+  website: plan({
+    popular: true, mad: "3900", eur: "490",
+    name: { fr: "Site vitrine", en: "Business website" },
+    summary: { fr: "Pour présenter votre activité et recevoir des demandes.", en: "To present your business and receive enquiries." },
+    features: {
+      fr: "Jusqu’à 5 pages\nDesign à vos couleurs\nContenus modifiables par vous\nSEO de base : titres, sitemap, schémas\nPrise en main à la livraison",
+      en: "Up to 5 pages\nDesign in your colours\nContent you can edit\nBasic SEO: titles, sitemap, schemas\nHands-on session at delivery",
+    },
+  }),
+  shop: plan({
+    mad: "7900", eur: "990",
+    name: { fr: "Boutique en ligne", en: "Online store" },
+    summary: { fr: "Pour vendre avec WooCommerce ou Shopify.", en: "To sell with WooCommerce or Shopify." },
+    features: {
+      fr: "Jusqu’à 20 produits ajoutés\nPaiement et livraison configurés\nGestion des commandes et du stock\nSEO des produits et catégories\nPrise en main à la livraison",
+      en: "Up to 20 products added\nPayment and delivery set up\nOrder and stock management\nProduct and category SEO\nHands-on session at delivery",
+    },
+  }),
+  software: plan({
+    name: { fr: "Application ou logiciel", en: "App or software" },
+    summary: { fr: "CRM, gestion, application mobile : un outil fait pour vous.", en: "CRM, management, mobile app: a tool made for you." },
+    features: {
+      fr: "Analyse de votre besoin\nMaquettes avant le développement\nDéveloppement par étapes\nComptes et droits d’accès\nDocumentation",
+      en: "Analysis of your needs\nMockups before development\nStep-by-step development\nAccounts and access rights\nDocumentation",
+    },
+  }),
+  maintenance: plan({
+    monthly: true, mad: "350", eur: "49",
+    name: { fr: "Maintenance", en: "Maintenance" },
+    summary: { fr: "Un site à jour et surveillé, sans y penser.", en: "A site kept up to date and watched over." },
+    features: {
+      fr: "Mises à jour\nSauvegardes\nContrôles de sécurité\nPetites corrections",
+      en: "Updates\nBackups\nSecurity checks\nSmall fixes",
+    },
+  }),
+};
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   studioName: "IBISTUDIO",
@@ -196,6 +281,16 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     profiles: "",
     hours: Array.from({ length: 7 }, () => ({ open: false, from: "", to: "" })),
   },
+  pricing: {
+    /** Off until the owner chooses to show prices: no page, menu link, schema or sitemap entry. */
+    enabled: false,
+    note: {
+      fr: "Prix de départ. Le montant final est fixé dans un devis écrit, avant de commencer. Nom de domaine, hébergement et abonnements en plus.",
+      en: "Starting prices. The final amount is set in a written quote before we begin. Domain name, hosting and subscriptions are extra.",
+    },
+    plans: DEFAULT_PLANS,
+  },
+  ads: { analyticsId: "", adsId: "", leadLabel: "", whatsappLabel: "", callLabel: "" },
   homeSections: Object.fromEntries(HOME_SECTIONS.map((s) => [s, true])) as Record<HomeSection, boolean>,
   availability: {
     enabled: false,
@@ -224,3 +319,5 @@ function deepMerge(target: Record<string, unknown>, source: Record<string, unkno
   }
   return target;
 }
+
+export const hasTracking = (s: SiteSettings) => Boolean(s.ads.analyticsId || s.ads.adsId);

@@ -16,10 +16,11 @@ import { LocaleSwitcher } from "./locale-switcher";
 type StaticPathname = Exclude<AppPathname, `${string}[slug]`>;
 export type HeaderService = { id: string; slug: string; title: string; icon: string; shortDescription: string };
 
-const NAV: { href: StaticPathname; key: "home" | "services" | "projects" | "studio" | "blog" }[] = [
+const NAV: { href: StaticPathname; key: "home" | "services" | "projects" | "pricing" | "studio" | "blog" }[] = [
   { href: "/", key: "home" },
   { href: "/services", key: "services" },
   { href: "/projets", key: "projects" },
+  { href: "/tarifs", key: "pricing" },
   { href: "/studio", key: "studio" },
   { href: "/blog", key: "blog" },
 ];
@@ -29,7 +30,8 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header({ services }: { services: HeaderService[] }) {
+export function Header({ services, pricing }: { services: HeaderService[]; pricing: boolean }) {
+  const links = pricing ? NAV : NAV.filter((item) => item.key !== "pricing");
   const t = useTranslations("nav");
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -153,7 +155,7 @@ export function Header({ services }: { services: HeaderService[] }) {
 
           <nav aria-label={t("mainNav")} className="relative hidden lg:block">
             <ul ref={navRef} className="flex items-center gap-1 xl:gap-3">
-              {NAV.map((item) => {
+              {links.map((item) => {
                 const active = isActive(pathname, item.href);
                 const mega = item.key === "services" && services.length > 0;
                 return (
@@ -239,7 +241,7 @@ export function Header({ services }: { services: HeaderService[] }) {
           <MegaMenu services={services} open={megaOpen} focusOnOpen={focusPanel} onEnter={openMega} onLeave={closeMegaSoon} onNavigate={closeAll} />
         )}
       </header>
-      <MobileMenu services={services} open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
+      <MobileMenu links={links} services={services} open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
     </>
   );
 }
@@ -332,7 +334,7 @@ function MegaMenu({
   );
 }
 
-function MobileMenu({ services, open, onClose, pathname }: { services: HeaderService[]; open: boolean; onClose: () => void; pathname: string }) {
+function MobileMenu({ links, services, open, onClose, pathname }: { links: typeof NAV; services: HeaderService[]; open: boolean; onClose: () => void; pathname: string }) {
   const t = useTranslations("nav");
   const ref = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
@@ -398,7 +400,7 @@ function MobileMenu({ services, open, onClose, pathname }: { services: HeaderSer
     >
       <nav aria-label={t("mainNav")} className="container-site flex-1 overflow-y-auto overscroll-contain py-6">
         <ul className="divide-y divide-paper/15 border-b border-paper/15">
-          {[...NAV, { href: "/contact" as const, key: "contact" as const }].map((item) => (
+          {[...links, { href: "/contact" as const, key: "contact" as const }].map((item) => (
             <li key={item.href} data-menu-item>
               <div className="flex items-center">
                 <Link href={item.href} onClick={onClose} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={big}>

@@ -3,6 +3,7 @@ import { locales, type AppPathname, type Locale } from "@/i18n/routing";
 import { localizedUrl, type Href } from "@/lib/seo";
 import { getPublishedProjectSlugs } from "@/server/data/public/projects";
 import { getPublishedServiceSlugs } from "@/server/data/public/services";
+import { getSiteSettings } from "@/server/data/public/settings";
 import { getPublishedPostSlugs, listPosts } from "@/server/data/public/content";
 
 type StaticPath = Exclude<AppPathname, `${string}[slug]`>;
@@ -43,14 +44,19 @@ function dynamicEntries(pathname: Dynamic, rows: SlugRow[], priority: number) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, services, posts, firstPosts] = await Promise.all([
+  const [projects, services, posts, firstPosts, settings] = await Promise.all([
     getPublishedProjectSlugs(),
     getPublishedServiceSlugs(),
     getPublishedPostSlugs(),
     listPosts("fr", { page: 1, pageSize: 1 }),
+    getSiteSettings(),
   ]);
   // The blog index is listed once it has something to read.
-  const pages = firstPosts.total > 0 ? [...STATIC, { path: "/blog" as const, priority: 0.6 }] : STATIC;
+  const pages = [
+    ...STATIC,
+    ...(settings.pricing.enabled ? [{ path: "/tarifs" as const, priority: 0.8 }] : []),
+    ...(firstPosts.total > 0 ? [{ path: "/blog" as const, priority: 0.6 }] : []),
+  ];
 
   return [
     ...pages.flatMap(({ path, priority }) =>

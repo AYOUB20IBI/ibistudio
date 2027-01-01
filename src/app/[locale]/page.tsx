@@ -8,6 +8,7 @@ import { SelectedProjects } from "@/components/sections/projects";
 import { AboutSection, SeoSection, SoftwareSection } from "@/components/sections/solutions";
 import { ProjectWall } from "@/components/sections/project-wall";
 import { ProcessSection } from "@/components/sections/process";
+import { PricingSection } from "@/components/sections/pricing";
 import { BlogSection, TestimonialsSection } from "@/components/sections/editorial";
 import { FaqSection } from "@/components/sections/faq";
 import { ContactSection } from "@/components/sections/contact";
@@ -91,6 +92,7 @@ export default async function HomePage({ params }: Props) {
       )}
       {show.why && <AboutSection locale={locale} visual={<ProjectWall locale={locale} projects={[...projects.slice(3), ...projects.slice(0, 3)]} />} />}
       {show.process && <ProcessSection locale={locale} />}
+      {show.pricing && <PricingSection locale={locale} settings={settings} />}
       {show.testimonials && <TestimonialsSection locale={locale} items={testimonials} />}
       <BlogSection locale={locale} posts={posts.items} />
       {show.faq && <FaqSection locale={locale} items={faqs} schema={schemas.faq} />}

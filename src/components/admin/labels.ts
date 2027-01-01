@@ -41,6 +41,8 @@ const ACTIONS: Record<string, string> = {
   "settings.update": "Paramètres modifiés",
   "settings.seo": "SEO modifié",
   "settings.business": "Fiche Google modifiée",
+  "settings.pricing": "Tarifs modifiés",
+  "settings.ads": "Google Ads modifié",
   "media.alts": "Textes alternatifs modifiés",
 };
 

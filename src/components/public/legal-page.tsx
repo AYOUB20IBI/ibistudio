@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Breadcrumbs, PageIntro, PAGE_TOP } from "@/components/ui/page-parts";
+import { hasTracking } from "@/lib/validation/settings";
 import { getSiteSettings } from "@/server/data/public/settings";
 
 export async function LegalPage({ locale, kind }: { locale: Locale; kind: "privacy" | "notice" }) {
@@ -24,7 +25,7 @@ export async function LegalPage({ locale, kind }: { locale: Locale; kind: "priva
         {sections.map((s, i) => (
           <section key={s.title}>
             <h2>{s.title}</h2>
-            <p>{s.text.replace("{studio}", studio)}</p>
+            <p>{s.title === "Cookies" && hasTracking(settings) ? t("privacy.cookiesTracking") : s.text.replace("{studio}", studio)}</p>
             {kind === "notice" && i === 0 && settings.business.legalName && <p>{settings.business.legalName}</p>}
           </section>
         ))}

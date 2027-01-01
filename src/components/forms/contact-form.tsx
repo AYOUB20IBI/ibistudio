@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Check, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { trackLead } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { contactSchema, type ContactInput } from "@/lib/validation/public-forms";
 import { submitContact } from "@/server/actions/public-forms";
@@ -33,6 +34,7 @@ export function ContactForm() {
       const res = await submitContact(values);
       if (res.ok) {
         setSent(true);
+        trackLead("contact");
         reset();
         return;
       }

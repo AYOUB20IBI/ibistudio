@@ -8,9 +8,11 @@ import { fontVariables } from "@/lib/fonts";
 import { siteUrl } from "@/config/site";
 import { Header } from "@/components/layout/header";
 import { WhatsappButton } from "@/components/layout/whatsapp-button";
+import { GoogleTag } from "@/components/tracking/google-tag";
 import { RouteCurtain } from "@/components/layout/route-curtain";
 import { Footer } from "@/components/layout/footer";
 import { ScrollTriggerRefresher } from "@/components/animation/effects";
+import { hasTracking } from "@/lib/validation/settings";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
 import "../globals.css";
@@ -91,12 +93,19 @@ export default async function LocaleLayout({ children, params }: Props & { child
       <body className="min-h-dvh">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ScrollTriggerRefresher />
-          <Header services={services.map(({ id, slug, title, icon, shortDescription }) => ({ id, slug, title, icon, shortDescription }))} />
+          <Header pricing={settings.pricing.enabled} services={services.map(({ id, slug, title, icon, shortDescription }) => ({ id, slug, title, icon, shortDescription }))} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           <Footer locale={locale} />
           <WhatsappButton number={settings.whatsapp} label={messages.cta.whatsapp} text={messages.cta.whatsappText} />
+          {hasTracking(settings) && (
+            <GoogleTag
+              tags={[settings.ads.analyticsId, settings.ads.adsId].filter(Boolean)}
+              conversions={{ lead: settings.ads.leadLabel, whatsapp: settings.ads.whatsappLabel, call: settings.ads.callLabel }}
+              texts={messages.consent}
+            />
+          )}
           <RouteCurtain status="Transition // 02" loading={messages.intro.loading} location={messages.intro.location} slogan={messages.site.slogan} />
           <Toaster position="bottom-right" toastOptions={{ className: "!rounded-[10px] !font-sans" }} />
         </NextIntlClientProvider>

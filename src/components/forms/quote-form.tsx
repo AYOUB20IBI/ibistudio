@@ -19,6 +19,7 @@ import {
   type QuoteInput,
 } from "@/lib/validation/public-forms";
 import { submitQuote } from "@/server/actions/public-forms";
+import { trackLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { budgetAmount, budgetLabel } from "@/lib/budget";
 import { ChoiceCard, Field, Honeypot, Input, Textarea, useFieldError } from "./fields";
@@ -101,6 +102,7 @@ export function QuoteForm({ services }: { services: ServiceOption[] }) {
       const res = await submitQuote(getValues());
       if (res.ok) {
         setResult(res.data);
+        trackLead("quote");
         scrollTop();
         return;
       }

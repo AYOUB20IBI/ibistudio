@@ -35,6 +35,10 @@
     "france": {
       "title": "Développeur web freelance pour la France",
       "description": "Développeur web freelance au Maroc pour les entreprises en France : site vitrine, e-commerce, application et logiciel sur mesure. En français, devis détaillé."
+    },
+    "pricing": {
+      "title": "Tarifs : site web et boutique en ligne",
+      "description": "Prix d’un site web au Maroc avec un développeur freelance : landing page, site vitrine, boutique en ligne, maintenance. Devis écrit avant de commencer."
     }
   },
   "nav": {
@@ -55,7 +59,8 @@
     "servicesMenu": "Ouvrir le menu des services",
     "allServices": "Voir tous les services",
     "menuTitle": "Quel est votre besoin ?",
-    "menuText": "Décrivez votre projet, même s’il n’est pas encore défini. Nous vous aidons à choisir la bonne solution."
+    "menuText": "Décrivez votre projet, même s’il n’est pas encore défini. Nous vous aidons à choisir la bonne solution.",
+    "pricing": "Tarifs"
   },
   "common": {
     "readMore": "En savoir plus",
@@ -201,7 +206,8 @@
     "ctaTitle": "Parlons de votre projet",
     "googleProfile": "Nous trouver sur Google",
     "googleReview": "Laisser un avis Google",
-    "france": "Freelance pour la France"
+    "france": "Freelance pour la France",
+    "cookies": "Gérer les cookies"
   },
   "servicesPage": {
     "label": "Services",
@@ -404,7 +410,8 @@
         }
       ],
       "contact": "Pour exercer vos droits, écrivez-nous à <link>{email}</link>.",
-      "contactFallback": "Pour exercer vos droits, utilisez le formulaire de la page contact."
+      "contactFallback": "Pour exercer vos droits, utilisez le formulaire de la page contact.",
+      "cookiesTracking": "Un cookie technique est utilisé pour l’espace d’administration sécurisé. Avec votre accord seulement, Google Analytics et Google Ads déposent des cookies pour mesurer les visites et l’efficacité de nos annonces ; ces données sont traitées par Google. Votre choix est gardé dans votre navigateur et vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de page."
     },
     "notice": {
       "sections": [
@@ -1069,6 +1076,58 @@
       {
         "question": "Pouvez-vous reprendre un site existant ?",
         "answer": "Oui, après un examen du site, de son code et de ses accès. Nous vous disons ensuite s’il vaut mieux le corriger, le refondre ou le garder tel quel."
+      }
+    ]
+  },
+  "consent": {
+    "title": "Cookies de mesure",
+    "text": "Avec votre accord, Google mesure les visites et l’efficacité de nos annonces. Le site fonctionne de la même façon si vous refusez.",
+    "accept": "Accepter",
+    "refuse": "Refuser"
+  },
+  "pricing": {
+    "label": "Tarifs",
+    "title": "Des prix clairs, avant de commencer.",
+    "pageTitle": "Combien coûte votre projet ?",
+    "intro": "Des prix de départ pour situer votre budget. Le devis est gratuit et écrit, et vous savez ce que vous payez.",
+    "plans": "Nos offres",
+    "from": "À partir de",
+    "month": "/ mois",
+    "onQuote": "Sur devis",
+    "popular": "Recommandé",
+    "details": "Voir les tarifs en détail",
+    "scope": "Ce qui est compris ou en plus",
+    "includedTitle": "Compris dans chaque création",
+    "included": [
+      "Un site adapté au téléphone, à la tablette et à l’ordinateur",
+      "Un formulaire de contact et un bouton WhatsApp",
+      "Les bases du SEO : titres, descriptions, plan du site, données structurées",
+      "Une version à valider avant la mise en ligne"
+    ],
+    "extraTitle": "À prévoir en plus",
+    "extra": [
+      "Le nom de domaine et l’hébergement, payés chaque année",
+      "Les abonnements : Shopify, extensions payantes, outils externes",
+      "La rédaction des textes, les photos et la traduction, si vous ne les avez pas",
+      "Le budget publicitaire, versé directement à Google ou Meta"
+    ],
+    "faqTitle": "Questions sur les prix",
+    "faq": [
+      {
+        "question": "Pourquoi « à partir de » ?",
+        "answer": "Parce que deux projets ne demandent pas le même travail. Le nombre de pages, les fonctionnalités et les contenus font varier le prix. Le montant exact est écrit dans votre devis."
+      },
+      {
+        "question": "Le devis est-il payant ?",
+        "answer": "Non. Décrivez votre projet dans le formulaire, vous recevez une proposition écrite et vous décidez ensuite."
+      },
+      {
+        "question": "Comment se passe le paiement ?",
+        "answer": "Les échéances et le mode de paiement sont écrits dans le devis, avant le démarrage."
+      },
+      {
+        "question": "Que se passe-t-il si mon besoin change ?",
+        "answer": "Une demande qui n’est pas dans le devis est chiffrée à part. Rien n’est facturé sans votre accord."
       }
     ]
   }

@@ -9,10 +9,12 @@ import { DraftArrow, RedBands } from "@/components/brand/graphics";
 import { ButtonLink } from "@/components/ui/button";
 import { getCurrentYear, getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
+import { hasTracking } from "@/lib/validation/settings";
 import { safeExternalUrl, whatsappLink } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 import { SocialIcons } from "./social-icons";
 import { NoBreak } from "@/components/ui/no-break";
+import { ConsentLink } from "@/components/tracking/consent-link";
 import { FooterWord } from "./footer-word";
 
 const link = "inline-flex min-h-9 items-center text-paper/75 transition-colors hover:text-paper";
@@ -64,6 +66,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               <li><Link className={link} href="/">{nav("home")}</Link></li>
               <li><Link className={link} href="/services">{nav("services")}</Link></li>
               <li><Link className={link} href="/projets">{nav("projects")}</Link></li>
+              {settings.pricing.enabled && <li><Link className={link} href="/tarifs">{nav("pricing")}</Link></li>}
               <li><Link className={link} href="/blog">{nav("blog")}</Link></li>
               <li><Link className={link} href="/devis">{nav("quote")}</Link></li>
             </Column>
@@ -95,6 +98,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-center gap-x-6">
           <Link className={link} href="/mentions-legales">{t("legal")}</Link>
           <Link className={link} href="/confidentialite">{t("privacy")}</Link>
+          {hasTracking(settings) && <ConsentLink label={t("cookies")} className={link} />}
           <a href="#top" className={`${link} gap-2`}><ArrowUp className="size-4" aria-hidden /> {t("backToTop")}</a>
         </div>
       </div>

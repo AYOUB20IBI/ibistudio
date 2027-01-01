@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { budgetLabel } from "@/lib/budget";
 import { BUDGETS, contactSchema } from "@/lib/validation/public-forms";
 import { submitContact } from "@/server/actions/public-forms";
+import { trackLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { Honeypot, useFieldError } from "./fields";
 
@@ -47,6 +48,7 @@ export function ProjectForm({ services }: { services: { id: string; title: strin
       const res = await submitContact({ ...values, subject });
       if (res.ok) {
         setSent(true);
+        trackLead("home");
         reset();
         return;
       }

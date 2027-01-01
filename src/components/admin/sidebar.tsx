@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Activity,
+  BadgeEuro,
   BookOpen,
   Briefcase,
   FileQuestion,
@@ -32,6 +33,7 @@ const NAV = [
   { href: "/admin/projets", label: "Projets", icon: FolderKanban },
   { href: "/admin/categories", label: "Catégories", icon: Tags },
   { href: "/admin/services", label: "Services", icon: Wrench },
+  { href: "/admin/tarifs", label: "Tarifs", icon: BadgeEuro },
   { href: "/admin/devis", label: "Demandes de devis", icon: Briefcase, badge: "quotes" as const },
   { href: "/admin/messages", label: "Messages", icon: Mail, badge: "messages" as const },
   { href: "/admin/clients", label: "Clients", icon: Users },

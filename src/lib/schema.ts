@@ -1,6 +1,7 @@
 import { socialLinks } from "@/components/layout/social-icons";
 import type { Locale } from "@/i18n/routing";
 import { lines, parseCustomJsonLd, type SiteSettings } from "@/lib/validation/settings";
+import type { PublicPlan } from "./pricing";
 import { absoluteUrl, localizedUrl, type Href } from "./seo";
 import { whatsappLink } from "./utils";
 
@@ -114,6 +115,33 @@ export function collectionNode(locale: Locale, page: Listed, items: { title: str
       "@type": "ItemList",
       itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.title, url: localizedUrl(locale, it.href) })),
     },
+  };
+}
+
+/** One starting price. `minPrice` says it is a floor, not the final amount. */
+export function planOffer(plan: PublicPlan, locale: Locale) {
+  return {
+    "@type": "Offer",
+    name: plan.name,
+    url: localizedUrl(locale, "/tarifs"),
+    priceSpecification: {
+      "@type": plan.monthly ? "UnitPriceSpecification" : "PriceSpecification",
+      minPrice: plan.amount,
+      priceCurrency: plan.currency,
+      ...(plan.monthly ? { unitCode: "MON" } : {}),
+    },
+  };
+}
+
+export function offerCatalogNode(settings: SiteSettings, locale: Locale, name: string, plans: PublicPlan[]) {
+  return {
+    "@type": "OfferCatalog",
+    name,
+    url: localizedUrl(locale, "/tarifs"),
+    itemListElement: plans.map((p) => {
+      const service = { "@type": "Service", name: p.name, description: p.summary, provider: organizationRef(settings) };
+      return p.amount ? { ...planOffer(p, locale), itemOffered: service } : { "@type": "Offer", name: p.name, itemOffered: service };
+    }),
   };
 }
 

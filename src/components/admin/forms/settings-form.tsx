@@ -17,6 +17,7 @@ const SECTION_LABELS: Record<(typeof HOME_SECTIONS)[number], string> = {
   branding: "05 · Logos & branding",
   why: "06 · Pourquoi IBISTUDIO",
   process: "07 · Processus",
+  pricing: "Tarifs",
   testimonials: "08 · Témoignages",
   faq: "09 · FAQ",
   contact: "10 · Appel à l’action contact",

@@ -12,6 +12,7 @@ import { Accordion } from "@/components/public/accordion";
 import { ProjectFeature } from "@/components/public/project-feature";
 import { ServiceIcon } from "@/components/public/service-icon";
 import { ContactSection } from "@/components/sections/contact";
+import { PricingSection } from "@/components/sections/pricing";
 import { faqJsonLd } from "@/components/sections/faq";
 import { getSiteSettings } from "@/server/data/public/settings";
 import { listServices } from "@/server/data/public/services";
@@ -108,6 +109,8 @@ export default async function FrancePage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      <PricingSection locale={locale} settings={settings} currency="EUR" />
 
       <section aria-labelledby="check-title" className="section-pad bg-ink text-paper">
         <div className="container-site grid gap-x-16 gap-y-10 lg:grid-cols-2">

@@ -12,6 +12,7 @@ import { useSettingsForm } from "./settings-form";
 const PAGES: Record<SeoPageKey, { label: string; fr: string; en: string }> = {
   services: { label: "Services", fr: "/services", en: "/en/services" },
   projects: { label: "Réalisations", fr: "/realisations", en: "/en/projects" },
+  pricing: { label: "Tarifs", fr: "/tarifs", en: "/en/pricing" },
   france: { label: "Freelance France", fr: "/developpeur-web-france", en: "/en/web-developer-france" },
   studio: { label: "Studio", fr: "/studio", en: "/en/studio" },
   blog: { label: "Blog", fr: "/blog", en: "/en/blog" },
