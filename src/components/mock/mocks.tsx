@@ -74,7 +74,7 @@ export async function DashboardMock({ locale, className }: MockProps) {
         </Row>
         <div className="grid grid-cols-[13em_1fr]">
           <div className="border-r border-line p-[1em]">
-            <div className="mb-[1.2em] flex items-center gap-[0.6em] font-display font-bold"><LogoMark className="size-[1.7em] rounded-[0.25em]" /><span className="text-[1.05em]">Gestion</span></div>
+            <div className="mb-[1.2em] flex items-center gap-[0.6em] font-display font-bold"><LogoMark className="size-[1.7em]" /><span className="text-[1.05em]">Gestion</span></div>
             {nav.map(([Icon, label], i) => (
               <div key={label} className={cn("flex items-center gap-[0.7em] rounded-[0.5em] px-[0.7em] py-[0.6em]", i === 0 ? "bg-mist font-semibold" : "text-muted")}><Icon className={cn("size-[1.15em]", i === 0 && "text-red")} />{label}</div>
             ))}

@@ -24,7 +24,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { LogoMark } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { logoutAction } from "@/server/actions/admin/auth";
 import { cn } from "@/lib/utils";
 
@@ -95,10 +95,7 @@ export function Sidebar({ user, badges }: { user: { name: string; email: string 
 
   const brand = (
     <Link href="/admin" className="flex items-center gap-2.5 px-6 py-5">
-      <LogoMark className="size-8" />
-      <span className="font-display text-lg font-bold tracking-[-0.04em]">
-        ibistudio<span className="text-red">.</span>
-      </span>
+      <Logo className="h-9" />
     </Link>
   );
 

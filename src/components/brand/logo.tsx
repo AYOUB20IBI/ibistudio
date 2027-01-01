@@ -1,55 +1,45 @@
 import { cn } from "@/lib/utils";
 
-/** Geometric "IB" glyph paths on a 100×100 grid (evenodd for the B counters). */
-export const IB_PATH_I = "M20 26h12v48H20z";
-export const IB_PATH_B =
-  "M38 26h25c9 0 15 5.5 15 12.5 0 4.5-2.5 8-6.5 10 5 2 8.5 6 8.5 12 0 8-6.5 13.5-16 13.5H38zM50 35.5v9.5h12c3.3 0 5-1.9 5-4.75s-1.7-4.75-5-4.75zM50 54v10.5h13c3.8 0 6-2 6-5.25S66.8 54 63 54z";
+/** Official artwork, drawn in the units of the full logo (918 × 225). */
+const RED = "#E4121F";
+const BADGE = "M0 0H209C245 0 264 21.3 264 56.3V224.8H55C19 224.8 0 203.3 0 168.3Z";
+const LETTER_I = "M348 456.3H430.5V595.5A165 165 0 0 0 500 730.8A113 113 0 0 1 460 737.3A112.3 112.3 0 0 1 348 625Z";
+const LETTER_B =
+  "M453 342.6H535.3V473.5A116 116 0 0 1 598.5 453.6A141.7 141.7 0 0 1 735.5 595.5C735.5 674 672.5 737.3 594.3 737.3C516 737.3 453 674 453 595.5ZM594 524.8C558 524.8 528.5 556.5 528.5 595.6C528.5 634.7 558 666.4 594 666.4C630 666.4 659.5 634.7 659.5 595.6C659.5 556.5 630 524.8 594 524.8Z";
+const WORDMARK =
+  "M414 521h19v70h-19ZM411.9 500.9C411.9 494.7 416.9 490.2 423.8 490.2S435.7 494.7 435.7 500.9S430.7 511.7 423.8 511.7S411.9 507.1 411.9 500.9ZM448.2 491H467.3V530C472.3 523 480.3 519.1 490 519.1C509 519.1 523.3 535 523.3 556C523.3 577 509 592.9 490 592.9C480.3 592.9 472 589 467.2 582.2L465.3 591H448.2ZM466.4 555.9a18.9 20.2 0 1 0 37.8 0a18.9 20.2 0 1 0 -37.8 0ZM536 521h19v70h-19ZM533.9 500.9C533.9 494.7 538.9 490.2 545.8 490.2S557.7 494.7 557.7 500.9S552.7 511.7 545.8 511.7S533.9 507.1 533.9 500.9ZM626 540.8H608.3C606.7 536 602.3 533.8 596.7 533.8C590.7 533.8 586.7 536.3 586.7 540.3C586.7 544 592.7 545.7 602.3 548C620.7 552.2 628.7 558 628.7 569.3C628.7 584 616.7 592.7 598.3 592.7C580 592.7 567.3 583.3 566.3 568.7H585.5C587 574.7 591.7 578.3 599 578.3C605.7 578.3 609.3 575 609.3 570.3C609.3 566 605 564.3 595 562.3C576 558 568.3 552.7 568.3 540.7C568.3 527.7 580 519.2 598.3 519.2C614.3 519.2 624.7 527.7 626 540.8ZM649.8 501.7H666.6V521H685V536.8H666.6V567.3C666.6 572.5 668.9 574.7 674 574.7H685V591H669.5C654.8 591 647.4 582.6 647.4 567V536.8H635.7V521H647.6ZM696.2 521H715.3V557.5C715.3 569.5 720.6 576.6 729.6 576.6C739 576.6 745.7 569.3 745.7 557.5V521H764.6V591H747.9L746.6 580.5C741.8 588.5 733.5 592.9 723 592.9C706 592.9 696.2 581.5 696.2 562.5ZM852 491H832.9V530C827.9 523 819.9 519.1 810.2 519.1C791.2 519.1 776.9 535 776.9 556C776.9 577 791.2 592.9 810.2 592.9C819.9 592.9 828.2 589 833 582.2L834.9 591H852ZM796 555.9a18.9 20.2 0 1 0 37.8 0a18.9 20.2 0 1 0 -37.8 0ZM867 521h19v70h-19ZM864.9 500.9C864.9 494.7 869.9 490.2 876.8 490.2S888.7 494.7 888.7 500.9S883.7 511.7 876.8 511.7S864.9 507.1 864.9 500.9ZM898.8 555.9C898.8 534.7 913.9 519 934.4 519S970 534.7 970 555.9S954.9 592.8 934.4 592.8S898.8 577.1 898.8 555.9ZM918.5 555.9C918.5 545.1 925.9 535.8 934.4 535.8S950.3 545.1 950.3 555.9S942.9 576 934.4 576S918.5 566.7 918.5 555.9Z";
 
-type MarkProps = { className?: string; inverted?: boolean; title?: string };
-
-/** The red square IB symbol. `inverted` draws a white square with red letters. */
-export function LogoMark({ className, inverted = false, title }: MarkProps) {
-  const bg = inverted ? "#FFFFFF" : "#F50008";
-  const fg = inverted ? "#F50008" : "#FFFFFF";
+function Badge() {
   return (
-    <svg
-      viewBox="0 0 100 100"
-      className={cn("block shrink-0", className)}
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-      aria-label={title}
-    >
-      <rect width="100" height="100" fill={bg} data-logo-square />
-      <g fill={fg} data-logo-letters>
-        <path d={IB_PATH_I} />
-        <path d={IB_PATH_B} fillRule="evenodd" />
+    <>
+      <path d={BADGE} fill={RED} />
+      <g fill="#fff" transform="translate(-72.54 -92.41) scale(0.3787)">
+        <circle cx="389.2" cy="387" r="44.5" />
+        <path d={LETTER_I} />
+        <path d={LETTER_B} fillRule="evenodd" />
       </g>
+    </>
+  );
+}
+
+/** The red "ib" badge alone. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 264 225" className={cn("block shrink-0", className)} aria-hidden>
+      <Badge />
     </svg>
   );
 }
 
-type LogoProps = {
-  className?: string;
-  /** "light" = black wordmark for white backgrounds; "dark" = white wordmark. */
-  variant?: "light" | "dark";
-  showWordmark?: boolean;
-  markClassName?: string;
-};
-
-export function Logo({ className, variant = "light", showWordmark = true, markClassName }: LogoProps) {
+/** Badge and wordmark. `variant`: "light" = black word for light backgrounds, "dark" = white word. Size it with a height class. */
+export function Logo({ className, variant = "light" }: { className?: string; variant?: "light" | "dark" }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className={cn("size-9", markClassName)} />
-      {showWordmark && (
-        <span
-          className={cn(
-            "font-display text-[1.45rem] font-bold leading-none tracking-[-0.04em]",
-            variant === "dark" ? "text-paper" : "text-ink",
-          )}
-        >
-          ibistudio<span className="text-red">.</span>
-        </span>
-      )}
+    <span className="inline-flex">
+      <svg viewBox="0 0 918 225" className={cn("block h-10 w-auto shrink-0", variant === "dark" ? "text-paper" : "text-ink", className)} aria-hidden>
+        <Badge />
+        <path d={WORDMARK} fill="currentColor" fillRule="evenodd" transform="translate(-81 -427.7)" />
+        <circle cx="906.3" cy="152.6" r="11.6" fill={RED} />
+      </svg>
       <span className="sr-only">IBISTUDIO</span>
     </span>
   );

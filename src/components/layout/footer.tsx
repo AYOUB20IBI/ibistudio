@@ -39,7 +39,7 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="container-site relative">
         <div className="grid items-center gap-10 border-x border-paper/10 px-0 py-14 md:px-6 md:py-20 lg:grid-cols-2">
           <div>
-            <Logo variant="dark" markClassName="size-11" className="[&>span]:text-[1.8rem]" />
+            <Logo variant="dark" className="h-13" />
             <p className="mt-6 max-w-md text-paper/70"><NoBreak>{settings.description[locale]}</NoBreak></p>
           </div>
           <div className="w-full rounded-xl border border-paper/15 bg-[#121212] p-5 lg:max-w-xl lg:justify-self-end">

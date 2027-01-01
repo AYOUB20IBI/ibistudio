@@ -1,4 +1,5 @@
 import "server-only";
+import { absoluteUrl } from "@/lib/seo";
 import { Resend } from "resend";
 
 let client: Resend | null | undefined;
@@ -62,8 +63,7 @@ export function layout(title: string, bodyHtml: string): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E5E5E5">
 <tr><td style="padding:28px 32px;border-bottom:1px solid #E5E5E5">
-<span style="display:inline-block;background:#F50008;color:#fff;font-weight:700;padding:6px 8px;letter-spacing:-0.5px">IB</span>
-<span style="font-weight:700;font-size:18px;margin-left:8px">ibistudio<span style="color:#F50008">.</span></span></td></tr>
+<img src="${absoluteUrl("/brand/logo-email.png")}" width="147" height="36" alt="ibistudio" style="display:block;border:0;font-weight:700;font-size:18px"></td></tr>
 <tr><td style="padding:32px"><h1 style="font-size:22px;margin:0 0 16px">${title}</h1>${bodyHtml}</td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid #E5E5E5;font-size:12px;color:#666">IBISTUDIO — Créativité. Technologie. Impact.</td></tr>
 </table></td></tr></table></body></html>`;

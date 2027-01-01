@@ -150,7 +150,7 @@ export function Header({ services, pricing }: { services: HeaderService[]; prici
       >
         <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-6 transition-[height] duration-500 ease-out-expo group-data-[scrolled]/header:h-16">
           <Link href="/" className="relative z-10 shrink-0" onClick={closeAll} data-nav-item>
-            <Logo markClassName="size-9" />
+            <Logo />
           </Link>
 
           <nav aria-label={t("mainNav")} className="relative hidden lg:block">
